@@ -15,7 +15,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="icon" href="assets/svs-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={{VER}}">
 </head>
 <body class="{body}">
 """
@@ -28,6 +28,9 @@ def text_of(fragment):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+import hashlib
+VER = hashlib.md5((root / "css" / "style.css").read_bytes() + (root / "js" / "main.js").read_bytes()).hexdigest()[:8]
+
 def newtab(s):
     """所有連結（站內、站外）都另開新視窗；同頁錨點、mailto、tel 除外。"""
     def f(m):
@@ -36,6 +39,7 @@ def newtab(s):
         href = re.search(r'href="([^"]*)"', tag)
         if not href or href.group(1).startswith(("#", "mailto:", "tel:", "javascript:")): return tag
         return tag[:-1] + ' target="_blank" rel="noopener">'
+    s = s.replace("css/style.css?v={VER}", f"css/style.css?v={VER}").replace('src="js/main.js"', f'src="js/main.js?v={VER}"')
     return re.sub(r"<a\b[^>]*>", f, s)
 
 
