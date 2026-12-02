@@ -19,7 +19,7 @@ LAYOUT: sticky header（SVS × Applus+ 雙 logo、七個選單、索取報價）
 .c-med{--c:#1f7bc0;--cd:#004f78;--ct:light-dark(#e6f1fa,#0d2533);--cink:light-dark(#004f78,#7cc6ea)}
 .c-safe{--c:#23b6bc;--cd:#0e7f80;--ct:light-dark(#e2f6f7,#0b2d2f);--cink:light-dark(#0e7f80,#5fd6db)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px;scroll-behavior:smooth}
+html{scroll-padding-top:150px}
 body{margin:0;word-break:keep-all;overflow-wrap:break-word;line-break:strict;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .5em;font-weight:700}
 h1{font-size:clamp(30px,4.2vw,46px)}
@@ -417,3 +417,5 @@ p,li,td,dd,summary,.lead,.note,small{word-break:normal;line-break:strict}
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
  .slide.img,.band.cat.img{background:var(--cd)}
 }
+/* 目錄：目前所在段落 */
+.subnav a.on{color:var(--cink,var(--navy));background:var(--ct);font-weight:600}

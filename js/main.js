@@ -158,3 +158,23 @@ document.querySelectorAll('.cr-tabs').forEach(tl => {
     wrap.querySelectorAll('[data-p]').forEach(p => { p.hidden = p.dataset.p !== b.dataset.t; });
   });
 });
+
+// 目錄：捲動時標示目前所在段落
+(() => {
+  const nav = document.querySelector('.subnav .scroll'); if (!nav) return;
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!secs.length) return;
+  const mark = () => {
+    const y = 160; let cur = null;
+    for (const s of secs) { if (s.getBoundingClientRect().top - y <= 0) cur = s; }
+    links.forEach(a => {
+      const on = cur && a.getAttribute('href') === '#' + cur.id;
+      a.classList.toggle('on', !!on);
+      if (on) { a.setAttribute('aria-current', 'location'); const l = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2; if (Math.abs(nav.scrollLeft - l) > 40) nav.scrollLeft = l; }
+      else a.removeAttribute('aria-current');
+    });
+  };
+  let t; addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(mark); }, { passive: true });
+  mark();
+})();
