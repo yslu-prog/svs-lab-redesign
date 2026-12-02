@@ -1,0 +1,45 @@
+{
+  const top = document.querySelector('header.top');
+  const menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn) menuBtn.addEventListener('click', () => {
+    const open = top.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+
+  const track = document.querySelector('.slides');
+  if (track) {
+    const slides = [...track.children];
+    const dots = document.querySelector('.dots');
+    dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="第 ${i + 1} 張">${s.dataset.name}</button>`).join('');
+    const dotBtns = [...dots.children];
+    let cur = 0;
+    const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft, behavior: 'smooth' }); };
+    dotBtns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    document.querySelector('.prev').addEventListener('click', () => go(cur - 1));
+    document.querySelector('.next').addEventListener('click', () => go(cur + 1));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { cur = slides.indexOf(e.target); dotBtns.forEach((b, i) => b.setAttribute('aria-current', i === cur)); }
+    }), { root: track, threshold: .6 });
+    slides.forEach(s => io.observe(s));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  }
+
+  const fab = document.querySelector('.chat-fab');
+  const box = document.querySelector('.chat-box');
+  if (fab) fab.addEventListener('click', () => { const s = box.classList.toggle('show'); fab.setAttribute('aria-expanded', s); });
+
+  const form = document.querySelector('form.contact');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(f => {
+      const err = f.parentElement.querySelector('.err');
+      const bad = !f.value.trim() || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
+      if (err) err.textContent = bad ? (f.type === 'email' ? '請輸入正確的公司信箱' : '此欄必填') : '';
+      if (bad) ok = false;
+    });
+    if (!ok) return;
+    form.innerHTML = '<p class="ok">試作版不會真的送出。正式上線時，這裡會接 Webflow 表單，並顯示「已收到您的詢問，將於一個工作天內回覆」。</p>';
+  });
+  if (form) form.addEventListener('input', e => { const err = e.target.parentElement.querySelector('.err'); if (err) err.textContent = ''; });
+}

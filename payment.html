@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>支付驗證 | SVS Lab 試作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="proto">試作版（不對外）：目前完成首頁與「支付」大類頁，其他頁面連結為預留位置。</div>
+
+<header class="top">
+ <div class="bar">
+  <a class="logo" href="index.html"><b>SVS</b><span>SVS Lab<small>安合規律檢驗 · Applus+ 聯盟</small></span></a>
+  <nav class="main" aria-label="主選單">
+   <div><a href="cybersecurity-lab.html">資安實驗室</a>
+    <div class="drop"><a href="#">滲透測試</a><a href="#">弱點掃描</a><a href="#">源碼檢測</a><a href="#">SBOM 與供應鏈安全</a><a href="#">韌體與嵌入式系統</a><p class="note">四大類共用的技術檢測能力</p></div></div>
+   <div><a href="payment.html" aria-current="page">支付</a>
+    <div class="drop"><a href="payment.html#svc">EMVCo L1–L3</a><a href="payment.html#svc">PCI PTS / PIN Security</a><a href="payment.html#svc">PCI MPoC</a><a href="payment.html#svc">PCI DSS 與 3DS（QSA）</a><a href="payment.html#svc">ASV 弱點掃描</a></div></div>
+   <div><a href="eu-cra.html">EU CRA</a>
+    <div class="drop"><a href="#">CRA 範圍界定與分類</a><a href="#">EN 18031（RED-DA）</a><a href="#">技術文件與 EU DoC</a><a href="#">CE 標誌取得路徑</a></div></div>
+   <div><a href="medical-device.html">醫療器材</a>
+    <div class="drop"><a href="#">IEC 81001-5-1</a><a href="#">FDA §524B</a><a href="#">EU MDR 公告機構</a><a href="#">NMPA / TFDA 對應</a><a href="#">ISO 13485 QMS 整合</a></div></div>
+   <div><a href="product-safety.html">安規</a>
+    <div class="drop"><a href="#">電氣安全</a><a href="#">EMC</a><a href="#">無線 RF</a><a href="#">CE / BSMI</a><p class="note">服務範圍待實驗室確認</p></div></div>
+   <div><a href="insights.html">知識與活動</a>
+    <div class="drop"><a href="#">知識專欄</a><a href="#">培訓課程</a><a href="#">研討會與活動精華</a></div></div>
+   <div><a href="about.html">關於我們</a>
+    <div class="drop"><a href="#">實驗室介紹</a><a href="#">認證與資格</a><a href="#">成功案例</a><a href="#">Applus+ 聯盟</a><a href="#">合作流程與 GMA 平台</a></div></div>
+  </nav>
+  <div class="tools"><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
+  <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<section class="band dark">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">首頁</a> › 支付</p>
+  <h1>支付產品驗證：從晶片、終端到交易網路</h1>
+  <p class="lead">終端硬體、核心程式、線上交易與手機收款軟體，涵蓋 EMVCo 與 PCI SSC 計畫，由同一家實驗室統一負責。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#contact">預約支付驗證諮詢</a><a class="btn ghost" href="#svc">看服務項目</a></div>
+ </div>
+</section>
+
+<nav class="subnav" aria-label="本頁段落"><div class="scroll">
+ <a href="#who">適用對象</a><a href="#regs">相關法規</a><a href="#svc">服務項目</a><a href="#emvco">EMVCo 三階段</a><a href="#process">流程與時程</a><a href="#creds">資格證明</a><a href="#faq">常見問題</a><a href="#posts">相關文章</a><a href="#contact">聯絡我們</a>
+</div></nav>
+
+<section class="band" id="who">
+ <div class="wrap">
+  <p class="kicker">適用對象</p>
+  <h2>這些產品和企業需要支付驗證</h2>
+  <ul class="who" style="margin-top:20px">
+   <li><b>支付終端製造商</b><br>POS、讀卡機、POI 裝置</li>
+   <li><b>EMV 核心程式開發商</b><br>接觸式與感應式 kernel</li>
+   <li><b>SoftPOS／手機收款 App</b><br>用市售手機當收款終端</li>
+   <li><b>收單機構與支付服務商</b><br>處理、傳輸或儲存卡號的系統</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="regs">
+ <div class="wrap">
+  <p class="kicker">相關法規與規範</p>
+  <h2>四個主管單位，同一台設備</h2>
+  <div class="scroll" style="margin-top:20px">
+  <table class="stack">
+   <thead><tr><th>誰在要求</th><th>規範</th><th>沒有通過會怎樣</th></tr></thead>
+   <tbody>
+    <tr><td>EMVCo · 國際卡組織</td><td>EMVCo Level 1–3、卡組織測試計畫</td><td>終端無法受理交易</td></tr>
+    <tr><td>PCI SSC · 收單機構</td><td>PCI DSS、PTS、PIN Security、3DS、ASV 掃描</td><td>收單合約的條件，每年都要更新</td></tr>
+    <tr><td>PCI SSC</td><td>PCI MPoC</td><td>手機收款軟體無法上架使用</td></tr>
+    <tr><td>歐盟</td><td>EU Cyber Resilience Act（自 2027 年 12 月起）</td><td>支付終端屬含數位元素產品，進入歐盟需另備 CRA 文件</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p style="margin-top:16px">已經有 PTS 或 MPoC 證據？這些可以沿用到 CRA。<a href="eu-cra.html">看 CRA 途徑 →</a></p>
+ </div>
+</section>
+
+<section class="band" id="svc">
+ <div class="wrap">
+  <p class="kicker">服務項目</p>
+  <h2>完整支付技術堆疊，一家實驗室完成</h2>
+  <div class="svc" style="margin-top:24px">
+   <div class="card"><h3>EMVCo L1–L3</h3><p>終端硬體、支付核心程式與卡組織網路測試，完整三階段驗證。</p><div class="std"><span>接觸式</span><span>感應式</span><span>卡組織網路</span></div></div>
+   <div class="card"><h3>PCI DSS 與 3DS</h3><p>由 QSA 主導審查支付環境，完成後核發 ROC 與 AOC；3-D Secure 一併測試。</p><div class="std"><span>DSS v4.0</span><span>3DS</span><span>ROC · AOC</span></div></div>
+   <div class="card"><h3>PCI PTS</h3><p>終端與 POI 裝置的實體防竄改與韌體安全測試。</p><div class="std"><span>防竄改</span><span>韌體</span></div></div>
+   <div class="card"><h3>PIN Security</h3><p>PIN 輸入裝置、PIN 管理與金鑰處理流程的邏輯安全審查。</p><div class="std"><span>PED</span><span>金鑰管理</span></div></div>
+   <div class="card"><h3>PCI MPoC</h3><p>市售（COTS）智慧型手機作為支付終端時的軟體安全測試。</p><div class="std"><span>COTS</span><span>SoftPOS</span></div></div>
+   <div class="card"><h3>ASV 弱點掃描</h3><p>由核准掃描廠商執行每季外部弱點掃描，報告可直接供稽核。</p><div class="std"><span>每季</span><span>外部掃描</span></div></div>
+  </div>
+  <p style="margin-top:18px;color:var(--mute)">背後的滲透測試、源碼檢測與韌體分析，由<a href="cybersecurity-lab.html">資安實驗室</a>執行。</p>
+ </div>
+</section>
+
+<section class="band alt" id="emvco">
+ <div class="wrap">
+  <p class="kicker">深入說明</p>
+  <h2>EMVCo Level 1–3：三道核准，依序進行</h2>
+  <div class="grid3" style="margin-top:24px">
+   <div class="card"><h3>Level 1 · 硬體</h3><p>終端能與各類 EMV 卡片正常通訊，包含接觸式（ISO/IEC 7816）與感應式（ISO/IEC 14443）的訊號與協定時序。</p></div>
+   <div class="card"><h3>Level 2 · 核心程式</h3><p>應用程式選擇、風險管理、持卡人驗證與密文產生，完全依規格執行交易。</p></div>
+   <div class="card"><h3>Level 3 · 網路</h3><p>已驗證的硬體與核心程式，上線前與收單機構及卡組織網路做端到端整合測試。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="wrap">
+  <p class="kicker">流程與時程</p>
+  <h2>四個步驟，從範疇到最終報告</h2>
+  <ol class="steps" style="margin-top:24px">
+   <li><h3>範疇界定</h3><p>先定義產品層級、適用計畫與測試深度，給你固定的範疇、報價與時程。</p></li>
+   <li><h3>測試執行</h3><p>依約定範疇測試；發現重大問題立即通知，不等最終報告。</p></li>
+   <li><h3>報告與修復建議</h3><p>依各計畫的送件格式出具報告，附風險分級與具體修復建議。</p></li>
+   <li><h3>複測與送件</h3><p>驗證修復成果，重新出具報告，協助送交 EMVCo、PCI SSC 或卡組織。</p></li>
+  </ol>
+  <p style="margin-top:18px;color:var(--mute)">時程依產品類型與驗證等級而定。開發早期先做差距分析，可以在正式審查計時前就找出不符合項。專案進度可在 <a href="#">GMA 平台</a>上追蹤。</p>
+ </div>
+</section>
+
+<section class="band dark" id="creds">
+ <div class="wrap">
+  <p class="kicker">資格證明</p>
+  <h2>做這些驗證，我們有這些資格</h2>
+  <div class="badges" style="margin-top:24px">
+   <div class="badge"><b>PCI QSA · ASV</b><span>PCI SSC 認可，DSS 審查與每季掃描由台北實驗室執行</span></div>
+   <div class="badge"><b>ISO/IEC 17025</b><span>認證測試實驗室</span></div>
+   <div class="badge"><b>Applus+ Laboratories</b><span>EMVCo 認可實驗室量能透過 Applus+ 聯盟提供</span></div>
+  </div>
+  <p style="margin-top:20px"><a href="about.html" style="color:#fff">查看完整認證與資格 →</a></p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:860px">
+  <p class="kicker">常見問題</p>
+  <h2>支付驗證常見問題</h2>
+  <details><summary>驗證應該從哪裡開始？</summary><p>建議先做範圍界定諮詢。依產品所在的層級（硬體、韌體、軟體或系統），協助你規劃合適的驗證組合。</p></details>
+  <details><summary>驗證通常需要多久？</summary><p>依產品類型與驗證等級而定。越早在開發階段與實驗室合作，越能縮短上市時程。</p></details>
+  <details><summary>PCI DSS、3DS、PIN Security、ASV 也能一起做嗎？</summary><p>可以。我們是 PCI SSC 認可的 QSA 與 ASV，硬體、韌體、軟體與流程都由同一個窗口負責。</p></details>
+  <details><summary>SVS Lab 和 Applus+ Laboratories 是什麼關係？</summary><p>SVS Lab 是 Applus+ Laboratories 的聯盟夥伴與認可實驗室。一次委託即可涵蓋整個技術層級，PTS 與 MPoC 的證據也能延用到 DSS 範圍。</p></details>
+ </div>
+</section>
+
+<section class="band alt" id="posts">
+ <div class="wrap">
+  <p class="kicker">相關文章</p>
+  <h2>支付安全知識專欄</h2>
+  <div class="grid3" style="margin-top:24px">
+   <a class="post" href="https://www.securevectors.com/zh-hant/news/pci-dss-risk-entry-points-defense"><div class="pic">PCI DSS</div><div class="meta"><small>2026 年 11 月 24 日 · <span class="ext">安律國際 SecureVectors ↗</span></small><h3>擋了異常登入，資料就安全了嗎？三大風險入口與 PCI DSS 防護</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/zh-hant/news/pci-dss-12-requirements-explained"><div class="pic">PCI DSS</div><div class="meta"><small>2026 年 11 月 23 日 · <span class="ext">安律國際 SecureVectors ↗</span></small><h3>第一次接觸 PCI DSS？跟著卡號走一趟，看懂 12 項要求</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/zh-hant/news/pci-dss-6-4-3-11-6-1-payment-page-scripts"><div class="pic">PCI DSS</div><div class="meta"><small>2026 年 10 月 28 日 · <span class="ext">安律國際 SecureVectors ↗</span></small><h3>PCI DSS 6.4.3 與 11.6.1：支付頁面腳本管理與變更偵測</h3></div></a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap grid2">
+  <div><p class="kicker">聯絡實驗室</p><h2>預約支付驗證諮詢</h2><p class="lead">告訴我們產品類型和目標計畫，實驗室團隊 1–2 個工作天內回覆書面範疇、時程與報價。</p></div>
+  <form class="contact" novalidate>
+   <label>姓名 *<input name="name" required><span class="err"></span></label>
+   <label>公司信箱 *<input name="email" type="email" required><span class="err"></span></label>
+   <label>公司 *<input name="company" required><span class="err"></span></label>
+   <label>需求類別<select name="need"><option selected>支付</option><option>EU CRA</option><option>醫療器材</option><option>安規</option><option>資安檢測 / 滲透測試</option><option>其他</option></select></label>
+   <label class="full">產品說明<textarea name="msg" rows="4" placeholder="例如：感應式 POS 終端，需要 EMVCo L1–L3 與 PCI PTS"></textarea></label>
+   <div class="full"><button class="btn" type="submit">送出詢問</button></div>
+  </form>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>SVS Lab 安合規律檢驗</h4><p>ISO/IEC 17025 認證資安測試實驗室 · Applus+ Laboratories 聯盟夥伴 · 台灣台北</p></div>
+   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付</a><a href="eu-cra.html">EU CRA</a><a href="medical-device.html">醫療器材</a><a href="product-safety.html">安規</a></div>
+   <div><h4>資源</h4><a href="#">知識專欄</a><a href="#">培訓課程</a><a href="#">合作流程與 GMA 平台</a></div>
+   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="#">認證與資格</a><a href="#">成功案例</a><a href="#">隱私權政策</a></div>
+  </div>
+  <p class="legal">© Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司</p>
+ </div>
+</footer>
+
+<button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>線上諮詢</button>
+<div class="chat-box" role="dialog" aria-label="線上諮詢">
+ <header><b>SVS Lab 實驗室</b><small>週一至週五 09:00–18:00 真人回覆</small></header>
+ <div class="body">試作版示意。正式上線時，這裡換成線上對話工具（例如 tawk.to 或 Crisp）的視窗，訪客直接在網頁上打字，同事在手機 App 或後台即時回覆。非上班時間改為留言，隔天回覆。</div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
