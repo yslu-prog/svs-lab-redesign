@@ -28,6 +28,17 @@ def text_of(fragment):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+def newtab(s):
+    """所有連結（站內、站外）都另開新視窗；同頁錨點、mailto、tel 除外。"""
+    def f(m):
+        tag = m.group(0)
+        if "target=" in tag: return tag
+        href = re.search(r'href="([^"]*)"', tag)
+        if not href or href.group(1).startswith(("#", "mailto:", "tel:", "javascript:")): return tag
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    return re.sub(r"<a\b[^>]*>", f, s)
+
+
 index = []
 sitemap = {}
 for page in sorted((root / "src" / "pages").glob("*.html")):
@@ -38,7 +49,7 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     h = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else header
     body = body.replace("{{contact}}", contact.replace("{{need}}", meta.get("need", "")))
     out = HEAD.format(title=meta["title"], desc=meta.get("desc", ""), body=meta.get("body", "")) + h + body + footer
-    (root / page.name).write_text(out, encoding="utf-8")
+    (root / page.name).write_text(newtab(out), encoding="utf-8")
     print("built", page.name)
 
     # 搜尋索引：每個有 id 的 section 一筆，標題取該段的 h1/h2
@@ -85,7 +96,7 @@ sm_body = f"""<section class="band">
  </div>
 </section>
 """
-(root / "sitemap.html").write_text(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="") + header + sm_body + footer, encoding="utf-8")
+(root / "sitemap.html").write_text(newtab(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="") + header + sm_body + footer), encoding="utf-8")
 print("built sitemap.html")
 
 # 知識與培訓頁的文章卡片也各自成為一筆
