@@ -60,8 +60,8 @@
   <div class="grid2" style="margin-top:24px">
    <div class="card accent"><h3>CRA 範圍界定與分類</h3><p>判定一般類、重要類（第 I / II 級）或關鍵類，這項判定決定您的符合性路徑。</p></div>
    <div class="card accent"><h3>CRA 差距分析</h3><p>對照基本要求進行審查，提供排序後的改善藍圖。</p></div>
-   <div class="card accent"><h3>EN 18031 符合性測試</h3><p>於台北 ISO/IEC 17025 實驗室獨立測試，詳見下方 <a href="#en18031">EN 18031 檢測</a>。</p></div>
-   <div class="card accent"><h3>技術文件與 EU DoC</h3><p>SBOM、測試證據，以及支撐歐盟符合性聲明（DoC）的技術文件；CE 標誌取得路徑逐一模組說明。</p></div>
+   <div class="card accent"><h3>EN 18031 符合性測試</h3><p>於台北實驗室獨立測試，詳見下方 <a href="#en18031">EN 18031 檢測</a>。</p></div>
+   <div class="card accent"><h3>技術文件與符合性聲明（EU DoC）</h3><p>SBOM、測試證據，以及支撐歐盟符合性聲明（DoC）的技術文件；CE 標誌取得路徑逐一模組說明。</p></div>
    <div class="card accent"><h3>軟體與 App 安全測試</h3><p>由<a href="cybersecurity-lab.html">資安實驗室</a>執行滲透測試與源碼檢測。</p></div>
    <div class="card accent"><h3>SBOM 與弱點處理流程檢視</h3><p>機器可讀 SBOM（SPDX / CycloneDX），並檢視上市後的弱點處理流程。</p></div>
   </div>
@@ -74,7 +74,7 @@
   <p class="kicker">EN 18031（RED）檢測</p>
   <h2>RED 已強制實施，EN 18031 也是銜接 CRA 的基礎</h2>
   <p class="lead">EN 18031 是 RED 網路安全要求的調和標準：網路防護（-1）、個資保護（-2）、金融資產保護（-3）。檢測產出的技術文件與 SBOM，也可作為後續 CRA 合規的基礎。</p>
-  <h3 style="margin-top:28px">檢測範圍決定工作量</h3>
+  <h3 style="margin-top:28px">測試範圍決定工作量</h3>
   <div class="scroll">
    <table>
     <thead><tr><th>範圍</th><th>適合情境</th><th>必備條件</th><th>工作量與時程</th></tr></thead>
@@ -88,12 +88,12 @@
   <h3 style="margin-top:32px">8 步檢測流程</h3>
   <ol class="steps n8" style="margin-top:14px">
    <li><h3>樣品與架構交付</h3><p>實體裝置、App、Server 存取資訊與技術文件。</p><span class="who-does">製造商</span></li>
-   <li><h3>EN 18031 差距分析</h3><p>逐項比對標準與技術文件，先找出不符合項目。</p><span class="who-does">SVS Lab</span></li>
-   <li><h3>適用性判定與設計審查</h3><p>依決策樹判定各機制適用性，並審查 SDLC 紀錄。</p><span class="who-does">製造商 ⇄ SVS Lab</span></li>
-   <li><h3>SBOM 與元件掃描</h3><p>找出第三方元件的已知弱點（CVE），有無原始碼皆可。</p><span class="who-does">SVS Lab</span></li>
-   <li><h3>安全測試</h3><p>功能完整性與充分性評鑑：ACM、AUM、SCM、SUM、SSM、GEC 等機制。</p><span class="who-does">SVS Lab · 常見延誤環節</span></li>
-   <li><h3>漏洞修補與複測</h3><p>研發團隊修補並調整設計，實驗室複測直到確認修正。</p><span class="who-does">製造商 ⇄ SVS Lab · 常見延誤環節</span></li>
-   <li><h3>報告與公告機構評估</h3><p>依 ISO/IEC 17025 出具報告；如需評估可銜接 Applus+ Laboratories NB 0370。</p><span class="who-does">SVS Lab → Applus+ Laboratories NB</span></li>
+   <li><h3>EN 18031 差距分析</h3><p>逐項比對標準與技術文件，先找出不符合項目。</p><span class="who-does">安合規律</span></li>
+   <li><h3>適用性判定與設計審查</h3><p>依決策樹判定各機制適用性，並審查 SDLC 紀錄。</p><span class="who-does">製造商 ⇄ 安合規律</span></li>
+   <li><h3>SBOM 與元件掃描</h3><p>找出第三方元件的已知弱點（CVE），有無源碼皆可。</p><span class="who-does">安合規律</span></li>
+   <li><h3>安全測試</h3><p>功能完整性與充分性評鑑：ACM、AUM、SCM、SUM、SSM、GEC 等機制。</p><span class="who-does">安合規律 · 常見延誤環節</span></li>
+   <li><h3>漏洞修補與複測</h3><p>研發團隊修補並調整設計，實驗室複測直到確認修正。</p><span class="who-does">製造商 ⇄ 安合規律 · 常見延誤環節</span></li>
+   <li><h3>報告與公告機構評估</h3><p>出具檢測報告；如需評估可銜接 Applus+ Laboratories NB 0370。</p><span class="who-does">安合規律 → Applus+ Laboratories NB</span></li>
    <li><h3>上市與文件保存</h3><p>備妥報告與技術文件，供主管機關透過授權代表調閱。</p><span class="who-does">製造商</span></li>
   </ol>
   <h3 style="margin-top:32px">送測前最常見的 3 個缺口</h3>
