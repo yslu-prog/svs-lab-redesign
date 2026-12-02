@@ -22,6 +22,23 @@
     }), { root: track, threshold: .6 });
     slides.forEach(s => io.observe(s));
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+
+    // 自動播放：每 6 秒換一張；滑鼠移入、鍵盤聚焦、分頁切走時暫停；系統設定「減少動態」時不自動播放
+    const hero = document.querySelector('.hero');
+    const pauseBtn = document.querySelector('.hero-ctl .pause');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userPaused = reduce, hover = false, timer = null;
+    const tick = () => { if (!userPaused && !hover && !document.hidden) go(cur + 1); };
+    const start = () => { clearInterval(timer); timer = setInterval(tick, 6000); };
+    const setPaused = p => { userPaused = p; pauseBtn.textContent = p ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', p ? '播放輪播' : '暫停輪播'); };
+    setPaused(userPaused);
+    pauseBtn.addEventListener('click', () => { setPaused(!userPaused); start(); });
+    hero.addEventListener('mouseenter', () => { hover = true; });
+    hero.addEventListener('mouseleave', () => { hover = false; });
+    hero.addEventListener('focusin', () => { hover = true; });
+    hero.addEventListener('focusout', () => { hover = false; });
+    [...dotBtns, document.querySelector('.prev'), document.querySelector('.next')].forEach(b => b.addEventListener('click', start));
+    start();
   }
 
   const fab = document.querySelector('.chat-fab');
