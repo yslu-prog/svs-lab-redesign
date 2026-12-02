@@ -376,8 +376,9 @@ footer .social.social-row{display:flex;align-items:center;height:30px;margin-top
 /* 我們是誰：標籤；為製造商設計：左右對齊與條列 */
 .cred-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .cred-tags span{font-size:12.5px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:light-dark(var(--navy),#7cc6ea);white-space:nowrap}
-.justify .card p,.justify .card li{text-align:justify;text-justify:inter-character}
+.justify .card p,.cred p,.step p{text-align:justify;word-break:normal;line-break:strict}
 ul.dash{list-style:none;margin:0;padding:0;color:var(--mute)}
 ul.dash li{position:relative;padding-left:14px;margin:0 0 6px}
 ul.dash li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--c,var(--cyan))}
 @media(max-width:1100px) and (min-width:861px){.track.n5{grid-template-columns:repeat(3,minmax(0,1fr))}.track.n5::before,.track.n5::after,.track.n5 .run{display:none}}
+.justify .card li{word-break:normal;line-break:strict}
