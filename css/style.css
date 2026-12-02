@@ -350,3 +350,23 @@ footer .legal a.inline{display:inline}
 /* footer 連結固定列高，社群圖示對齊「服務」欄第 5 列（安規） */
 footer .cols>div>a{display:flex;align-items:center;height:30px;padding:0}
 footer .social.social-row{display:flex;align-items:center;height:30px;margin-top:30px}
+
+.proto a{margin-left:10px;font-weight:600;color:inherit}
+/* 網站架構圖（試作用，上線不會出現） */
+.sm-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.sm-nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:600;font-size:14px;background:var(--card)}
+.sm-nav a i{width:9px;height:9px;border-radius:2px;background:var(--c,transparent)}
+.sm-home{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card);margin-bottom:18px}
+.sm-home h3 a,.sm-page h3 a{text-decoration:none}
+.sm-home ol{columns:2;column-gap:36px;margin:10px 0 0;padding-left:1.4em}
+.sm-home li,.sm-page li{margin:3px 0;break-inside:avoid}
+.sm-home li a,.sm-page li a{text-decoration:none}
+.sm-home li a:hover,.sm-page li a:hover{text-decoration:underline}
+.sm-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sm-page{border:1px solid var(--line);border-top:5px solid var(--c,var(--line));border-radius:4px 4px 14px 14px;padding:16px 18px;background:var(--card)}
+.sm-page h3{color:var(--cink);margin-bottom:6px}
+.sm-page ol{margin:0;padding-left:1.3em;color:var(--mute);font-size:15px}
+.sm-page li a{color:var(--ink)}
+.sm-note{font-size:13px;color:var(--mute)}
+.sm-foot{margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.sm-home ol{columns:1}}

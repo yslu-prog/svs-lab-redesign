@@ -29,6 +29,7 @@ def text_of(fragment):
 
 
 index = []
+sitemap = {}
 for page in sorted((root / "src" / "pages").glob("*.html")):
     raw = page.read_text(encoding="utf-8")
     meta_line, body = raw.split("\n", 1)
@@ -42,8 +43,15 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
 
     # 搜尋索引：每個有 id 的 section 一筆，標題取該段的 h1/h2
     page_title = meta["title"].split("｜")[0]
-    for m in re.finditer(r'<section[^>]*?(?:id="([^"]+)")?[^>]*>(.*?)</section>', body, flags=re.S):
-        sid, sec = m.group(1), m.group(2)
+    secs = []
+    for m in re.finditer(r'<section([^>]*)>(.*?)</section>', body, flags=re.S):
+        im = re.search(r'\bid="([^"]+)"', m.group(1))
+        sid, sec = (im.group(1) if im else None), m.group(2)
+        km = re.search(r'<p class="kicker">(.*?)</p>', sec, flags=re.S)
+        hm0 = re.search(r"<h[123][^>]*>(.*?)</h[123]>", sec, flags=re.S)
+        if sid:
+            label = text_of(km.group(1)) if km else (text_of(hm0.group(1)) if hm0 else sid)
+            secs.append((sid, label))
         if sid in ("contact",):
             continue
         hm = re.search(r"<h[12][^>]*>(.*?)</h[12]>", sec, flags=re.S)
@@ -52,6 +60,33 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
         if len(txt) < 20:
             continue
         index.append({"page": page_title, "title": title, "url": page.name + (f"#{sid}" if sid else ""), "text": txt[:1500]})
+
+    sitemap[page.name] = {"title": page_title, "cls": meta.get("body", ""), "secs": secs or [("top", "（單頁內容）")]}
+
+# 網站架構圖：試作用頁面，只從頁首黃色橫條進入；不進搜尋索引
+ORDER = ["cybersecurity-lab.html", "payment.html", "eu-cra.html", "medical-device.html", "product-safety.html", "insights.html", "about.html", "privacy.html"]
+NAMES = {"index.html": "首頁", "cybersecurity-lab.html": "資安實驗室", "payment.html": "支付", "eu-cra.html": "EU CRA", "medical-device.html": "醫療器材", "product-safety.html": "安規", "insights.html": "新聞與培訓", "about.html": "關於我們", "privacy.html": "隱私權宣告"}
+esc = html.escape
+li = lambda f, sid, t: f'<li><a href="{f}#{sid}">{esc(t)}</a></li>'
+home = sitemap["index.html"]
+home_items = "".join(li("index.html", sid, ("輪播：支付 → EU CRA → 醫療器材 → 安規" if sid == "hero" else t)) for sid, t in home["secs"])
+nav = "".join(f'<a class="{sitemap[f]["cls"]}" href="{f}"><i></i>{NAMES[f]}</a>' for f in ORDER[:-1])
+cards = "".join(f'<div class="sm-page {sitemap[f]["cls"]}"><h3><a href="{f}">{NAMES[f]}</a></h3><ol>' + "".join(li(f, sid, t) for sid, t in sitemap[f]["secs"]) + "</ol></div>" for f in ORDER)
+sm_body = f"""<section class="band">
+ <div class="wrap">
+  <p class="kicker">試作用・上線前刪除</p>
+  <h1>網站架構圖</h1>
+  <p class="sm-note">由 build.py 依各頁內容自動產生；點任何一項可直接跳到該頁該段。</p>
+  <p class="kicker" style="margin-top:22px">Header 選單</p>
+  <div class="sm-nav">{nav}<a href="index.html#contact">索取報價</a></div>
+  <div class="sm-home"><h3><a href="index.html">首頁</a></h3><ol>{home_items}</ol></div>
+  <div class="sm-pages">{cards}</div>
+  <div class="sm-foot"><b>Footer（每頁都有）</b>　服務：資安實驗室｜支付｜具數位元素產品（CRA）｜醫療器材（MDR／FDA）｜安規　·　資源：知識｜培訓　·　公司：關於我們｜認證與資格｜成功案例　·　底部：版權、<a href="privacy.html">隱私權政策</a></div>
+ </div>
+</section>
+"""
+(root / "sitemap.html").write_text(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="") + header + sm_body + footer, encoding="utf-8")
+print("built sitemap.html")
 
 # 知識與培訓頁的文章卡片也各自成為一筆
 ins = (root / "src" / "pages" / "insights.html").read_text(encoding="utf-8")
