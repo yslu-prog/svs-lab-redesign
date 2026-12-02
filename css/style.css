@@ -221,3 +221,54 @@ img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-
 .slide h1{font-size:clamp(28px,3.3vw,44px)}
 .slide.img>div{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 @media(max-width:760px){.slide.img>div{grid-template-columns:1fr}}
+
+/* ===== 參考 SVS-lab-brochure：認證三欄、流程軌道、footer ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--mono:"IBM Plex Mono",ui-monospace,monospace;--navy:#004f78}
+.nw{white-space:nowrap}
+.base-band{padding-block:clamp(24px,3vw,40px) 0}
+.base-band .base{margin-top:0}
+.creds3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.cred{padding:24px 24px 24px 0}
+.cred+.cred{padding-left:24px;border-left:1px solid var(--line)}
+.cred-logo{display:block;height:44px;width:auto;max-width:100%;margin:0 0 16px auto}
+.cred h3{font-size:18px;color:light-dark(var(--navy),#7cc6ea);margin-bottom:8px}
+.cred p{font-size:15.5px;color:var(--mute);margin:0}
+@media(max-width:860px){.creds3{grid-template-columns:1fr}.cred+.cred{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.track{position:relative;list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.track::before,.track::after{content:"";position:absolute;top:27px;left:28px;right:28px;height:3px;border-radius:2px;background:var(--line)}
+.track::after{background:linear-gradient(90deg,var(--cyan),var(--navy),var(--orange));transform:scaleX(var(--p,0));transform-origin:left;transition:transform 1.6s var(--ease);z-index:0}
+.step{position:relative;z-index:1}
+.track .dot{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--card);border:3px solid var(--line);font:500 17px var(--mono);color:var(--mute);transition:transform .4s var(--ease),box-shadow .4s,background .4s,border-color .4s}
+.step.lit .dot{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 0 0 8px rgba(35,182,188,.18);animation:pulse 2.4s ease-out 1}
+.step.now .dot{transform:scale(1.12);box-shadow:0 0 0 10px rgba(35,182,188,.22)}
+.step h3{font-size:18px;color:light-dark(var(--navy),#7cc6ea);margin:18px 0 2px}
+.step .en{font:500 12px var(--mono);color:var(--mute);display:block;margin-bottom:10px}
+.step p{font-size:15px;color:var(--mute);margin:0}
+.when{display:inline-block;font-size:14px;font-weight:600;color:#c2461a;background:#fdeee8;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.when small{display:block;font-weight:400;color:#4b5a69}
+.track .run{position:absolute;top:22px;left:28px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--cyan),0 0 16px 4px rgba(35,182,188,.7);z-index:1;opacity:0}
+.track.loop .run{animation:run 6.4s linear infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(35,182,188,.5)}100%{box-shadow:0 0 0 8px rgba(35,182,188,.18)}}
+@keyframes run{0%{left:28px;opacity:0}5%{opacity:1}92%{opacity:1}100%{left:calc(100% - 42px);opacity:0}}
+@keyframes runv{0%{top:28px;opacity:0}5%{opacity:1}92%{opacity:1}100%{top:calc(100% - 42px);opacity:0}}
+@media(max-width:860px){.track{grid-template-columns:1fr;gap:28px}.track::before,.track::after{top:28px;bottom:28px;left:26px;right:auto;width:3px;height:auto}.track::after{transform:scaleY(var(--p,0));transform-origin:top}.step{display:grid;grid-template-columns:56px 1fr;gap:0 18px}.step h3{margin-top:12px}.step>*:not(.dot){grid-column:2}.track .dot{grid-row:1/span 4}.track .run{left:21px;top:28px}.track.loop .run{animation-name:runv}}
+@media(prefers-reduced-motion:reduce){.track .run{display:none}}
+
+/* footer：brochure 的淺色設計 */
+footer{background:var(--card);color:var(--mute);border-top:1px solid var(--line);font-size:14px}
+footer h4{color:light-dark(var(--navy),#7cc6ea)}
+footer a{color:var(--mute)}
+footer a:hover{color:light-dark(var(--navy),#fff)}
+footer b{color:var(--ink)!important}
+.foot-logos{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-brand .mark{height:40px;width:auto;display:block}
+.wordmark{display:flex;flex-direction:column;font:700 11.5px/1.08 "IBM Plex Sans",sans-serif;letter-spacing:.06em;color:var(--navy)}
+.wordmark b{color:var(--cyan)!important;font-weight:700}
+.logo-sep{width:1px;height:32px;background:var(--line);flex:none}
+.foot-logos .applus{height:30px;width:auto;display:block}
+footer .legal{border-top:1px solid var(--line);color:var(--mute)}
+ul.tier{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
+ul.tier li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.ddots{display:inline-flex;gap:4px;flex:none;padding-top:6px}
+.ddots i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}

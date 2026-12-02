@@ -45,6 +45,26 @@
   const box = document.querySelector('.chat-box');
   if (fab) fab.addEventListener('click', () => { const s = box.classList.toggle('show'); fab.setAttribute('aria-expanded', s); });
 
+  // 流程軌道：捲到畫面時依序點亮，之後光點沿軌道循環
+  const trackEl = document.getElementById('track');
+  if (trackEl) {
+    const steps = [...trackEl.querySelectorAll('.step')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      trackEl.style.setProperty('--p', 1);
+      steps.forEach((s, i) => setTimeout(() => s.classList.add('lit'), still ? 0 : i * 400));
+      if (still) return;
+      setTimeout(() => {
+        trackEl.classList.add('loop');
+        let n = 0;
+        const tick = () => { steps.forEach((x, j) => x.classList.toggle('now', j === n)); n = (n + 1) % steps.length; };
+        tick(); setInterval(tick, 1600);
+      }, 1800);
+    }), { threshold: .35 }).observe(trackEl);
+  }
+
   const filter = document.querySelector('.filter');
   if (filter) {
     const posts = [...document.querySelectorAll('#articles .post')];
