@@ -15,9 +15,11 @@ securevectorlab.com（繁中）改版的靜態試作版：內容取自現有網�
 
 大類頁模板：適用對象 → 相關法規 → 服務項目 → 流程與時程 → 資格證明 → 常見問題 → 相關文章 → 聯絡表單
 
-## 怎麼修改
-- 頁面內容在 `src/pages/`，共用的 header、footer、聯絡表單在 `src/partials/`
-- 改完執行 `python3 build.py`，會重新產生根目錄的 .html
+## 怎麼修改（在 GitHub 網頁上）
+- **改文字**：到 `src/pages/` 打開要改的頁面（例如 `index.html` 是首頁），按右上角鉛筆圖示，改完按「Commit changes」
+- **改 header、footer、聯絡表單**：在 `src/partials/`，改一次所有頁面都會更新
+- 存檔後約 1 分鐘，GitHub 會自動重新產生頁面（Actions 分頁可以看到進度），再過約 1 分鐘網站更新
+- **不要直接改根目錄的 .html**：那些是自動產生的，下次產生時會被蓋掉
 - 樣式在 `css/style.css`，互動在 `js/main.js`
 
 ## 注意
