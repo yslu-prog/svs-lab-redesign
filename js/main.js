@@ -90,4 +90,61 @@
     form.innerHTML = '<p class="ok">試作版不會真的送出。正式上線時，這裡會接 Webflow 表單，並顯示「已收到您的詢問，將於一個工作天內回覆」。</p>';
   });
   if (form) form.addEventListener('input', e => { const err = e.target.parentElement.querySelector('.err'); if (err) err.textContent = ''; });
+
+
+  // 回到頁首
+  const toTop = document.querySelector('.to-top');
+  if (toTop) {
+    const onScroll = () => { toTop.hidden = scrollY < 600; };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // 「聯絡實驗室」打開線上諮詢
+  document.querySelectorAll('.open-chat').forEach(b => b.addEventListener('click', () => {
+    const box = document.querySelector('.chat-box'), fab = document.querySelector('.chat-fab');
+    box.classList.add('show'); fab.setAttribute('aria-expanded', true);
+  }));
+
+  // 首頁「最新知識」：當月培訓／活動卡片排第一格，並隱藏最後一篇文章
+  const latest = document.querySelector('.latest');
+  if (latest) {
+    const today = new Date().toISOString().slice(0, 10);
+    const ev = [...latest.querySelectorAll('.post.event')].find(e => e.dataset.from <= today && today <= e.dataset.to);
+    latest.querySelectorAll('.post.event').forEach(e => { e.hidden = e !== ev; });
+    if (ev) { latest.prepend(ev); const arts = latest.querySelectorAll('.post.article'); arts[arts.length - 1].hidden = true; }
+  }
+
+  // 上傳區：拖曳或點選，列出已選檔案
+  document.querySelectorAll('.drop-zone').forEach(zone => {
+    const input = zone.querySelector('input'), list = zone.parentElement.querySelector('.file-list');
+    let files = [];
+    const render = () => { list.innerHTML = ''; files.forEach((f, i) => { const li = document.createElement('li'); li.textContent = `${f.name}（${Math.max(1, Math.round(f.size / 1024))} KB）`; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '移除 ' + f.name); x.onclick = () => { files.splice(i, 1); render(); }; li.append(x); list.append(li); }); };
+    const add = fl => { files = files.concat([...fl]); render(); };
+    input.addEventListener('change', () => { add(input.files); input.value = ''; });
+    ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.remove('over'); }));
+    zone.addEventListener('drop', e => add(e.dataTransfer.files));
+  });
+
+  // 站內搜尋：第一次打開時載入 search-index.json，關鍵字全部符合才列出
+  const sBtn = document.querySelector('.search-btn'), sPanel = document.querySelector('.search-panel');
+  if (sBtn && sPanel) {
+    const q = sPanel.querySelector('input'), out = sPanel.querySelector('.search-results');
+    let idx = null;
+    const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const hl = (t, terms) => terms.reduce((s, w) => s.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`), esc(t));
+    const run = () => {
+      const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (!terms.length || !idx) { out.innerHTML = ''; return; }
+      const hits = idx.map(r => { const hay = (r.title + ' ' + r.text).toLowerCase(); if (!terms.every(w => hay.includes(w))) return null; const score = terms.reduce((n, w) => n + (r.title.toLowerCase().includes(w) ? 3 : 1), 0); return { r, score }; }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
+      if (!hits.length) { out.innerHTML = '<li class="empty">找不到相關內容，試試其他關鍵字，或直接<a href="#contact">聯絡實驗室</a>。</li>'; return; }
+      out.innerHTML = hits.map(({ r }) => { const t = r.text.toLowerCase(), i = Math.max(0, t.indexOf(terms[0]) - 20); const snip = r.text.slice(i, i + 80); return `<li><a href="${esc(r.url)}"><small>${esc(r.page)}</small><b>${hl(r.title, terms)}</b><span>${hl(snip, terms)}</span></a></li>`; }).join('');
+    };
+    const open = o => { sPanel.hidden = !o; sBtn.setAttribute('aria-expanded', o); if (o) { q.focus(); if (!idx) fetch('search-index.json').then(r => r.json()).then(d => { idx = d; run(); }).catch(() => { out.innerHTML = '<li class="empty">搜尋暫時無法使用。</li>'; }); } };
+    sBtn.addEventListener('click', () => open(sPanel.hidden));
+    q.addEventListener('input', run);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sPanel.hidden) { open(false); sBtn.focus(); } });
+    out.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+  }
 }

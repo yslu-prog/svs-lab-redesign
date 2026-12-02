@@ -1,13 +1,34 @@
 <section class="band tint" id="contact">
- <div class="wrap grid2">
-  <div><p class="kicker">聯絡實驗室</p><h2>{{contact_title}}</h2><p class="lead">告訴我們你的產品，實驗室團隊 1–2 個工作天內回覆。視需要安排簡短通話確認範圍，再提供書面範疇、時程與報價，不強制簽約。正式委託前可簽署保密協議（NDA）。</p></div>
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <p class="kicker">預約檢測評估</p>
+   <h2>預約檢測評估，<br>確認您的測試範圍</h2>
+   <p class="lead">請留下聯絡資訊，我們將與您簡短通話，確認測試範圍。正式委託前可簽署保密協議（NDA），確保您的產品資訊安全。</p>
+   <ol class="mini-steps">
+    <li>實驗室團隊檢視產品資訊</li>
+    <li>視需要安排簡短通話，確認範圍</li>
+    <li>提供書面測試範圍、時程與報價</li>
+   </ol>
+   <div class="ask-lab"><p>需要與實驗室進一步討論？</p><button class="btn ghost open-chat" type="button">聯絡實驗室</button></div>
+  </div>
   <form class="contact" novalidate>
-   <label>姓名 *<input name="name" autocomplete="name" required><span class="err"></span></label>
-   <label>公司信箱 *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
-   <label>公司 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
-   <label>需求類別<select name="need">{{need_options}}</select></label>
-   <label class="full">產品說明<textarea name="msg" rows="4" placeholder="產品功能、聯網介面、目標市場、預計需要報告的時間"></textarea></label>
-   <div class="full"><button class="btn" type="submit">取得測試範圍與報價</button><p class="note" style="margin-top:10px">送出本表單即表示您同意我們就您的詢問與您聯繫。我們不會將您的資料提供給第三方。</p></div>
+   <input type="hidden" name="need" value="{{need}}">
+   <label>公司名稱 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>聯絡人 *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>聯絡電話<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>產品名稱／型號<input name="product"></label>
+   <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
+   <label class="full">產品說明 *<textarea name="msg" rows="4" required placeholder="產品功能、聯網介面與目標市場；亦可提供產品網頁連結"></textarea><span class="err"></span></label>
+   <div class="full">
+    <span class="flabel">產品使用手冊或規格書（選填）</span>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </div>
+   <div class="full">
+    <button class="btn" type="submit">取得測試範圍與報價</button>
+    <p class="note" style="margin-top:12px">手冊若目前不便提供，可於確認範圍後再補上；送測建議準備 3 台樣品。<br>資料僅用於評估範圍與報價，並依保密義務保護；除合作實驗室外，不提供給第三方。</p>
+   </div>
   </form>
  </div>
 </section>

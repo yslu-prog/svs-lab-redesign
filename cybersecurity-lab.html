@@ -27,13 +27,20 @@
     <div class="drop"><a href="medical-device.html#stages">IEC 81001-5-1 差距分析</a><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR（NB 3121 / 2764）</a><a href="medical-device.html#regs">NMPA / TFDA</a><a href="medical-device.html#stages">上市後監控</a></div></div>
    <div class="c-safe"><a href="product-safety.html" data-nav="safe">安規</a>
     <div class="drop"><a href="product-safety.html#svc">電氣安全（IEC）</a><a href="product-safety.html#svc">EMC 電磁相容</a><a href="product-safety.html#svc">無線與行動網路</a><a href="product-safety.html#regs">各國市場准入</a><p>透過 Applus+ 實驗室網絡提供</p></div></div>
-   <div><a href="insights.html" data-nav="ins">知識與活動</a>
+   <div><a href="insights.html" data-nav="ins">新聞與培訓</a>
     <div class="drop"><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓課程與研討會</a><a href="insights.html#downloads">簡報與服務簡介下載</a><a href="insights.html#media">媒體報導</a></div></div>
    <div><a href="about.html" data-nav="about">關於我們</a>
     <div class="drop"><a href="about.html#alliance">SVS × Applus+ 聯盟</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><a href="about.html#process">合作流程與 GMA 平台</a></div></div>
   </nav>
-  <div class="tools"><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
+  <div class="tools"><button class="search-btn" type="button" aria-label="站內搜尋" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
   <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
+ </div>
+<div class="search-panel" hidden>
+  <div class="search-inner">
+   <label class="sr" for="site-q">站內搜尋</label>
+   <input id="site-q" type="search" placeholder="搜尋服務、標準或文章，例如：EN 18031、SBOM、PCI" autocomplete="off">
+   <ul class="search-results" aria-live="polite"></ul>
+  </div>
  </div>
 </header>
 <section class="band cat img"><img class="bg" src="assets/img/hero-lab-bench.jpg" alt="" fetchpriority="high">
@@ -137,15 +144,36 @@
  </div>
 </section>
 <section class="band tint" id="contact">
- <div class="wrap grid2">
-  <div><p class="kicker">聯絡實驗室</p><h2>索取資安檢測報價</h2><p class="lead">告訴我們你的產品，實驗室團隊 1–2 個工作天內回覆。視需要安排簡短通話確認範圍，再提供書面範疇、時程與報價，不強制簽約。正式委託前可簽署保密協議（NDA）。</p></div>
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <p class="kicker">預約檢測評估</p>
+   <h2>預約檢測評估，<br>確認您的測試範圍</h2>
+   <p class="lead">請留下聯絡資訊，我們將與您簡短通話，確認測試範圍。正式委託前可簽署保密協議（NDA），確保您的產品資訊安全。</p>
+   <ol class="mini-steps">
+    <li>實驗室團隊檢視產品資訊</li>
+    <li>視需要安排簡短通話，確認範圍</li>
+    <li>提供書面測試範圍、時程與報價</li>
+   </ol>
+   <div class="ask-lab"><p>需要與實驗室進一步討論？</p><button class="btn ghost open-chat" type="button">聯絡實驗室</button></div>
+  </div>
   <form class="contact" novalidate>
-   <label>姓名 *<input name="name" autocomplete="name" required><span class="err"></span></label>
-   <label>公司信箱 *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
-   <label>公司 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
-   <label>需求類別<select name="need"><option>支付</option><option>EU CRA / EN 18031</option><option>醫療器材（FDA / MDR）</option><option>安規</option><option selected>資安檢測 / 滲透測試</option><option>培訓課程</option><option>其他</option></select></label>
-   <label class="full">產品說明<textarea name="msg" rows="4" placeholder="產品功能、聯網介面、目標市場、預計需要報告的時間"></textarea></label>
-   <div class="full"><button class="btn" type="submit">取得測試範圍與報價</button><p class="note" style="margin-top:10px">送出本表單即表示您同意我們就您的詢問與您聯繫。我們不會將您的資料提供給第三方。</p></div>
+   <input type="hidden" name="need" value="資安檢測 / 滲透測試">
+   <label>公司名稱 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>聯絡人 *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>聯絡電話<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>產品名稱／型號<input name="product"></label>
+   <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
+   <label class="full">產品說明 *<textarea name="msg" rows="4" required placeholder="產品功能、聯網介面與目標市場；亦可提供產品網頁連結"></textarea><span class="err"></span></label>
+   <div class="full">
+    <span class="flabel">產品使用手冊或規格書（選填）</span>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </div>
+   <div class="full">
+    <button class="btn" type="submit">取得測試範圍與報價</button>
+    <p class="note" style="margin-top:12px">手冊若目前不便提供，可於確認範圍後再補上；送測建議準備 3 台樣品。<br>資料僅用於評估範圍與報價，並依保密義務保護；除合作實驗室外，不提供給第三方。</p>
+   </div>
   </form>
  </div>
 </section>
@@ -154,15 +182,16 @@
  <div class="wrap">
   <div class="cols">
    <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
-    <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認證資安測試實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p></div>
-   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">金融支付</a><a href="eu-cra.html">EU CRA</a><a href="medical-device.html">醫療器材</a><a href="product-safety.html">安規</a></div>
-   <div><h4>資源</h4><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與活動</a></div>
-   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><a href="privacy.html">隱私權政策</a><div class="social"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3C11.97 4.3 10.4 5.7 10.4 8.27v2.23H8v3h2.4V21z"/></svg></a></div></div>
+    <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認可資安測試實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p>
+    <div class="social"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付</a><a href="eu-cra.html">具數位元素產品（CRA）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="product-safety.html">安規</a></div>
+   <div><h4>資源</h4><a href="insights.html#articles">知識</a><a href="insights.html#events">培訓</a></div>
+   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a></div>
   </div>
-  <p class="legal">2026 © Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司 · 版權所有<br>台灣・台北　資安實驗室｜測試、檢驗與驗證</p>
+  <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司 · 版權所有 · <a class="inline" href="privacy.html">隱私權政策</a></span><span>台灣・台北　資安實驗室｜測試、檢驗與驗證</span></div>
  </div>
 </footer>
-<button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>線上諮詢</button>
+<div class="fab-group"><button class="to-top" type="button" aria-label="回到頁首" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>線上諮詢</button></div>
 <div class="chat-box" role="dialog" aria-label="線上諮詢">
  <header><b>SVS Lab 實驗室</b><small>週一至週五 09:00–18:00 真人即時回覆</small></header>
  <div class="body">試作版示意。正式上線時換成 tawk.to 或 Crisp 的對話視窗：訪客直接在網頁上打字，同事在手機 App 或後台即時回覆；非上班時間自動轉為留言，隔天回覆。</div>
