@@ -346,3 +346,7 @@ footer .legal a.inline{display:inline}
 @media(max-width:1260px){.tools{margin-left:auto}.tools .search-btn{margin-left:0}.menu-btn{margin-left:0}}
 @media(max-width:560px){.bar{gap:8px}.logos{gap:8px}.logos i{display:none}.logos img.ap{height:20px}.logos img{height:26px}.search-btn,.menu-btn{width:40px;height:40px}.tools .btn{padding:0 12px;min-height:40px}}
 @media(max-width:380px){.logos img.ap{display:none}}
+
+/* footer 連結固定列高，社群圖示對齊「服務」欄第 5 列（安規） */
+footer .cols>div>a{display:flex;align-items:center;height:30px;padding:0}
+footer .social.social-row{display:flex;align-items:center;height:30px;margin-top:30px}
