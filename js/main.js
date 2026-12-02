@@ -148,3 +148,13 @@
     out.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
   }
 }
+
+// 關於我們：認證與資格分頁
+document.querySelectorAll('.cr-tabs').forEach(tl => {
+  const wrap = tl.parentElement;
+  tl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+    wrap.querySelectorAll('[data-p]').forEach(p => { p.hidden = p.dataset.p !== b.dataset.t; });
+  });
+});

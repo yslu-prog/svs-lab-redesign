@@ -386,3 +386,17 @@ ul.dash li::before{content:"";position:absolute;left:0;top:.72em;width:6px;heigh
 .post h3 a{color:inherit;text-decoration:none}.post h3 a:hover{text-decoration:underline}
 .post .sum{font-size:14.5px;color:var(--mute);margin:10px 0 0;text-align:justify;word-break:normal;line-break:strict}
 .post .src{font-size:13px;margin:10px 0 0}.post .src a{color:var(--cyan-ink,#0e7f80)}
+
+/* 關於我們：認證與資格（依領域分頁） */
+.cr-own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.cr-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 18px;border-bottom:1px solid var(--line)}
+.cr-tabs button{font:600 16px inherit;font-family:inherit;padding:12px 20px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;margin-bottom:-1px}
+.cr-tabs button[aria-selected="true"]{color:var(--cd,var(--navy));border-bottom-color:var(--c)}
+.cr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cr-grid[hidden]{display:none}
+.cr-card{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:18px 20px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.cr-card h4{margin:0;font-size:16.5px;color:light-dark(var(--navy),#7cc6ea)}
+.cr-card p{margin:0;font-size:14.5px;color:var(--mute);text-align:justify;word-break:normal;line-break:strict}
+.cr-no{font-size:13.5px;font-weight:600;color:var(--cd,var(--navy))}
+.cr-who{margin-top:auto;padding-top:6px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.cr-own,.cr-grid{grid-template-columns:1fr}}
