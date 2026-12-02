@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>資安實驗室 v2｜SVS Lab 試作</title>
+<meta name="description" content="ISO/IEC 17025 認證資安檢測：滲透測試、弱點掃描、源碼檢測、SBOM 與供應鏈安全、韌體與嵌入式系統。">
+<link rel="icon" href="assets/svs-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="c-lab">
+<div class="proto">試作版（不對外）：內容取自現有 securevectorlab.com，依新架構重新歸類。黃色框為待確認事項。<a href="sitemap.html">網站架構圖 →</a></div>
+<header class="top">
+ <div class="bar">
+  <a class="logos" href="index.html" aria-label="SVS Lab 首頁"><img src="assets/svs-logo.svg" alt="Secure Vectors Surveillance 安合規律檢驗"><i aria-hidden="true"></i><img class="ap" src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
+  <nav class="main" aria-label="主選單">
+   <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab" aria-current="page">資安實驗室</a>
+    <div class="drop"><a href="cybersecurity-lab.html#tests">滲透測試</a><a href="cybersecurity-lab.html#tests">弱點掃描</a><a href="cybersecurity-lab.html#tests">源碼檢測</a><a href="cybersecurity-lab.html#tests">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#tests">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#layers">縱深檢測架構（四層）</a><p>四大類共用的技術檢測能力</p></div></div>
+   <div class="c-pay"><a href="payment.html" data-nav="pay">支付</a>
+    <div class="drop"><a href="payment.html#svc">EMVCo Level 1–3</a><a href="payment.html#svc">PCI PTS / PIN Security</a><a href="payment.html#svc">PCI MPoC</a><a href="payment.html#svc">PCI DSS 與 3DS</a><a href="payment.html#svc">ASV 弱點掃描</a></div></div>
+   <div class="c-cra"><a href="eu-cra.html" data-nav="cra">EU CRA</a>
+    <div class="drop"><a href="eu-cra.html#svc">CRA 範圍界定與分類</a><a href="eu-cra.html#svc">CRA 差距分析</a><a href="eu-cra.html#en18031">EN 18031（RED）檢測</a><a href="eu-cra.html#svc">技術文件與 EU DoC</a><a href="eu-cra.html#check">適用性檢核</a></div></div>
+   <div class="c-med"><a href="medical-device.html" data-nav="med">醫療器材</a>
+    <div class="drop"><a href="medical-device.html#stages">IEC 81001-5-1 差距分析</a><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR（NB 3121 / 2764）</a><a href="medical-device.html#regs">NMPA / TFDA</a><a href="medical-device.html#stages">上市後監控</a></div></div>
+   <div class="c-safe"><a href="product-safety.html" data-nav="safe">安規</a>
+    <div class="drop"><a href="product-safety.html#svc">電氣安全（IEC）</a><a href="product-safety.html#svc">EMC 電磁相容</a><a href="product-safety.html#svc">無線與行動網路</a><a href="product-safety.html#regs">各國市場准入</a><p>透過 Applus+ 實驗室網絡提供</p></div></div>
+   <div><a href="insights.html" data-nav="ins">新聞與培訓</a>
+    <div class="drop"><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓課程與研討會</a><a href="insights.html#downloads">簡報與服務簡介下載</a><a href="insights.html#media">媒體報導</a></div></div>
+   <div><a href="about.html" data-nav="about">關於我們</a>
+    <div class="drop"><a href="about.html#alliance">SVS × Applus+ 聯盟</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><a href="about.html#process">合作流程與 GMA 平台</a></div></div>
+  </nav>
+  <div class="tools"><button class="search-btn" type="button" aria-label="站內搜尋" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
+  <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
+ </div>
+<div class="search-panel" hidden>
+  <div class="search-inner">
+   <label class="sr" for="site-q">站內搜尋</label>
+   <input id="site-q" type="search" placeholder="搜尋服務、標準或文章，例如：EN 18031、SBOM、PCI" autocomplete="off">
+   <ul class="search-results" aria-live="polite"></ul>
+  </div>
+ </div>
+</header>
+<style>@media(max-width:860px){.flow{grid-template-columns:1fr!important}.flow>div[aria-hidden]{transform:rotate(90deg);justify-self:center}}</style>
+<section class="band cat img"><img class="bg" src="assets/img/hero-lab-bench.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">首頁</a> › 資安實驗室</p>
+  <p class="kicker">ISO/IEC 17025 認可實驗室 · Applus+ Laboratories 聯盟夥伴</p>
+  <h1>一站式資安實驗室服務</h1>
+  <p class="lead">五項技術檢測產出檢測結果報告，並可進一步彙整為 FDA、EU MDR、EU CRA 等法規要求的資安報告。同一套檢測能力，同時支援 EU CRA、醫療器材與支付產業的合規需求。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">索取報價</a><a class="btn ghost" href="#tests">看檢測項目</a><a class="btn ghost" href="#reports">看報告產製</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="本頁段落"><div class="scroll">
+ <a href="#matrix">對應法規</a><a href="#tests">檢測項目</a><a href="#reports">法規資安報告</a><a href="#layers">縱深檢測架構</a><a href="#process">流程與時程</a><a href="#creds">資格證明</a><a href="#faq">常見問題</a><a href="#contact">聯絡我們</a>
+</div></nav>
+<section class="band" style="padding-block:18px"><div class="wrap"><span class="todo" style="margin:0"><b>本版修改摘要（審閱用，上線前移除）</b><br>① 檢測項目收斂為「五項」，Common Criteria／EUCC 移到合作夥伴服務。② 新增「法規資安報告產製」區塊，並補進首屏、對應矩陣、流程與常見問題。③ 五項卡片的法規標籤與矩陣統一。④ 說明「五項檢測」與「四層縱深」是不同切法。⑤ 「MDA」是否為「MDR」或其他主管機關，請確認。</span></div></section>
+
+<section class="band" id="matrix">
+ <div class="wrap">
+  <p class="kicker">適用對象與對應法規</p>
+  <h2>5 項技術檢測＋法規報告產製，對應 3 大法規框架</h2>
+  <p class="lead">IoT 與智慧聯網裝置、工控系統（ICS）、智慧醫療器材、支付終端，以及企業伺服器、雲端環境與 Web / App 服務。</p>
+  <div class="scroll" style="margin-top:20px">
+   <table>
+    <thead><tr><th>技術檢測項目</th><th>EU CRA<br>EN 18031 / RED</th><th>醫療器材<br>FDA / MDR</th><th>支付<br>PCI / EMVCo</th></tr></thead>
+    <tbody>
+     <tr><td colspan="4" style="font-size:13px;color:var(--mute);background:var(--bg2)">技術檢測（五項，各自出具檢測結果報告）</td></tr>
+     <tr><td>滲透測試</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+     <tr><td>弱點掃描</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+     <tr><td>源碼檢測</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+     <tr><td>SBOM 與供應鏈安全</td><td class="y">●</td><td class="y">●</td><td class="y">○</td></tr>
+     <tr><td>韌體與嵌入式系統</td><td class="y">●</td><td class="y">●</td><td class="y">○</td></tr>
+     <tr><td colspan="4" style="font-size:13px;color:var(--mute);background:var(--bg2)">報告產製（以檢測結果為基礎，彙整成法規要求的資安報告）</td></tr>
+     <tr><td>法規資安報告產製</td><td class="y">● <span style="font-weight:400;font-size:12px">技術文件</span></td><td class="y">● <span style="font-weight:400;font-size:12px">FDA §524B／MDR</span></td><td class="y">○ <span style="font-weight:400;font-size:12px">依評估機構格式</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:10px">● 核心適用　○ 視產品型態而定（如聯網支付終端）。矩陣勾選依產品型態調整。</p>
+  <span class="todo">現有網站的對照表沒有顯示勾選內容（爬下來是空白），上表為示意，請實驗室確認。報告產製一列的涵蓋範圍同樣待確認。</span>
+ </div>
+</section>
+
+<section class="band alt" id="tests">
+ <div class="wrap">
+  <p class="kicker">檢測項目</p>
+  <h2>五項核心技術檢測，每項各出具一份檢測結果報告</h2>
+  <div class="grid2" style="margin-top:24px">
+   <div class="card accent"><span class="num">01</span><h3>滲透測試</h3><p>模擬真實攻擊情境，找出系統與既有防禦措施的真正弱點。依 OSSTMM 等國際方法論進行，可結合營運或醫療情境（如 HIS、PACS、遠距醫療平台）模擬演練。</p><div class="std"><span>白箱 / 灰箱 / 黑箱</span><span>系統 · 網路 · OS</span><span>Web · API</span><span>Mobile App · IoMT</span><span>OSSTMM</span><span>EN 18031 · CRA</span><span>FDA · MDR</span><span>PCI</span></div></div>
+   <div class="card accent"><span class="num">02</span><h3>弱點掃描</h3><p>PCI DSS、3DS 與醫療資安規範都要求定期掃描。協助規劃掃描策略、工具選型與調校，也可由實驗室工程師代操，交付風險評估報告與修復建議。</p><div class="std"><span>企業伺服器</span><span>雲端環境</span><span>院內連網主機</span><span>PCI DSS · 3DS</span><span>EN 18031 · CRA</span><span>FDA · MDR</span></div></div>
+   <div class="card accent"><span class="num">03</span><h3>源碼檢測</h3><p>自動化工具加專家人工審查，找出安全瑕疵與邏輯漏洞；可協助導入 DevSecOps 與 CI/CD，並提供開發團隊（含 SaMD / SiMD）安全開發培訓。</p><div class="std"><span>DevSecOps</span><span>CI/CD 整合</span><span>PCI DSS · 3DS</span><span>EN 18031 · CRA</span><span>FDA · MDR</span></div></div>
+   <div class="card accent"><span class="num">04</span><h3>SBOM 與供應鏈安全</h3><p>整理軟體物料清單，比對已知 CVE 與授權合規，產出符合 FDA §524B 與 EU MDR 的機器可讀 SBOM，並以 VEX 說明各項發現的可利用性。</p><div class="std"><span>SPDX</span><span>CycloneDX</span><span>VEX</span><span>FDA §524B · EU MDR</span><span>EU CRA</span></div></div>
+   <div class="card accent"><span class="num">05</span><h3>韌體與嵌入式系統檢測</h3><p>靜態加動態韌體分析：檢視韌體結構、比對第三方元件漏洞、排查硬編碼敏感資訊，並評估 OTA 更新機制與通訊加密強度。</p><div class="std"><span>IoT · 智慧聯網</span><span>ICS 工控</span><span>智慧醫療器材</span><span>IEC 81001-5-1</span><span>EN 18031 · CRA</span></div></div>
+  </div>
+  <p class="note" style="margin-top:16px">測試範圍與能力以最新公告之認證範圍為準。檢測結果可直接使用，也可作為下一區「法規資安報告產製」的輸入。</p>
+ </div>
+</section>
+
+<section class="band tint" id="reports">
+ <div class="wrap">
+  <p class="kicker">法規資安報告產製</p>
+  <h2>檢測做完，報告也一併備齊</h2>
+  <p class="lead">不只出具檢測結果。我們以五項技術檢測的結果為基礎，依各法規與主管機關要求，彙整成可送審的資安報告與技術文件。</p>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin-top:26px" class="flow">
+   <div class="card accent"><span class="num">輸入</span><h3>五項技術檢測</h3><p>滲透測試、弱點掃描、源碼檢測、SBOM、韌體檢測，各自出具檢測結果報告。</p></div>
+   <div style="align-self:center;font-size:26px;color:var(--cink)" aria-hidden="true">→</div>
+   <div class="card accent"><span class="num">彙整</span><h3>法規資安報告產製</h3><p>對照法規條文與主管機關格式，整理風險、檢測證據與對應關係，補齊缺漏文件。</p></div>
+   <div style="align-self:center;font-size:26px;color:var(--cink)" aria-hidden="true">→</div>
+   <div class="card accent"><span class="num">輸出</span><h3>可送審的報告</h3><p>依目標市場產出對應格式，供製造商送審、自我宣告，或提供公告機構評估。</p></div>
+  </div>
+
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><h3>醫療器材：FDA §524B</h3><p>上市前資安文件，例如資安風險管理、威脅建模、SBOM 與弱點管理計畫、資安測試報告。</p><div class="std"><span>FDA §524B</span><span>SBOM</span><span>威脅建模</span></div></div>
+   <div class="card accent"><h3>醫療器材：EU MDR ／ IEC 81001-5-1</h3><p>對應 MDR 技術文件與 IEC 81001-5-1 的資安文件。<br><span class="note">主管機關清單（含你提到的「MDA」）待確認。</span></p><div class="std"><span>EU MDR</span><span>IEC 81001-5-1</span></div></div>
+   <div class="card accent"><h3>EU CRA ／ EN 18031</h3><p>依 CRA 附件整理技術文件，EN 18031 測試證據可直接銜接。</p><div class="std"><span>CRA Annex VII</span><span>EN 18031</span></div></div>
+  </div>
+  <span class="todo">上方三張卡片的交付項目為依現有頁面與一般法規要求擬的草稿，請實驗室確認實際可交付的文件清單與名稱。</span>
+
+  <div class="card" style="margin-top:8px"><h3 style="margin-bottom:4px">合作夥伴延伸服務：Common Criteria／EUCC</h3><p>透過 Applus+ 巴塞隆納實驗室執行 Common Criteria（ISO/IEC 15408）安全評估；歐盟資安驗證 EUCC 以此為基礎。台北窗口統一接洽。這項不屬於上述五項檢測，由合作實驗室執行。</p><div class="std"><span>CC</span><span>SOG-IS</span><span>ISO/IEC 15408</span></div></div>
+ </div>
+</section>
+
+<section class="band" id="layers">
+ <div class="wrap">
+  <p class="kicker">縱深檢測架構</p>
+  <h2>涵蓋硬體、軟體與合規文件的四個層級</h2>
+  <p class="lead">依循 CRA 附件與國際標準，針對產品實際具備的介面與功能執行對應測試。資安測試項目超過百項，我們依產品功能篩選，只測需要的項目。</p>
+  <p class="note" style="margin-top:8px">怎麼對照上面的五項檢測：五項檢測是「用什麼方法測」，四層架構是「測產品的哪個位置」。同一層的項目，會由一項或多項檢測執行；第四層的文件檢視，則銜接上一區的法規資安報告產製。</p>
+  <div class="grid2" style="margin-top:24px"><div class="card accent"><span class="num">第一層　Tier 1</span><h3>硬體與實體介面</h3><p>針對除錯介面（JTAG／SWD／UART）檢視是否關閉或受保護、測試 USB 與記憶卡的未授權存取，並涵蓋 Wi-Fi、藍牙、4G／5G 等無線介面的加密、防禦中間人攻擊及 NFC 介面模糊測試。</p><ul class="tier"><li>除錯介面（JTAG／UART／SWD）實體存取控制與韌體防擷取測試<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>USB 資料介面安全與惡意裝置接入（Rogue Device）防護<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>記憶卡槽與實體介面的資料存取安全<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>無線通訊模組（Wi-Fi、Bluetooth、Cellular）基線安全檢測<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li></ul></div><div class="card accent"><span class="num">第二層　Tier 2</span><h3>作業系統與韌體</h3><p>檢視作業系統（Android、Linux、RTOS）的系統強化與已知弱點（CVE），並驗證韌體與更新機制（含 OTA）的簽章、完整性及降級攻擊防護。</p><ul class="tier"><li>韌體逆向工程與硬編碼金鑰（Hardcoded Keys）掃描<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>作業系統與開源元件的已知弱點（CVE）鑑別<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>韌體更新機制的數位簽章與完整性驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>本機端機敏資料儲存加密驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li></ul></div><div class="card accent"><span class="num">第三層　Tier 3</span><h3>應用程式與雲端通訊</h3><p>執行 App 與 Web 管理介面的靜動態分析、注入與越權測試，並檢驗終端管理系統（TMS）與雲端 API 的傳輸加密及對外暴露面。</p><ul class="tier"><li>iOS／Android 應用程式動態與靜態安全分析（DAST／SAST）<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>Web 管理介面與 API 漏洞鑑別<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>裝置、App 與雲端伺服器間的傳輸加密與協定驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>資料庫存取控制與注入攻擊（Injection）防護測試<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li></ul></div><div class="card accent"><span class="num">第四層　Tier 4</span><h3>合規文件與漏洞處理流程</h3><p>盤點 SBOM 與第三方元件弱點，並審查產品的漏洞處理流程（包含協調揭露政策、更新發布與漏洞公告），確認是否符合法規的上市後義務。</p><ul class="tier"><li>威脅建模（Threat Modeling）與資安風險評估報告檢視<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>軟體物料清單（SBOM）掃描與第三方元件盤點<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>弱點通報處理（VDP）與安全更新發布流程檢視<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>上市前資安技術文件完整性與合規性檢視<span class="ddots"><i class="c-med" title="醫療"></i></span></li></ul></div></div>
+  <p class="note" style="margin-top:14px"><span class="ddots"><i class="c-med"></i></span> 醫療器材　<span class="ddots"><i class="c-cra"></i></span> EU CRA　<span class="ddots"><i class="c-pay"></i></span> 支付：表示該項目適用的領域。</p>
+ </div>
+</section>
+
+<section class="band alt" id="process">
+ <div class="wrap">
+  <p class="kicker">流程與時程</p>
+  <h2>四個步驟，高效交付</h2>
+  <ol class="steps" style="margin-top:24px">
+   <li><h3>範疇界定</h3><p>定義測試目標、標準與深度；約 5–10 個工作天提供固定範疇、報價與時程。</p></li>
+   <li><h3>測試執行</h3><p>依約定範疇測試；發現重大問題立即通知，不等到最終報告。</p></li>
+   <li><h3>報告產製與修復建議</h3><p>出具檢測結果報告，附風險分級與具體修復建議；需要時，另將結果彙整為 FDA、EU MDR、EU CRA 等法規資安報告，可直接送審。</p></li>
+   <li><h3>複測驗證</h3><p>只複測未通過項目，重新出具報告，留下正式結案紀錄。</p></li>
+  </ol>
+  <p class="note" style="margin-top:16px">時程依範疇而定：聚焦型弱點掃描通常幾天內完成；含複測的完整滲透測試一般需要數週。專案進度可在 <a href="about.html#process">GMA 平台</a>追蹤。</p>
+  <span class="todo">「GMA 平台」頁面上沒有說明全名與功能，請補一句說明，或改成訪客看得懂的詞。</span>
+ </div>
+</section>
+
+<section class="band dark" id="creds">
+ <div class="wrap">
+  <p class="kicker">資格證明</p>
+  <h2>報告能作為第三方證據的原因</h2>
+  <div class="badges" style="margin-top:20px">
+   <div class="badge"><b>ISO/IEC 17025</b><span>認可測試實驗室</span></div>
+   <div class="badge"><b>Applus+ Laboratories</b><span>聯盟夥伴暨認可實驗室</span></div>
+   <div class="badge"><b>OSCP 認證測試人員</b><span>由具資格的工程師主導滲透測試</span></div>
+  </div>
+  <p style="margin-top:20px"><a href="about.html#creds" style="color:#fff">查看完整認證與資格 →</a></p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">常見問題</p>
+  <h2>資安檢測常見問題</h2>
+  <details><summary>你們只出檢測報告，還是也能幫忙產出法規要求的資安報告？</summary><p>兩者都可以。五項技術檢測各自出具檢測結果報告；需要送審 FDA、EU MDR 或 EU CRA 時，可再以檢測結果為基礎，彙整成對應格式的資安報告與技術文件。</p></details>
+  <details><summary>測試結果可以直接送審嗎？</summary><p>可以。CRA 與醫療器材案件會產出一份「資安管理報告」，格式對應 Annex VII、FDA §524B 與 MDR 技術文件的要求；支付案件則依評估機構預期的格式，產出各計畫專屬報告。</p></details>
+  <details><summary>測試都要送到實驗室，還是可以遠端進行？</summary><p>軟體、雲端與應用程式可以完全遠端執行；硬體、韌體與 RED 無線電一致性測試需要進實驗室，多數在台北完成，部分特殊項目交由 Applus+ 體系內其他實驗室執行。不論在哪裡測，都由台北統一對接。</p></details>
+  <details><summary>送測需要準備什麼？</summary><p>一般建議提供 3 台樣品，實際數量依測試項目調整（例如需要拆機的硬體測試）。文件請提供產品使用手冊，以及規格書、系統架構圖或先前的測試報告。範圍確認後，我們會提供完整的送測清單。</p></details>
+  <details><summary>費用怎麼計算？</summary><p>依測試範圍而定，例如是否包含 App 與伺服器、開啟的無線介面數量。送出需求後，約 5–10 個工作天提供書面範圍與報價。</p></details>
+  <details><summary>產品資料與樣品如何保密？</summary><p>正式委託前可先簽署保密協議（NDA）。資料與樣品僅用於本次檢測，並依 ISO/IEC 17025 的保密要求管理；經拆解的樣品可能無法恢復原狀。</p></details>
+  <details><summary>雲端後端與 App 算在測試範圍內嗎？</summary><p>視產品架構而定。資料若會上傳至伺服器儲存或運算，通常需要一併納入。僅用於控制裝置的 App 無法單獨認證，須與裝置一起測試。</p></details>
+ </div>
+</section>
+<section class="band tint" id="contact">
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <p class="kicker">預約檢測評估</p>
+   <h2>預約檢測評估，<br>確認您的測試範圍</h2>
+   <p class="lead">請留下聯絡資訊，我們將與您簡短通話，確認測試範圍。正式委託前可簽署保密協議（NDA），確保您的產品資訊安全。</p>
+   <ol class="mini-steps">
+    <li>實驗室團隊檢視產品資訊</li>
+    <li>視需要安排簡短通話，確認範圍</li>
+    <li>提供書面測試範圍、時程與報價</li>
+   </ol>
+   <div class="ask-lab"><p>需要與實驗室進一步討論？</p><button class="btn ghost open-chat" type="button">聯絡實驗室</button></div>
+  </div>
+  <form class="contact" novalidate>
+   <input type="hidden" name="need" value="資安檢測 / 滲透測試">
+   <label>公司名稱 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>聯絡人 *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>聯絡電話<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>產品名稱／型號<input name="product"></label>
+   <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
+   <label class="full">產品說明 *<textarea name="msg" rows="4" required placeholder="產品功能、聯網介面與目標市場；亦可提供產品網頁連結"></textarea><span class="err"></span></label>
+   <div class="full">
+    <span class="flabel">產品使用手冊或規格書（選填）</span>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </div>
+   <div class="full">
+    <button class="btn" type="submit">取得測試範圍與報價</button>
+    <p class="note" style="margin-top:12px">手冊若目前不便提供，可於確認範圍後再補上；送測建議準備 3 台樣品。<br>資料僅用於評估範圍與報價，並依保密義務保護；除合作實驗室外，不提供給第三方。</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
+    <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認可資安測試實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p></div>
+   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付</a><a href="eu-cra.html">具數位元素產品（CRA）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="product-safety.html">安規</a></div>
+   <div><h4>資源</h4><a href="insights.html#articles">知識</a><a href="insights.html#events">培訓</a></div>
+   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+  </div>
+  <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司 · 版權所有 · <a class="inline" href="privacy.html">隱私權政策</a></span><span>台灣・台北　資安實驗室｜測試、檢驗與驗證</span></div>
+ </div>
+</footer>
+<div class="fab-group"><button class="to-top" type="button" aria-label="回到頁首" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>線上諮詢</button></div>
+<div class="chat-box" role="dialog" aria-label="線上諮詢">
+ <header><b>SVS Lab 實驗室</b><small>週一至週五 09:00–18:00 真人即時回覆</small></header>
+ <div class="body">試作版示意。正式上線時換成 tawk.to 或 Crisp 的對話視窗：訪客直接在網頁上打字，同事在手機 App 或後台即時回覆；非上班時間自動轉為留言，隔天回覆。</div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
