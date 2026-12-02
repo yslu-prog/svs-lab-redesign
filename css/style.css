@@ -248,6 +248,8 @@ img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-
 .when small{display:block;font-weight:400;color:#4b5a69}
 .track .run{position:absolute;top:22px;left:28px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--cyan),0 0 16px 4px rgba(35,182,188,.7);z-index:1;opacity:0}
 .track.loop .run{animation:run 6.4s linear infinite}
+.track.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.track.n5.loop .run{animation-duration:8s}
+.step .opt{display:inline-block;vertical-align:2px;margin-left:8px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;color:var(--cyan-ink,#0e7f80);background:rgba(35,182,188,.14)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(35,182,188,.5)}100%{box-shadow:0 0 0 8px rgba(35,182,188,.18)}}
 @keyframes run{0%{left:28px;opacity:0}5%{opacity:1}92%{opacity:1}100%{left:calc(100% - 42px);opacity:0}}
 @keyframes runv{0%{top:28px;opacity:0}5%{opacity:1}92%{opacity:1}100%{top:calc(100% - 42px);opacity:0}}
@@ -370,3 +372,12 @@ footer .social.social-row{display:flex;align-items:center;height:30px;margin-top
 .sm-note{font-size:13px;color:var(--mute)}
 .sm-foot{margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.sm-home ol{columns:1}}
+
+/* 我們是誰：標籤；為製造商設計：左右對齊與條列 */
+.cred-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cred-tags span{font-size:12.5px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:light-dark(var(--navy),#7cc6ea);white-space:nowrap}
+.justify .card p,.justify .card li{text-align:justify;text-justify:inter-character}
+ul.dash{list-style:none;margin:0;padding:0;color:var(--mute)}
+ul.dash li{position:relative;padding-left:14px;margin:0 0 6px}
+ul.dash li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--c,var(--cyan))}
+@media(max-width:1100px) and (min-width:861px){.track.n5{grid-template-columns:repeat(3,minmax(0,1fr))}.track.n5::before,.track.n5::after,.track.n5 .run{display:none}}
