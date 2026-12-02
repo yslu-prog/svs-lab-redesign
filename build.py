@@ -32,16 +32,20 @@ import hashlib
 VER = hashlib.md5((root / "css" / "style.css").read_bytes() + (root / "js" / "main.js").read_bytes()).hexdigest()[:8]
 
 def newtab(s):
-    """所有連結（站內、站外）都另開新視窗；同頁錨點、mailto、tel 除外。"""
-    def f(m):
-        tag = m.group(0)
-        if "target=" in tag: return tag
-        href = re.search(r'href="([^"]*)"', tag)
-        if not href or href.group(1).startswith(("#", "mailto:", "tel:", "javascript:")): return tag
-        return tag[:-1] + ' target="_blank" rel="noopener">'
+    """站外連結與 PDF 另開新視窗（純文字連結自動加 ↗）；站內連結在同一視窗。"""
     s = s.replace("css/style.css?v={VER}", f"css/style.css?v={VER}").replace('src="js/main.js"', f'src="js/main.js?v={VER}"')
-    return re.sub(r"<a\b[^>]*>", f, s)
-
+    def f(m):
+        tag, inner = m.group(1), m.group(2)
+        href = re.search(r'href="([^"]*)"', tag)
+        if not href or "target=" in tag: return m.group(0)
+        u = href.group(1)
+        ext = u.startswith(("http://", "https://")) and "yslu-prog.github.io/svs-lab-redesign" not in u
+        if not (ext or u.lower().split("?")[0].endswith(".pdf")): return m.group(0)
+        tag = tag[:-1] + ' target="_blank" rel="noopener">'
+        if "<" not in inner and "↗" not in inner and inner.strip():
+            inner = inner.rstrip() + " ↗"
+        return tag + inner + "</a>"
+    return re.sub(r"(<a\b[^>]*>)(.*?)</a>", f, s, flags=re.S)
 
 index = []
 sitemap = {}
