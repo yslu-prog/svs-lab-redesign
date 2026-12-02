@@ -4,103 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SVS Lab 官網改版試作</title>
+<title>SVS Lab 安合規律資安實驗室｜試作</title>
+<meta name="description" content="台灣 ISO/IEC 17025 資安實驗室，Applus+ Laboratories 聯盟夥伴：支付、EU CRA、醫療器材、安規檢測。">
+<link rel="icon" href="assets/svs-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<div class="proto">試作版（不對外）：目前完成首頁與「支付」大類頁，其他頁面連結為預留位置。</div>
-
+<body class="">
+<div class="proto">試作版（不對外）：內容取自現有 securevectorlab.com，依新架構重新歸類。黃色框為待確認事項。</div>
 <header class="top">
  <div class="bar">
-  <a class="logo" href="index.html"><b>SVS</b><span>SVS Lab<small>安合規律檢驗 · Applus+ 聯盟</small></span></a>
+  <a class="logos" href="index.html" aria-label="SVS Lab 首頁"><img src="assets/svs-logo.svg" alt="Secure Vectors Surveillance 安合規律檢驗"><i aria-hidden="true"></i><img class="ap" src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
   <nav class="main" aria-label="主選單">
-   <div><a href="cybersecurity-lab.html">資安實驗室</a>
-    <div class="drop"><a href="#">滲透測試</a><a href="#">弱點掃描</a><a href="#">源碼檢測</a><a href="#">SBOM 與供應鏈安全</a><a href="#">韌體與嵌入式系統</a><p class="note">四大類共用的技術檢測能力</p></div></div>
-   <div><a href="payment.html">支付</a>
-    <div class="drop"><a href="payment.html#svc">EMVCo L1–L3</a><a href="payment.html#svc">PCI PTS / PIN Security</a><a href="payment.html#svc">PCI MPoC</a><a href="payment.html#svc">PCI DSS 與 3DS（QSA）</a><a href="payment.html#svc">ASV 弱點掃描</a></div></div>
-   <div><a href="eu-cra.html">EU CRA</a>
-    <div class="drop"><a href="#">CRA 範圍界定與分類</a><a href="#">EN 18031（RED-DA）</a><a href="#">技術文件與 EU DoC</a><a href="#">CE 標誌取得路徑</a></div></div>
-   <div><a href="medical-device.html">醫療器材</a>
-    <div class="drop"><a href="#">IEC 81001-5-1</a><a href="#">FDA §524B</a><a href="#">EU MDR 公告機構</a><a href="#">NMPA / TFDA 對應</a><a href="#">ISO 13485 QMS 整合</a></div></div>
-   <div><a href="product-safety.html">安規</a>
-    <div class="drop"><a href="#">電氣安全</a><a href="#">EMC</a><a href="#">無線 RF</a><a href="#">CE / BSMI</a><p class="note">服務範圍待實驗室確認</p></div></div>
-   <div><a href="insights.html">知識與活動</a>
-    <div class="drop"><a href="#">知識專欄</a><a href="#">培訓課程</a><a href="#">研討會與活動精華</a></div></div>
-   <div><a href="about.html">關於我們</a>
-    <div class="drop"><a href="#">實驗室介紹</a><a href="#">認證與資格</a><a href="#">成功案例</a><a href="#">Applus+ 聯盟</a><a href="#">合作流程與 GMA 平台</a></div></div>
+   <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">資安實驗室</a>
+    <div class="drop"><a href="cybersecurity-lab.html#tests">滲透測試</a><a href="cybersecurity-lab.html#tests">弱點掃描</a><a href="cybersecurity-lab.html#tests">源碼檢測</a><a href="cybersecurity-lab.html#tests">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#tests">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#layers">縱深檢測架構 L1–L4</a><p>四大類共用的技術檢測能力</p></div></div>
+   <div class="c-pay"><a href="payment.html" data-nav="pay">支付</a>
+    <div class="drop"><a href="payment.html#svc">EMVCo L1–L3</a><a href="payment.html#svc">PCI PTS / PIN Security</a><a href="payment.html#svc">PCI MPoC</a><a href="payment.html#svc">PCI DSS 與 3DS</a><a href="payment.html#svc">ASV 弱點掃描</a></div></div>
+   <div class="c-cra"><a href="eu-cra.html" data-nav="cra">EU CRA</a>
+    <div class="drop"><a href="eu-cra.html#svc">CRA 範圍界定與分類</a><a href="eu-cra.html#svc">CRA 差距分析</a><a href="eu-cra.html#en18031">EN 18031（RED）檢測</a><a href="eu-cra.html#svc">技術文件與 EU DoC</a><a href="eu-cra.html#check">適用性檢核</a></div></div>
+   <div class="c-med"><a href="medical-device.html" data-nav="med">醫療器材</a>
+    <div class="drop"><a href="medical-device.html#stages">IEC 81001-5-1 差距分析</a><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR（NB 3121 / 2764）</a><a href="medical-device.html#regs">NMPA / TFDA</a><a href="medical-device.html#stages">上市後監控</a></div></div>
+   <div class="c-safe"><a href="product-safety.html" data-nav="safe">安規</a>
+    <div class="drop"><a href="product-safety.html">電氣安全</a><a href="product-safety.html">EMC</a><a href="product-safety.html">無線 RF</a><a href="product-safety.html">CE / BSMI</a><p>服務範圍待實驗室確認</p></div></div>
+   <div><a href="insights.html" data-nav="ins">知識與活動</a>
+    <div class="drop"><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓課程與研討會</a><a href="insights.html#downloads">簡報與服務簡介下載</a><a href="insights.html#media">媒體報導</a></div></div>
+   <div><a href="about.html" data-nav="about">關於我們</a>
+    <div class="drop"><a href="about.html#alliance">SVS × Applus+ 聯盟</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><a href="about.html#process">合作流程與 GMA 平台</a></div></div>
   </nav>
   <div class="tools"><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
   <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
  </div>
 </header>
-
 <section class="hero" aria-label="服務類別輪播">
  <div class="slides" tabindex="0">
-  <div class="slide" data-name="支付">
-   <div><div class="tags"><span>EMVCo L1–L3</span><span>PCI PTS</span><span>MPoC</span><span>PCI DSS</span></div>
-    <h1>支付產品驗證，從晶片到網路一次完成</h1>
-    <p>終端硬體、核心程式、線上交易與 SoftPOS，由同一家 QSA 與 ASV 實驗室負責。</p>
+  <div class="slide c-pay" data-name="支付"><div>
+   <div><div class="tags"><span>EMVCo L1–L3</span><span>PCI PTS</span><span>PCI MPoC</span><span>PCI DSS</span></div>
+    <h1>支付產品驗證，從晶片、終端到交易網路</h1>
+    <p>POS、行動支付終端與 SoftPOS 方案，全程由台北窗口接洽，並由 Applus+ Laboratories 支援。</p>
     <a class="btn" href="payment.html">了解支付驗證</a></div>
-   <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="110" y="30" width="170" height="250" rx="22" fill="#14306e" stroke="#5b7bc4"/><rect x="130" y="55" width="130" height="80" rx="8" fill="#0b1f4b" stroke="#5b7bc4"/><path d="M150 110l20-25 18 15 26-32" stroke="#e0115f" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#c5cfe6"><circle cx="155" cy="170" r="9"/><circle cx="195" cy="170" r="9"/><circle cx="235" cy="170" r="9"/><circle cx="155" cy="205" r="9"/><circle cx="195" cy="205" r="9"/><circle cx="235" cy="205" r="9"/><circle cx="155" cy="240" r="9"/><circle cx="195" cy="240" r="9"/><circle cx="235" cy="240" r="9"/></g><rect x="40" y="150" width="140" height="90" rx="10" fill="#fff" transform="rotate(-14 110 195)"/><rect x="62" y="172" width="30" height="24" rx="4" fill="#e9c46a" transform="rotate(-14 110 195)"/></svg>
-  </div>
-  <div class="slide" data-name="EU CRA">
-   <div><div class="tags"><span>EU CRA</span><span>EN 18031</span><span>RED-DA</span><span>CE</span></div>
-    <h1>連網產品要賣歐盟，先過 CRA 這一關</h1>
-    <p>從產品分類、EN 18031 測試到 CE 標誌，透過兩家 Applus+ 公告機構完成驗證。</p>
+   <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="120" y="28" width="160" height="252" rx="22" fill="#fff" opacity=".14"/><rect x="120" y="28" width="160" height="252" rx="22" fill="none" stroke="#fff" stroke-opacity=".6"/><rect x="140" y="52" width="120" height="78" rx="8" fill="#fff" opacity=".9"/><path d="M158 108l20-24 18 14 26-30" stroke="#ea6023" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" opacity=".85"><circle cx="165" cy="168" r="9"/><circle cx="200" cy="168" r="9"/><circle cx="235" cy="168" r="9"/><circle cx="165" cy="203" r="9"/><circle cx="200" cy="203" r="9"/><circle cx="235" cy="203" r="9"/><circle cx="165" cy="238" r="9"/><circle cx="200" cy="238" r="9"/><circle cx="235" cy="238" r="9"/></g><g transform="rotate(-14 110 195)"><rect x="40" y="150" width="140" height="90" rx="10" fill="#003649"/><rect x="62" y="172" width="30" height="24" rx="4" fill="#f3c25a"/><rect x="62" y="212" width="90" height="8" rx="4" fill="#23b6bc"/></g></svg>
+  </div></div>
+  <div class="slide c-cra" data-name="EU CRA"><div>
+   <div><div class="tags"><span>EU CRA</span><span>EN 18031</span><span>RED</span><span>CE</span></div>
+    <h1>具數位元素的產品要賣歐盟，先準備好 CRA</h1>
+    <p>Wi-Fi、藍牙、IoT 與軟體產品：EN 18031 檢測、CRA 差距分析與技術文件，在台北完成。</p>
     <a class="btn" href="eu-cra.html">了解 EU CRA</a></div>
-   <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="70" y="150" width="200" height="90" rx="14" fill="#14306e" stroke="#5b7bc4"/><circle cx="105" cy="195" r="7" fill="#3ddc84"/><circle cx="130" cy="195" r="7" fill="#c5cfe6"/><path d="M120 150v-50M220 150v-50" stroke="#5b7bc4" stroke-width="6" stroke-linecap="round"/><path d="M280 60l60 22v50c0 40-28 62-60 74-32-12-60-34-60-74V82z" fill="#e0115f"/><text x="280" y="150" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="40" fill="#fff">CE</text></svg>
-  </div>
-  <div class="slide" data-name="醫療器材">
+   <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="60" y="150" width="210" height="90" rx="14" fill="#fff" opacity=".9"/><circle cx="98" cy="195" r="8" fill="#23b6bc"/><circle cx="124" cy="195" r="8" fill="#003649" opacity=".4"/><path d="M110 150v-52M220 150v-52" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M286 56l62 22v52c0 42-29 64-62 76-33-12-62-34-62-76V78z" fill="#003649"/><text x="286" y="150" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="42" fill="#fff">CE</text></svg>
+  </div></div>
+  <div class="slide c-med" data-name="醫療器材"><div>
    <div><div class="tags"><span>IEC 81001-5-1</span><span>FDA §524B</span><span>EU MDR</span><span>NMPA</span></div>
-    <h1>一套資安證據，同時對應 FDA、MDR 與 NMPA</h1>
-    <p>IEC 81001-5-1 測試、§524B 送件文件與 SBOM，依審查員的閱讀習慣編排。</p>
+    <h1>一次測試，送件全球三大醫療市場</h1>
+    <p>一套資安證據，同時對應 FDA、EU MDR 與中國 NMPA，經 Applus+ 兩家公告機構審查。</p>
     <a class="btn" href="medical-device.html">了解醫療器材資安</a></div>
-   <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="60" y="50" width="260" height="170" rx="14" fill="#14306e" stroke="#5b7bc4"/><polyline points="80,140 140,140 160,100 185,180 210,120 230,140 300,140" fill="none" stroke="#3ddc84" stroke-width="5" stroke-linejoin="round"/><rect x="170" y="220" width="40" height="30" fill="#5b7bc4"/><rect x="130" y="250" width="120" height="12" rx="6" fill="#5b7bc4"/><g fill="#e0115f"><rect x="300" y="30" width="24" height="70" rx="4"/><rect x="277" y="53" width="70" height="24" rx="4"/></g></svg>
-  </div>
-  <div class="slide" data-name="安規">
+   <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="56" y="48" width="264" height="172" rx="14" fill="#fff" opacity=".92"/><polyline points="78,140 138,140 158,98 184,182 210,118 230,140 298,140" fill="none" stroke="#23b6bc" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="168" y="220" width="40" height="28" fill="#fff" opacity=".6"/><rect x="128" y="248" width="120" height="12" rx="6" fill="#fff" opacity=".6"/><g fill="#ea6023"><rect x="302" y="26" width="26" height="74" rx="4"/><rect x="278" y="50" width="74" height="26" rx="4"/></g></svg>
+  </div></div>
+  <div class="slide c-safe" data-name="安規"><div>
    <div><div class="tags"><span>電氣安全</span><span>EMC</span><span>無線 RF</span><span>BSMI</span></div>
     <h1>安規、EMC 與資安，同一個窗口</h1>
-    <p>電氣安全、電磁相容與無線測試，和資安檢測一起規劃，減少重複送樣。（服務範圍待確認）</p>
+    <p>和資安檢測一起規劃，減少重複送樣與往返溝通。</p>
+    <span class="todo" style="display:inline-block">服務範圍待實驗室確認，確認前請勿上線</span><br>
     <a class="btn" href="product-safety.html">了解安規測試</a></div>
-   <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M210 30L120 165h60l-20 105 100-150h-62z" fill="#e0115f"/><g fill="none" stroke="#5b7bc4" stroke-width="6" stroke-linecap="round"><path d="M290 110a40 40 0 0 1 0 60"/><path d="M315 85a75 75 0 0 1 0 110"/><path d="M95 110a40 40 0 0 0 0 60"/><path d="M70 85a75 75 0 0 0 0 110"/></g></svg>
-  </div>
+   <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M212 28L122 166h62l-22 106 102-152h-64z" fill="#ea6023"/><g fill="none" stroke="#23b6bc" stroke-width="7" stroke-linecap="round"><path d="M292 110a40 40 0 0 1 0 60"/><path d="M318 84a76 76 0 0 1 0 112"/><path d="M96 110a40 40 0 0 0 0 60"/><path d="M70 84a76 76 0 0 0 0 112"/></g></svg>
+  </div></div>
  </div>
  <div class="hero-ctl"><button class="prev" type="button" aria-label="上一張">←</button><div class="dots"></div><button class="next" type="button" aria-label="下一張">→</button></div>
 </section>
 
 <section class="band" id="services">
  <div class="wrap">
-  <p class="kicker">五大服務類別</p>
-  <h2>依你的產品和目標市場，找到要過的驗證</h2>
-  <p class="lead">四個市場類別都建立在同一套資安檢測能力上：同一份測試證據，可以依不同法規重新包裝送件。</p>
+  <p class="kicker">您的產品屬於哪個領域？</p>
+  <h2>以國際資安標準檢測，再對應各領域的法規</h2>
+  <p class="lead">四個領域共用同一套資安檢測能力。測試報告可作為後續驗證與發證的依據，一套證據依不同法規重新包裝送件，避免重複測試。</p>
   <div class="cats">
-   <a class="cat" href="payment.html"><h3>支付</h3><p>支付終端、核心程式、SoftPOS 與處理卡號的系統。</p><span class="std">EMVCo · PCI PTS · MPoC · DSS · 3DS</span><span class="go">查看服務 →</span></a>
-   <a class="cat" href="eu-cra.html"><h3>EU CRA</h3><p>要在歐盟銷售的含數位元素產品。</p><span class="std">CRA · EN 18031 · RED-DA · CE</span><span class="go">查看服務 →</span></a>
-   <a class="cat" href="medical-device.html"><h3>醫療器材</h3><p>連網醫材與醫療軟體的上市前資安。</p><span class="std">IEC 81001-5-1 · §524B · MDR · NMPA</span><span class="go">查看服務 →</span></a>
-   <a class="cat" href="product-safety.html"><h3>安規</h3><p>電氣安全、EMC 與無線測試。</p><span class="std">電氣安全 · EMC · RF · BSMI</span><span class="go">查看服務 →</span></a>
+   <a class="catcard c-pay" href="payment.html"><h3>支付</h3><p>POS、行動支付終端、SoftPOS 方案，以及處理卡號的系統。</p><span class="std">PCI PTS · MPoC · EMVCo · DSS</span><span class="go">查看服務 →</span></a>
+   <a class="catcard c-cra" href="eu-cra.html"><h3>EU CRA</h3><p>具數位元素的產品：無線、IoT、工業連網設備、軟體與 App。</p><span class="std">CRA · RED · EN 18031</span><span class="go">查看服務 →</span></a>
+   <a class="catcard c-med" href="medical-device.html"><h3>醫療器材</h3><p>具連網、軟體或無線功能的醫療器材，包含醫療軟體（SaMD）。</p><span class="std">FDA · EU MDR · TFDA · NMPA</span><span class="go">查看服務 →</span></a>
+   <a class="catcard c-safe" href="product-safety.html"><h3>安規</h3><p>電氣安全、EMC 與無線測試。</p><span class="std">電氣安全 · EMC · RF</span><span class="go">查看服務 →</span></a>
   </div>
   <div class="arrows" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <a class="base" href="cybersecurity-lab.html">
-   <div><h3 style="margin:0 0 4px">資安實驗室：四大類共用的技術底座</h3><p>ISO/IEC 17025 認證實驗室，出具可直接送審的測試報告。</p>
+   <div><h3 style="margin:0 0 4px">資安實驗室：四個領域共用的技術底座</h3><p>ISO/IEC 17025 認可實驗室，依 EN 18031、IEC 81001-5-1、FDA §524B 等標準執行測試，清楚說明每項發現與對應的法規要求。</p>
     <div class="chips"><span>滲透測試</span><span>弱點掃描</span><span>源碼檢測</span><span>SBOM 與供應鏈</span><span>韌體與嵌入式</span></div></div>
    <span class="btn ghost">查看檢測項目</span>
   </a>
  </div>
 </section>
 
-<section class="band dark">
+<section class="band alt">
  <div class="wrap">
-  <p class="kicker">為什麼選擇 SVS Lab</p>
-  <h2>台北實驗室，接軌歐盟公告機構</h2>
-  <div class="badges" style="margin-top:24px">
-   <div class="badge"><b>ISO/IEC 17025</b><span>認證測試實驗室</span></div>
-   <div class="badge"><b>PCI QSA · ASV</b><span>PCI SSC 認可</span></div>
-   <div class="badge"><b>NB 3121 · NB 2764</b><span>透過 Applus+ 歐盟公告機構</span></div>
-   <div class="badge"><b>Applus+ Laboratories</b><span>聯盟夥伴暨認可實驗室</span></div>
+  <p class="kicker">為製造商設計的資安檢測服務</p>
+  <h2>直接對接檢測團隊，範圍確認後固定報價</h2>
+  <div class="grid4" style="margin-top:24px">
+   <div class="card"><h3>溝通零時差</h3><p>範圍確認、結果說明到複測，皆由台北檢測團隊以中英文直接回覆；部分項目由 Applus+ Laboratories 執行時，也只需聯繫台北。</p></div>
+   <div class="card"><h3>報價固定不追加</h3><p>依產品功能定義範圍，只測必要項目。單一型號即可委託；範圍確認後固定報價，範圍不變不加價。</p></div>
+   <div class="card"><h3>只複測未通過項目</h3><p>配合上市時程彈性排程，可處理急件。異常即時通報改正，修補後只複測未通過項目。</p></div>
+   <div class="card"><h3>一套文件，延伸多國法規</h3><p>報告與 SBOM 可銜接 CRA，EN 18031-3 證據可延用；醫療器材一套報告同時對應 FDA 與 MDR。</p></div>
   </div>
-  <p style="margin-top:20px"><a href="about.html" style="color:#fff">查看完整認證與資格 →</a></p>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap grid2" style="align-items:center">
+  <div>
+   <p class="kicker">國際認可資格，台灣在地檢測</p>
+   <h2>三個單位，一個窗口</h2>
+   <div class="badges" style="margin-top:20px">
+    <div class="badge"><b>安合規律 · 台灣資安實驗室</b><span>ISO/IEC 17025 認可實驗室</span></div>
+    <div class="badge"><b>Applus+ Laboratories</b><span>聯盟夥伴及認可實驗室；歐盟公告機構 NB 0370（RED）、NB 3121 / 2764（MDR）</span></div>
+    <div class="badge"><b>安律國際 · PCI DSS 審查機構</b><span>2010 年起深耕支付資安的母公司團隊</span></div>
+   </div>
+   <p style="margin-top:20px"><a href="about.html#creds" style="color:#fff">查看完整認證與資格 →</a></p>
+  </div>
+  <img class="lockup" src="assets/applus-x-svs.png" alt="Applus+ Laboratories × Secure Vectors Surveillance：Alliance Partner、Recognized Laboratory">
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <p class="kicker">合作流程</p>
+  <h2>從啟動到取得報告的明確路徑</h2>
+  <ol class="steps" style="margin-top:24px">
+   <li><h3>專案啟動與需求盤點</h3><p>提供產品功能、聯網介面、目標市場與使用手冊，我們以此展開評估。</p></li>
+   <li><h3>測試範疇與報價</h3><p>約 5–10 個工作天，出具詳細的測試範圍（Test Plan）與正式報價。</p></li>
+   <li><h3>技術檢測與複測</h3><p>樣品與文件齊備後起算，最快約 6–8 週出具初版報告（修補時間另計）。</p></li>
+   <li><h3>報告核發與合規送審</h3><p>依 ISO/IEC 17025 出具報告，可作為 DoC 技術文件佐證，或提供公告機構作為評估參考。</p></li>
+  </ol>
  </div>
 </section>
 
@@ -109,23 +138,23 @@
   <p class="kicker">知識與活動</p>
   <h2>最新知識專欄</h2>
   <div class="grid3" style="margin-top:24px">
-   <a class="post" href="https://securevectorlab.com/zh-hant/news/cra-default-connected-camera-five-steps-part-2"><div class="pic">EU CRA</div><div class="meta"><small>2026 年 11 月 24 日</small><h3>CRA 合規實務指南（下集）：連網相機的文件怎麼備齊？</h3></div></a>
-   <a class="post" href="https://securevectorlab.com/zh-hant/news/en-18031-for-dummies"><div class="pic">EN 18031</div><div class="meta"><small>2026 年 11 月 16 日</small><h3>EN 18031 入門指南：無線產品賣歐盟，資安要求一次看懂</h3></div></a>
-   <a class="post" href="https://www.securevectors.com/zh-hant/news/pci-dss-12-requirements-explained"><div class="pic">PCI DSS</div><div class="meta"><small>2026 年 11 月 23 日 · <span class="ext">安律國際 SecureVectors ↗</span></small><h3>第一次接觸 PCI DSS？跟著卡號走一趟，看懂 12 項要求</h3></div></a>
+   <a class="post c-cra" href="https://securevectorlab.com/zh-hant/news/cra-default-connected-camera-five-steps-part-2"><div class="pic">EU CRA</div><div class="meta"><small><span class="tag">EU CRA</span>2026 年 11 月 24 日</small><h3>CRA 合規實務指南（下集）：連網相機的文件怎麼備齊？</h3></div></a>
+   <a class="post c-cra" href="https://securevectorlab.com/zh-hant/news/en-18031-testing-process"><div class="pic">EN 18031</div><div class="meta"><small><span class="tag">EU CRA</span>2026 年 11 月 23 日</small><h3>EN 18031 檢測項目詳解：14 項資安機制與實驗室實際檢測範圍</h3></div></a>
+   <a class="post c-pay" href="https://www.securevectors.com/zh-hant/news/pci-dss-risk-entry-points-defense"><div class="pic">PCI DSS</div><div class="meta"><small><span class="tag">支付</span>2026 年 11 月 24 日 · <span class="ext">安律國際網站 ↗</span></small><h3>擋了異常登入，資料就安全了嗎？三大風險入口與 PCI DSS 防護</h3></div></a>
   </div>
+  <p style="margin-top:20px"><a href="insights.html">查看全部文章與活動 →</a></p>
  </div>
 </section>
-
-<section class="band" id="contact">
+<section class="band tint" id="contact">
  <div class="wrap grid2">
-  <div><p class="kicker">聯絡實驗室</p><h2>告訴我們你的產品，我們整理出該測哪些項目</h2><p class="lead">實驗室團隊 1–2 個工作天內回覆，提供書面範疇、時程與報價，不強制簽約。</p></div>
+  <div><p class="kicker">聯絡實驗室</p><h2>告訴我們你的產品，我們整理出該測哪些項目</h2><p class="lead">告訴我們你的產品，實驗室團隊 1–2 個工作天內回覆。視需要安排簡短通話確認範圍，再提供書面範疇、時程與報價，不強制簽約。正式委託前可簽署保密協議（NDA）。</p></div>
   <form class="contact" novalidate>
-   <label>姓名 *<input name="name" required><span class="err"></span></label>
-   <label>公司信箱 *<input name="email" type="email" required><span class="err"></span></label>
-   <label>公司 *<input name="company" required><span class="err"></span></label>
-   <label>需求類別<select name="need"><option>支付</option><option>EU CRA</option><option>醫療器材</option><option>安規</option><option>資安檢測 / 滲透測試</option><option>培訓課程</option><option>其他</option></select></label>
-   <label class="full">留言<textarea name="msg" rows="4"></textarea></label>
-   <div class="full"><button class="btn" type="submit">送出詢問</button></div>
+   <label>姓名 *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>公司信箱 *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>公司 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>需求類別<select name="need"><option>支付</option><option>EU CRA / EN 18031</option><option>醫療器材（FDA / MDR）</option><option>安規</option><option>資安檢測 / 滲透測試</option><option>培訓課程</option><option>其他</option></select></label>
+   <label class="full">產品說明<textarea name="msg" rows="4" placeholder="產品功能、聯網介面、目標市場、預計需要報告的時間"></textarea></label>
+   <div class="full"><button class="btn" type="submit">取得測試範圍與報價</button><p class="note" style="margin-top:10px">送出本表單即表示您同意我們就您的詢問與您聯繫。我們不會將您的資料提供給第三方。</p></div>
   </form>
  </div>
 </section>
@@ -133,19 +162,18 @@
 <footer class="band">
  <div class="wrap">
   <div class="cols">
-   <div><h4>SVS Lab 安合規律檢驗</h4><p>ISO/IEC 17025 認證資安測試實驗室 · Applus+ Laboratories 聯盟夥伴 · 台灣台北</p></div>
+   <div><div class="flogos"><img src="assets/svs-logo.svg" alt="SVS"><img src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></div><p>安合規律檢驗有限公司（Secure Vectors Surveillance Inc.）<br>ISO/IEC 17025 認證資安測試實驗室 · Applus+ Laboratories 聯盟夥伴暨認可實驗室 · 台灣台北</p></div>
    <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付</a><a href="eu-cra.html">EU CRA</a><a href="medical-device.html">醫療器材</a><a href="product-safety.html">安規</a></div>
-   <div><h4>資源</h4><a href="#">知識專欄</a><a href="#">培訓課程</a><a href="#">合作流程與 GMA 平台</a></div>
-   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="#">認證與資格</a><a href="#">成功案例</a><a href="#">隱私權政策</a></div>
+   <div><h4>資源</h4><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a><a href="about.html#process">合作流程與 GMA 平台</a></div>
+   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><a href="#">隱私權政策</a><a href="https://www.linkedin.com/company/securevectors">LinkedIn</a><a href="https://www.facebook.com/SecureVectors/">Facebook</a></div>
   </div>
-  <p class="legal">© Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司</p>
+  <p class="legal">© Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司 · 版權所有 · 測試、檢驗與驗證（TIC）實驗室</p>
  </div>
 </footer>
-
 <button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>線上諮詢</button>
 <div class="chat-box" role="dialog" aria-label="線上諮詢">
- <header><b>SVS Lab 實驗室</b><small>週一至週五 09:00–18:00 真人回覆</small></header>
- <div class="body">試作版示意。正式上線時，這裡換成線上對話工具（例如 tawk.to 或 Crisp）的視窗，訪客直接在網頁上打字，同事在手機 App 或後台即時回覆。非上班時間改為留言，隔天回覆。</div>
+ <header><b>SVS Lab 實驗室</b><small>週一至週五 09:00–18:00 真人即時回覆</small></header>
+ <div class="body">試作版示意。正式上線時換成 tawk.to 或 Crisp 的對話視窗：訪客直接在網頁上打字，同事在手機 App 或後台即時回覆；非上班時間自動轉為留言，隔天回覆。</div>
 </div>
 <script src="js/main.js"></script>
 </body>

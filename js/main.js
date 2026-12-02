@@ -10,7 +10,7 @@
   if (track) {
     const slides = [...track.children];
     const dots = document.querySelector('.dots');
-    dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="第 ${i + 1} 張">${s.dataset.name}</button>`).join('');
+    dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="第 ${i + 1} 張：${s.dataset.name}">${s.dataset.name}</button>`).join('');
     const dotBtns = [...dots.children];
     let cur = 0;
     const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft, behavior: 'smooth' }); };
@@ -27,6 +27,17 @@
   const fab = document.querySelector('.chat-fab');
   const box = document.querySelector('.chat-box');
   if (fab) fab.addEventListener('click', () => { const s = box.classList.toggle('show'); fab.setAttribute('aria-expanded', s); });
+
+  const filter = document.querySelector('.filter');
+  if (filter) {
+    const posts = [...document.querySelectorAll('#articles .post')];
+    filter.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      filter.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const k = b.dataset.k;
+      posts.forEach(p => { p.hidden = k !== 'all' && !p.dataset.k.split(' ').includes(k); });
+    });
+  }
 
   const form = document.querySelector('form.contact');
   if (form) form.addEventListener('submit', e => {
