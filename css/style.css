@@ -5,13 +5,13 @@ PICTURE: hero 四類輪播＋類別分層圖；每個大類頁用自己的顏色
 COLOUR and TYPE: SVS logo 色票（#003649 #004f78 #23b6bc #4a7a7c #ea6023）；IBM Plex Sans + Noto Sans TC
 LAYOUT: sticky header（SVS × Applus+ 雙 logo、七個選單、索取報價）；大類頁共用模板
 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --deep:#062b40;--blue:#004f78;--cyan:#23b6bc;--sage:#4a7a7c;--orange:#ea6023;--teal-d:#147e7e;
 --bg:light-dark(#ffffff,#08161d);--bg2:light-dark(#f3f7f9,#0f2129);
 --ink:light-dark(#15212d,#e6eef2);--mute:light-dark(#4b5b68,#a3b4bf);
 --line:light-dark(#d6dfe6,#21363f);--card:light-dark(#ffffff,#0f2129);
 --c:var(--blue);--cd:var(--deep);--ct:light-dark(#e6f0f5,#12303d);--cink:light-dark(#004f78,#7cc6ea)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 /* 一類一色：依 brochure「CRA 橘、支付 PCI 綠、醫療器材 藍」，資安實驗室深藍、安規青 */
 .c-lab{--c:#062b40;--cd:#062b40;--ct:light-dark(#e3ecf0,#10262f);--cink:light-dark(#062b40,#8fc3d6)}
 .c-pay{--c:#1e9c80;--cd:#0d6a6f;--ct:light-dark(#e3f4ef,#0c2a26);--cink:light-dark(#0d6a6f,#5fd3b5)}
@@ -426,3 +426,5 @@ p,li,td,dd,summary,.lead,.note,small{word-break:normal;line-break:strict}
 @media(max-width:860px){.track.n5{grid-template-columns:1fr;gap:28px}}
 .wordmark{white-space:nowrap}
 @media(max-width:760px){footer .cols>div:first-child{grid-column:1/-1}}
+/* 手機：浮動按鈕縮小（桌面版不變） */
+@media(max-width:760px){.fab-group{right:12px;bottom:12px;gap:8px}.chat-fab{min-height:40px;padding:0 14px;font-size:13px;gap:6px;box-shadow:0 4px 14px rgba(0,54,73,.3)}.chat-fab i{width:8px;height:8px}.to-top{width:40px;height:40px;box-shadow:0 4px 14px rgba(0,54,73,.15)}.to-top svg{width:18px;height:18px}.chat-box{right:12px;bottom:62px}}
