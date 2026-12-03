@@ -1,5 +1,13 @@
 <!--{"title":"資安實驗室 v2｜SVS Lab 試作","desc":"ISO/IEC 17025 認證資安檢測：滲透測試、弱點掃描、源碼檢測、SBOM 與供應鏈安全、韌體與嵌入式系統。","nav":"lab","body":"c-lab","need":"資安檢測 / 滲透測試","contact_title":"索取資安檢測報價"}-->
-<style>@media(max-width:860px){.flow{grid-template-columns:1fr!important}.flow>div[aria-hidden]{transform:rotate(90deg);justify-self:center}}</style>
+<style>
+#matrix table{table-layout:fixed;min-width:600px}
+#matrix th:first-child{width:36%}
+#matrix th:not(:first-child){text-align:center}
+#matrix td.y{text-align:center;vertical-align:middle}
+#matrix td,#matrix th{vertical-align:middle}
+#matrix td[colspan]{padding-block:8px}
+@media(max-width:860px){.flow{grid-template-columns:1fr!important}}
+</style>
 <section class="band cat img"><img class="bg" src="assets/img/hero-lab-bench.jpg" alt="" fetchpriority="high">
  <div class="wrap">
   <p class="crumbs"><a href="index.html">首頁</a> › 資安實驗室</p>
@@ -12,7 +20,6 @@
 <nav class="subnav" aria-label="本頁段落"><div class="scroll">
  <a href="#matrix">對應法規</a><a href="#tests">檢測項目</a><a href="#reports">報告產製</a><a href="#layers">縱深檢測架構</a><a href="#process">流程與時程</a><a href="#creds">資格證明</a><a href="#faq">常見問題</a><a href="#contact">聯絡我們</a>
 </div></nav>
-<section class="band" style="padding-block:18px"><div class="wrap"><span class="todo" style="margin:0"><b>本版修改摘要（審閱用，上線前移除）</b><br>① 檢測項目收斂為「五項」，Common Criteria／EUCC 移到合作夥伴服務。② 新增「報告產製」區塊，分三種：技術測試結果報告、技術文件（符合 MDR／FDA 等法規要求）、依評估機構格式的報告；並補進首屏、對應矩陣、流程與常見問題。③ 五項卡片的法規標籤與矩陣統一。④ 說明「五項檢測」與「四層縱深」是不同切法。⑤ 「MDA」是否為「MDR」或其他主管機關，請確認。</span></div></section>
 
 <section class="band" id="matrix">
  <div class="wrap">
@@ -36,7 +43,6 @@
    </table>
   </div>
   <p class="note" style="margin-top:10px">● 核心適用　○ 視產品型態而定（如聯網支付終端）。矩陣勾選依產品型態調整。</p>
-  <span class="todo">現有網站的對照表沒有顯示勾選內容（爬下來是空白），上表為示意，請實驗室確認。報告產製兩列的適用範圍同樣待確認。</span>
  </div>
 </section>
 
@@ -66,7 +72,6 @@
    <div class="card accent"><span class="num">02</span><h3>技術文件<br><span style="font-size:14px;font-weight:400">符合法規要求</span></h3><p>依 MDR、FDA 等法規要求，將檢測結果整理成可送審的技術文件，例如資安風險評估、威脅建模、SBOM 與測試報告。</p><div class="std"><span>FDA §524B</span><span>EU MDR</span><span>EU CRA</span></div></div>
    <div class="card accent"><span class="num">03</span><h3>依評估機構格式出具報告</h3><p>依各評估機構預期的格式與計畫要求出具報告，例如支付領域的各計畫專屬報告，或提供公告機構作為評估參考。</p><div class="std"><span>PCI／EMVCo</span><span>公告機構（Notified Body）</span></div></div>
   </div>
-  <span class="todo">三種報告形式依負責人提供的分類；各卡片的文件項目與標籤為依現有頁面擬的草稿，「MDA」是否為 MDR 或其他主管機關也待確認，請實驗室確認實際可交付的清單。</span>
 
   <div class="card" style="margin-top:8px"><h3 style="margin-bottom:4px">合作夥伴延伸服務：Common Criteria／EUCC</h3><p>透過 Applus+ 巴塞隆納實驗室執行 Common Criteria（ISO/IEC 15408）安全評估；歐盟資安驗證 EUCC 以此為基礎。台北窗口統一接洽。這項不屬於上述五項檢測，由合作實驗室執行。</p><div class="std"><span>CC</span><span>SOG-IS</span><span>ISO/IEC 15408</span></div></div>
  </div>
@@ -94,7 +99,6 @@
    <li><h3>複測驗證</h3><p>只複測未通過項目，重新出具報告，留下正式結案紀錄。</p></li>
   </ol>
   <p class="note" style="margin-top:16px">時程依範疇而定：聚焦型弱點掃描通常幾天內完成；含複測的完整滲透測試一般需要數週。專案進度可在 <a href="about.html#process">GMA 平台</a>追蹤。</p>
-  <span class="todo">「GMA 平台」頁面上沒有說明全名與功能，請補一句說明，或改成訪客看得懂的詞。</span>
  </div>
 </section>
 
