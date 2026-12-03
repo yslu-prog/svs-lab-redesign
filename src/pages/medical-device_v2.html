@@ -1,0 +1,119 @@
+<!--{"title":"醫療器材資安 v2｜SVS Lab 試作","desc":"一套 IEC 81001-5-1 資安證據，同時對應 FDA §524B 與 EU MDR；ISO/IEC 17025 實驗室完成 SBOM 與滲透測試。","nav":"med","body":"c-med","need":"醫療器材（FDA / MDR）","contact_title":"規劃我的測試範圍"}-->
+<section class="band cat img"><img class="bg" src="assets/img/hero-medical.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">首頁</a> › 醫療器材</p>
+  <p class="kicker">US FDA · EU MDR</p>
+  <h1>醫療器材資安檢測：<br>美國 FDA、歐盟 MDR<br>審查所需的證據</h1>
+  <p class="lead">FDA 與 EU MDR 要求同一套資安證據，只是格式不同。我們在台北測試一次，交付依送件架構編排的報告，並可在開發階段先行檢測，降低送審前補件的風險。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約檢測評估</a><a class="btn ghost" href="#stages">看七大階段</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="本頁段落"><div class="scroll">
+ <a href="#who">適用對象</a><a href="#regs">相關法規</a><a href="#surfaces">四大攻擊面</a><a href="#stages">服務七大階段</a><a href="#deliverables">交付文件</a><a href="#creds">資格證明</a><a href="#posts">相關文章</a>
+</div></nav>
+
+<section class="band" id="who">
+ <div class="wrap">
+  <p class="kicker">適用對象</p>
+  <h2>需要做資安檢測的醫療器材：連網、含軟體或無線功能</h2>
+  <ul class="who" style="margin-top:20px">
+   <li><b>連網醫療器材</b><br>生理監測儀器、植入式器材</li>
+   <li><b>醫療軟體</b><br>SaMD / SiMD</li>
+   <li><b>配對 App 與雲端平台</b><br>手機介面、API 閘道、資料庫</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band alt" id="regs">
+ <div class="wrap">
+  <p class="kicker">相關法規</p>
+  <h2>FDA 524B、歐盟 MDR：審查都要資安證據</h2>
+  <div class="grid2" style="margin-top:22px">
+   <div class="card accent"><span class="num">美國</span><h3>FDA</h3><p>威脅模型、SBOM，以及弱點經測試且可修補的證明。</p><div class="std"><span>FD&amp;C Act §524B</span><span>最終指引 2025 年 6 月更新</span></div></div>
+   <div class="card accent"><span class="num">歐盟</span><h3>MDR</h3><p>同一套證據，於 CE 標示前由公告機構依 MDCG 2019-16 Rev.1 審查。</p><div class="std"><span>MDR Annex I §17</span><span>MDCG 2019-16 Rev.1</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="surfaces">
+ <div class="wrap">
+  <p class="kicker">四大攻擊面</p>
+  <h2>器材、App 到雲端：檢測涵蓋範圍</h2>
+  <div class="grid4" style="margin-top:22px">
+   <div class="card accent"><span class="num">01</span><h3>醫療器材</h3><p>器材測試、SBOM 掃描、韌體弱點掃描、源碼與韌體審查。</p><ul><li>韌體遭竄改導致數值失真</li><li>缺少 SBOM 無法通過 §524B / MDR</li></ul></div>
+   <div class="card accent"><span class="num">02</span><h3>行動應用程式</h3><p>滲透測試、SBOM 掃描、App 弱點掃描。</p><ul><li>中間人攻擊竊取病患資料</li></ul></div>
+   <div class="card accent"><span class="num">03</span><h3>API 閘道</h3><p>弱點掃描、滲透測試。</p><ul><li>身分驗證薄弱導致大規模外洩</li><li>MDCG 2019-16 審查開立 NCR</li></ul></div>
+   <div class="card accent"><span class="num">04</span><h3>雲端與資料庫</h3><p>基礎架構弱點掃描、滲透測試、雲端存取控制。</p><ul><li>勒索軟體導致全院停擺</li><li>FDA / MDR 送件審查受阻</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">只做弱點掃描不夠：審查員期待看到有資格的人實際攻擊過器材，因此滲透測試由 OSCP 認證測試人員主導，搭配源碼分析、SBOM 分析、App / Web 掃描與模糊測試。</p>
+ </div>
+</section>
+
+<section class="band tint" id="stages">
+ <div class="wrap">
+  <p class="kicker">服務七大階段</p>
+  <h2>從開發到上市後的資安證據：軟體物料清單（SBOM）、威脅模型、滲透測試</h2>
+  <ol class="steps n7" style="margin-top:22px">
+   <li><h3>IEC 81001-5-1 差距分析</h3><p>準備度評估、MDCG 2019-16 對照，以 ISO 13485 / FDA QMSR 為 QMS 基線。</p></li>
+   <li><h3>安全開發審查</h3><p>審查 IEC 62304 生命週期中的資安活動。</p></li>
+   <li><h3>以風險為基礎的測試</h3><p>測試發現對應 ISO 14971 風險檔案，從威脅、危害到控制措施。</p></li>
+   <li><h3>技術性安全測試</h3><p>SBOM、滲透測試、弱點評估、韌體掃描，涵蓋四大攻擊面。</p></li>
+   <li><h3>測試報告與技術文件</h3><p>依 FDA §524B 與 MDR Annex I §17 的架構編排，詳見下方交付文件。</p></li>
+   <li><h3>上市後監控</h3><p>弱點監控與協同揭露（CVD）、修補管理、SBOM 更新、PMS 通報。</p></li>
+   <li><h3>培訓與報告追蹤</h3><p>MDR 工作坊、ISO 13485 內稽培訓；審查方提問時說明報告，並於修正後複測。</p></li>
+  </ol>
+  <p class="note" style="margin-top:14px">實際測試範圍以最新公告之認證範圍為準。</p>
+ </div>
+</section>
+
+<section class="band" id="deliverables">
+ <div class="wrap">
+  <p class="kicker">交付文件</p>
+  <h2>檢測之外，送件用的文件也一併備齊</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><span class="num">01</span><h3>技術測試結果報告</h3><p>滲透測試、弱點掃描、SBOM、韌體分析等結果，標示高／中／低風險與修復建議；修補後只複測未通過項目。</p></div>
+   <div class="card accent"><span class="num">02</span><h3>技術文件<br><span style="font-size:14px;font-weight:400">符合 FDA、MDR 要求</span></h3><p>風險評估與威脅建模、SBOM、資安可追溯矩陣、修補更新計畫、使用環境資安說明。同一份內容可延伸對應不同市場。</p></div>
+   <div class="card accent"><span class="num">03</span><h3>供公告機構審查的報告</h3><p>MDR 案件可銜接 Applus+ 的歐盟公告機構，報告格式依審查方預期編排。</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">FDA 送件分工：製造商準備設計文件、架構圖與 ISO 14971 風險管理報告；實驗室提供測試與分析報告。</p>
+ </div>
+</section>
+
+<section class="band cat" id="creds">
+ <div class="wrap">
+  <p class="kicker">資格證明</p>
+  <h2>在台灣測試，可銜接兩家歐盟 MDR 公告機構</h2>
+  <div class="badges" style="margin-top:20px">
+   <div class="badge"><b>ISO/IEC 17025</b><span>台北資安實驗室，報告可作為獨立第三方證據</span></div>
+   <div class="badge"><b>NB 3121</b><span>NOTICE（斯洛維尼亞），Applus+ Laboratories 公告機構</span></div>
+   <div class="badge"><b>NB 2764</b><span>Notice Belgelendirme（土耳其），Applus+ Laboratories 公告機構</span></div>
+  </div>
+  <p style="margin-top:16px;color:#d3e2e8">測試在台北，審查在歐盟公告機構，送件到 FDA、MDR。</p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">常見問題</p>
+  <h2>醫療器材資安常見問題</h2>
+  <details><summary>FDA 與 EU MDR 需要各自做資安測試嗎？</summary><p>不需要。我們依一套整合協定測試一次，同時對齊 FDA §524B 與 EU MDR Annex I §17（MDCG 2019-16 Rev.1），再交付依送件架構編排的報告。</p></details>
+  <details><summary>IEC 81001-5-1 是什麼？我需要它嗎？</summary><p>它是健康軟體的安全生命週期標準，法規機關日益期待在 MDR 與 FDA 資安文件背後看到它。它不取代 IEC 62304，而是把安全活動嵌入現有開發流程，並與 ISO 14971 風險管理連結。</p></details>
+  <details><summary>MDR 資安需要公告機構嗎？</summary><p>若器材類別的 CE 標示需要公告機構，技術文件（含資安內容）將由公告機構審查。我們的檢測報告可納入技術文件，作為第三方測試證據。</p></details>
+  <details><summary>送件缺少 SBOM 會怎樣？</summary><p>FDA 可能據此作出拒收（refuse-to-accept）決定；MDR 審查發現的缺口會轉為不符合報告（NCR），拖延認證進度。</p></details>
+  <details><summary>已經上市的器材也適用嗎？</summary><p>適用。上市後義務貫穿整個生命週期：弱點監控、協同揭露、修補管理與 SBOM 更新，重大變更也可能觸發文件重新審查。</p></details>
+  <details><summary>醫療器材需要符合 EN 18031 嗎？</summary><p>受 MDR / IVDR 規範的醫療器材不在 RED 網路安全要求範圍內，但 EN 18031 的檢測結果可作為 MDR 與 FDA 資安文件的參考證據。</p></details>
+ </div>
+</section>
+
+<section class="band alt" id="posts">
+ <div class="wrap">
+  <p class="kicker">相關文章</p>
+  <h2>醫療器材知識專欄</h2>
+  <div class="grid3" style="margin-top:20px">
+   <a class="post" href="https://securevectorlab.com/zh-hant/news/medical-ai-seminar-recap-2026"><div class="pic">醫療 AI</div><div class="meta"><small>2026 年 10 月 29 日</small><h3>醫療 AI 會怎麼被攻擊？威脅建模實務分享</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/zh-hant/news/understanding-the-iso-13485-medical-device-quality-management-system-in-one-article"><div class="pic">ISO 13485</div><div class="meta"><small>2026 年 5 月 11 日 · <span class="ext">安律國際網站 ↗</span></small><h3>一篇看懂 ISO 13485 醫療器材品質管理系統</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/zh-hant/news/cio-taiwan-medical-device-security-lab"><div class="pic">媒體報導</div><div class="meta"><small>2026 年 7 月 24 日 · <span class="ext">安律國際網站 ↗</span></small><h3>CIO Magazine：連網醫療器材資安升級，SVS 攜手 Applus+ Laboratories</h3></div></a>
+  </div>
+ </div>
+</section>
+{{contact}}
