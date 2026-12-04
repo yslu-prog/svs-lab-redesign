@@ -18,7 +18,8 @@
    <label>聯絡電話<input name="phone" type="tel" autocomplete="tel"></label>
    <label>產品名稱／型號<input name="product"></label>
    <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
-   <label class="full">產品說明 *<textarea name="msg" rows="4" required placeholder="產品功能、聯網介面與目標市場；亦可提供產品網頁連結"></textarea><span class="err"></span></label>
+   <fieldset class="full markets"><legend>目標市場（可複選）</legend><label><input type="checkbox" name="market" value="EU">歐盟</label><label><input type="checkbox" name="market" value="US">美國</label><label><input type="checkbox" name="market" value="CN">中國</label><label><input type="checkbox" name="market" value="Other">其他</label></fieldset>
+   <label class="full">產品簡述 *<textarea name="msg" rows="4" required placeholder="例如：Wi-Fi 智慧門鈴，搭配手機 App，預計銷往歐盟。也可直接貼上產品網頁連結。"></textarea><span class="err"></span></label>
    <div class="full">
     <span class="flabel">產品使用手冊或規格書（選填）</span>
     <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>

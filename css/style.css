@@ -428,3 +428,12 @@ p,li,td,dd,summary,.lead,.note,small{word-break:normal;line-break:strict}
 @media(max-width:760px){footer .cols>div:first-child{grid-column:1/-1}}
 /* 手機：浮動按鈕縮小（桌面版不變） */
 @media(max-width:760px){.fab-group{right:12px;bottom:12px;gap:8px}.chat-fab{min-height:40px;padding:0 14px;font-size:13px;gap:6px;box-shadow:0 4px 14px rgba(0,54,73,.3)}.chat-fab i{width:8px;height:8px}.to-top{width:40px;height:40px;box-shadow:0 4px 14px rgba(0,54,73,.15)}.to-top svg{width:18px;height:18px}.chat-box{right:12px;bottom:62px}}
+.step .svc{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;color:var(--cyan-ink,#0e7f80);background:rgba(35,182,188,.14)}
+.markets{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.markets legend{width:100%;padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
+.markets label{display:inline-flex;align-items:center;gap:6px;font-weight:400;flex-direction:row}
+.markets input{width:auto;min-height:0;margin:0}
+.post-search{display:block;margin-top:18px;max-width:520px}
+.post-search input{width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.dl-card .btn[aria-disabled=true]{opacity:.5;pointer-events:none}

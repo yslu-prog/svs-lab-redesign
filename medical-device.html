@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/svs-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=fbef81b4">
+<link rel="stylesheet" href="css/style.css?v=97c1dff8">
 </head>
 <body class="c-med">
 <div class="proto">試作版（不對外）：內容取自現有 securevectorlab.com，依新架構重新歸類。黃色框為待確認事項。<a href="sitemap.html">網站架構圖 →</a></div>
@@ -30,7 +30,7 @@
    <div><a href="insights.html" data-nav="ins">新聞與培訓</a>
     <div class="drop"><a href="insights.html#media">媒體報導</a><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a></div></div>
    <div><a href="about.html" data-nav="about">關於我們</a>
-    <div class="drop"><a href="about.html#alliance">聯盟背景</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><a href="about.html#why">業界優勢</a><a href="about.html#process">GMA 平台</a></div></div>
+    <div class="drop"><a href="about.html#alliance">三方分工</a><a href="about.html#why">業界優勢</a><a href="about.html#cases">檢測實績</a><a href="about.html#creds">認證與資格</a><a href="about.html#onepagers">一頁說明</a></div></div>
   </nav>
   <div class="tools"><button class="search-btn" type="button" aria-label="站內搜尋" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
   <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
@@ -170,7 +170,8 @@
    <label>聯絡電話<input name="phone" type="tel" autocomplete="tel"></label>
    <label>產品名稱／型號<input name="product"></label>
    <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
-   <label class="full">產品說明 *<textarea name="msg" rows="4" required placeholder="產品功能、聯網介面與目標市場；亦可提供產品網頁連結"></textarea><span class="err"></span></label>
+   <fieldset class="full markets"><legend>目標市場（可複選）</legend><label><input type="checkbox" name="market" value="EU">歐盟</label><label><input type="checkbox" name="market" value="US">美國</label><label><input type="checkbox" name="market" value="CN">中國</label><label><input type="checkbox" name="market" value="Other">其他</label></fieldset>
+   <label class="full">產品簡述 *<textarea name="msg" rows="4" required placeholder="例如：Wi-Fi 智慧門鈴，搭配手機 App，預計銷往歐盟。也可直接貼上產品網頁連結。"></textarea><span class="err"></span></label>
    <div class="full">
     <span class="flabel">產品使用手冊或規格書（選填）</span>
     <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>
@@ -191,7 +192,7 @@
     <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認可資安實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p></div>
    <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付（PCI／EMVCo）</a><a href="eu-cra.html">EU CRA（具數位元素的產品）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="product-safety.html">安規</a></div>
    <div><h4>新聞與培訓</h4><a href="insights.html#media">媒體報導</a><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a></div>
-   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">成功案例</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">檢測實績</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
   </div>
   <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司 · 版權所有 · <a class="inline" href="privacy.html">隱私權政策</a></span><span>台灣・台北　資安實驗室｜測試、檢驗與驗證</span></div>
  </div>
@@ -201,6 +202,6 @@
  <header><b>安合規律資安實驗室</b><small>週一至週五 09:00–18:00 真人即時回覆</small></header>
  <div class="body">試作版示意。正式上線時換成 tawk.to 或 Crisp 的對話視窗：訪客直接在網頁上打字，同事在手機 App 或後台即時回覆；非上班時間自動轉為留言，隔天回覆。</div>
 </div>
-<script src="js/main.js?v=fbef81b4"></script>
+<script src="js/main.js?v=97c1dff8"></script>
 </body>
 </html>

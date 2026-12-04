@@ -68,12 +68,20 @@
   const filter = document.querySelector('.filter');
   if (filter) {
     const posts = [...document.querySelectorAll('#articles .post')];
+    const q = document.getElementById('post-q'), none = document.querySelector('.post-none');
+    let k = 'all';
+    const apply = () => {
+      const terms = q ? q.value.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
+      let shown = 0;
+      posts.forEach(p => { const t = p.textContent.toLowerCase(); const ok = (k === 'all' || p.dataset.k.split(' ').includes(k)) && terms.every(w => t.includes(w)); p.hidden = !ok; if (ok) shown++; });
+      if (none) none.hidden = shown > 0;
+    };
     filter.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       filter.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      const k = b.dataset.k;
-      posts.forEach(p => { p.hidden = k !== 'all' && !p.dataset.k.split(' ').includes(k); });
+      k = b.dataset.k; apply();
     });
+    if (q) q.addEventListener('input', apply);
   }
 
   const form = document.querySelector('form.contact');
