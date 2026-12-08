@@ -13,6 +13,7 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="assets/svs-logo.svg">
+{seo}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v={{VER}}">
@@ -47,6 +48,37 @@ def newtab(s):
         return tag + inner + "</a>"
     return re.sub(r"(<a\b[^>]*>)(.*?)</a>", f, s, flags=re.S)
 
+
+# SEO：canonical 指向正式站網址（沿用舊網址）；og 圖片用試作站的絕對網址
+SITE = "https://securevectorlab.com/zh-hant"
+ASSET = "https://yslu-prog.github.io/svs-lab-redesign/"
+CANON = {"index.html": "", "eu-cra.html": "/eu-cra", "en-18031.html": "/en-18031", "cra-readiness.html": "/cra-readiness",
+         "medical-device.html": "/medical-device-testing", "payment.html": "/payment-fintech", "cybersecurity-lab.html": "/services",
+         "product-safety.html": "/product-safety", "insights.html": "/news-listing", "about.html": "/about-us", "privacy.html": "/privacy"}
+OGIMG = {"eu-cra.html": "hero-cra.jpg", "en-18031.html": "hero-cra.jpg", "cra-readiness.html": "hero-cra.jpg", "medical-device.html": "hero-medical.jpg",
+         "payment.html": "hero-payment.jpg", "product-safety.html": "hero-safety.jpg", "cybersecurity-lab.html": "hero-lab-bench.jpg"}
+ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "安合規律檢驗有限公司", "alternateName": ["Secure Vectors Surveillance Inc.", "SVS Lab"],
+       "url": SITE, "logo": ASSET + "assets/svs-logo.svg", "email": "service@securevectors.com",
+       "parentOrganization": {"@type": "Organization", "name": "安律國際（Secure Vectors）", "url": "https://www.securevectors.com/zh-hant"},
+       "description": "台灣 ISO/IEC 17025 認可資安實驗室，Applus+ Laboratories 聯盟夥伴暨認可實驗室。"}
+
+def seo_block(name, meta, body):
+    url = SITE + CANON.get(name, "/" + name.replace(".html", ""))
+    img = ASSET + "assets/img/" + OGIMG.get(name, "hero-server.jpg")
+    t, d = html.escape(meta["title"]), html.escape(meta.get("desc", ""))
+    out = [f'<link rel="canonical" href="{url}">',
+           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="SVS Lab 安合規律">', '<meta property="og:locale" content="zh_TW">',
+           f'<meta property="og:url" content="{url}">', f'<meta property="og:title" content="{t}">', f'<meta property="og:description" content="{d}">', f'<meta property="og:image" content="{img}">',
+           '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{t}">', f'<meta name="twitter:description" content="{d}">', f'<meta name="twitter:image" content="{img}">']
+    graph = [ORG] if name == "index.html" else [{"@type": "WebPage", "@id": url, "url": url, "name": meta["title"], "publisher": {"@id": SITE + "#org"}}]
+    faq = re.search(r'id="faq".*?(?=id="terms"|</section>)', body, flags=re.S)
+    if faq:
+        qa = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", faq.group(0), flags=re.S)
+        if qa:
+            graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": text_of(q), "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}} for q, a in qa]})
+    out.append('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+    return "\n".join(out)
+
 index = []
 sitemap = {}
 for page in sorted((root / "src" / "pages").glob("*.html")):
@@ -56,7 +88,7 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     nav = meta.get("nav", "")
     h = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else header
     body = body.replace("{{contact}}", contact.replace("{{need}}", meta.get("need", "")))
-    out = HEAD.format(title=meta["title"], desc=meta.get("desc", ""), body=meta.get("body", "")) + h + body + footer
+    out = HEAD.format(title=meta["title"], desc=meta.get("desc", ""), body=meta.get("body", ""), seo=seo_block(page.name, meta, body)) + h + body + footer
     (root / page.name).write_text(newtab(out), encoding="utf-8")
     print("built", page.name)
 
@@ -104,7 +136,7 @@ sm_body = f"""<section class="band">
  </div>
 </section>
 """
-(root / "sitemap.html").write_text(newtab(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="") + header + sm_body + footer), encoding="utf-8")
+(root / "sitemap.html").write_text(newtab(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="", seo="") + header + sm_body + footer), encoding="utf-8")
 print("built sitemap.html")
 
 # 知識與培訓頁的文章卡片也各自成為一筆
