@@ -46,15 +46,35 @@
 
 
 <section class="band alt" id="who">
+<style>
+.flow3{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr) auto minmax(0,1.2fr) auto minmax(0,.8fr);align-items:stretch;gap:12px;margin-top:26px}
+.fnode{background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:20px;display:flex;flex-direction:column;gap:8px}
+.fnode img{height:40px;width:auto;align-self:flex-start}
+.fnode h3{font-size:17px;margin:0}.fnode p{margin:0;color:var(--mute);font-size:14px}
+.fnode.end{background:var(--deep);color:#fff;box-shadow:none;justify-content:center}.fnode.end p{color:#cfe0e8}
+.fnode.start{justify-content:center}
+.farr{align-self:center;color:var(--orange);font-size:26px;font-weight:700}
+.fnode .ftags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.fnode .ftags span{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg2);color:var(--mute)}
+.fbranch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:14px;padding:16px 20px;border:1px dashed var(--line);background:var(--card)}
+.fbranch b{font-size:13px;color:var(--orange);white-space:nowrap}
+.fbranch div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.fbranch img{height:30px;width:auto}
+@media(max-width:900px){.flow3{grid-template-columns:1fr}.farr{transform:rotate(90deg);justify-self:center}.fbranch{grid-template-columns:1fr}}
+</style>
  <div class="wrap">
   <p class="kicker">我們是誰</p>
   <h2>國際市場要求的檢測，在台灣即可完成</h2>
-  <div class="creds3">
-   <div class="cred"><img class="cred-logo" src="assets/cred-sv.png" alt="Secure Vectors 安律國際" width="99" height="44"><h3>安律國際<br>PCI 安全標準委員會（PCI SSC）認可評估機構</h3><p>安合規律的母公司。資安技術團隊源自安律國際，2010 年起投入支付資安，並將實務經驗延伸至產品檢測。</p><div class="cred-tags"><span>PCI DSS</span><span>PCI ASV</span><span>PCI 3DS</span><span>PCI PIN Security</span></div></div>
-   <div class="cred"><img class="cred-logo" src="assets/cred-applus.png" alt="Applus+ Laboratories" width="135" height="44"><h3>Applus+ Laboratories<br>安合規律的國際聯盟夥伴</h3><p>全球領先的測試、檢驗與認證集團，1907 年創立於西班牙，集團服務據點遍及 55+ 國，旗下設有歐盟公告機構。</p><div class="cred-tags"><span>EMVCo 認可</span><span>歐盟公告機構（RED／MDR）</span><span>Common Criteria</span><span>IECEE CB</span></div></div>
-   <div class="cred"><img class="cred-logo" src="assets/cred-svs.svg" alt="Secure Vectors Surveillance 安合規律資安實驗室" width="194" height="44"><h3>安合規律 SVS Lab<br>Applus+ Laboratories 在台認可資安實驗室</h3><p>從滲透測試、源碼檢測到 SBOM，一套資安檢測涵蓋支付、具數位元素的產品與醫療器材，報告可作為各領域送審與驗證的依據。</p><div class="cred-tags"><span>ISO/IEC 17025</span></div></div>
+  <p class="lead">安合規律是您的台北單一窗口。需要國際驗證時，由聯盟夥伴 Applus+ Laboratories 接續；支付系統審查則由母公司安律國際負責。</p>
+  <div class="flow3">
+   <div class="fnode start"><h3>您的產品</h3><p>支付設備、具數位元素的產品、醫療器材、外銷電子產品</p></div>
+   <span class="farr" aria-hidden="true">→</span>
+   <div class="fnode"><img src="assets/cred-svs.svg" alt="Secure Vectors Surveillance 安合規律資安實驗室" width="194" height="44"><h3>安合規律 SVS Lab<br>台北窗口與實驗室</h3><p>報價、排程與檢測在台北完成，由工程師以中文直接溝通；Applus+ Laboratories 的服務項目，皆可透過安合規律安排。</p><div class="ftags"><span>ISO/IEC 17025</span><span>滲透測試</span><span>SBOM</span><span>文件檢查</span></div></div>
+   <span class="farr" aria-hidden="true">→</span>
+   <div class="fnode"><img src="assets/cred-applus.png" alt="Applus+ Laboratories" width="135" height="44"><h3>Applus+ Laboratories<br>國際聯盟夥伴</h3><p>全球領先的測試、檢驗與認證集團，服務據點遍及 55+ 國，旗下設有歐盟公告機構。</p><div class="ftags"><span>歐盟公告機構（RED／MDR）</span><span>EMVCo 認可</span><span>IECEE CB</span></div></div>
+   <span class="farr" aria-hidden="true">→</span>
+   <div class="fnode end"><h3>報告或證書</h3><p>可用於送審、驗證與各國市場准入</p></div>
   </div>
-  <p style="margin-top:20px"><a href="about.html#creds">查看完整認證與資格 →</a></p>
+  <div class="fbranch"><b>支線｜支付系統 PCI 審查</b><div><span>您的支付系統</span><span class="farr" aria-hidden="true">→</span><img src="assets/cred-sv.png" alt="Secure Vectors 安律國際" width="99" height="44"><span><b style="color:inherit">安律國際</b>（母公司，PCI 安全標準委員會認可評估機構）</span><span class="farr" aria-hidden="true">→</span><span>PCI 審查報告</span></div></div>
+  <p style="margin-top:20px"><a href="about.html#alliance">了解三方分工 →</a>　<a href="about.html#creds">查看完整認證與資格 →</a></p>
  </div>
 </section>
 

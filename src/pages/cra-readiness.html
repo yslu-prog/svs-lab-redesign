@@ -1,0 +1,97 @@
+<!--{"title":"CRA Readiness 自我評鑑：26 題檢視準備程度｜SVS Lab","desc":"歐盟網路韌性法案（CRA）2027 年 12 月 11 日全面適用。26 題、約 3 分鐘，自我檢視範圍界定、風險管理、弱點處理、技術文件與事故通報的準備程度。","nav":"cra","body":"c-cra","need":"EU CRA / 準備度評估","contact_title":"取得實驗室就緒評估"}-->
+<style>
+.rsec{border:0;padding:0;margin:0 0 26px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+.rsec legend{float:left;width:100%;display:flex;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--ct);color:var(--cink);font-weight:700}
+.rsec legend small{font-weight:600}
+.rq{clear:both;padding:14px 20px;border-top:1px solid var(--line)}.rq p{margin:0 0 10px}.rq p b{font:600 13px "IBM Plex Mono",monospace;color:var(--cink);margin-right:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{cursor:pointer}.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;padding:6px 16px;border:1px solid var(--line);font-size:14px}
+.opts input:checked+span{background:var(--c);border-color:var(--c);color:#fff}.opts input:focus-visible+span{outline:2px solid var(--c);outline-offset:2px}
+.rbar{position:sticky;bottom:0;z-index:5;margin-top:10px;padding:16px 20px;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.rbar b{font-size:20px}.rbar .meter{flex:1 1 200px;height:8px;background:rgba(255,255,255,.2)}.rbar .meter i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.rbar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.rres{margin-top:18px;padding:22px 24px;border-left:4px solid var(--c);background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+</style>
+<section class="band cat img"><img class="bg" src="assets/img/hero-cra.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">首頁</a> › <a href="eu-cra.html">EU CRA</a> › CRA Readiness 自我評鑑</p>
+  <p class="kicker">Regulation (EU) 2024/2847 · 自我評鑑</p>
+  <h1>您對 CRA 的準備程度如何？<br>26 題，三分鐘即可了解</h1>
+  <p class="lead">本自我評鑑協助製造商快速評估資安就緒程度，並找出合規差距。結果僅供初步參考，不構成法律意見。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#assess">開始作答</a><a class="btn ghost" href="eu-cra.html#check">先用 4 題判斷是否適用 CRA</a></div>
+ </div>
+</section>
+
+<section class="band" id="assess">
+ <div class="wrap" style="max-width:980px">
+  <p class="kicker">CRA 自我評鑑</p>
+  <h2>七大面向，26 個問題</h2>
+  <p class="lead">每題依實際狀況選擇：是（2 分）、部分符合（1 分）、否（0 分）；不適用的題目不列入計分。</p>
+  <form id="rform" style="margin-top:22px">
+   <fieldset class="rsec" data-sec="1"><legend><span>1）範圍界定與分類</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q1</b>貴公司是否於歐盟市場提供含數位元素的產品（無論是否具備遠端資料處理功能）？</p><div class="opts"><label><input type="radio" name="q1" value="2"><span>是</span></label><label><input type="radio" name="q1" value="1"><span>部分符合</span></label><label><input type="radio" name="q1" value="0"><span>否</span></label><label><input type="radio" name="q1" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q2</b>貴公司是否熟悉 CRA 對此類產品的橫向資安要求？</p><div class="opts"><label><input type="radio" name="q2" value="2"><span>是</span></label><label><input type="radio" name="q2" value="1"><span>部分符合</span></label><label><input type="radio" name="q2" value="0"><span>否</span></label><label><input type="radio" name="q2" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q3</b>貴公司是否已確認該產品落入適用範圍，或已辨識適用的排除項目（醫療器材、車輛、航空）？</p><div class="opts"><label><input type="radio" name="q3" value="2"><span>是</span></label><label><input type="radio" name="q3" value="1"><span>部分符合</span></label><label><input type="radio" name="q3" value="0"><span>否</span></label><label><input type="radio" name="q3" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q4</b>貴公司是否已依 CRA 將產品分類為一般類（default）、重要類（important，第 I／II 級）或關鍵類（critical）？</p><div class="opts"><label><input type="radio" name="q4" value="2"><span>是</span></label><label><input type="radio" name="q4" value="1"><span>部分符合</span></label><label><input type="radio" name="q4" value="0"><span>否</span></label><label><input type="radio" name="q4" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="2"><legend><span>2）風險管理與安全生命週期</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q5</b>貴公司是否自設計階段至維護階段執行正式的資安風險評鑑，並定期更新？</p><div class="opts"><label><input type="radio" name="q5" value="2"><span>是</span></label><label><input type="radio" name="q5" value="1"><span>部分符合</span></label><label><input type="radio" name="q5" value="0"><span>否</span></label><label><input type="radio" name="q5" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q6</b>貴公司是否已將 CRA 的資安基本要求（附件一，Annex I）對應至自身的安全措施與風險？</p><div class="opts"><label><input type="radio" name="q6" value="2"><span>是</span></label><label><input type="radio" name="q6" value="1"><span>部分符合</span></label><label><input type="radio" name="q6" value="0"><span>否</span></label><label><input type="radio" name="q6" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q7</b>是否已導入安全開發生命週期？</p><div class="opts"><label><input type="radio" name="q7" value="2"><span>是</span></label><label><input type="radio" name="q7" value="1"><span>部分符合</span></label><label><input type="radio" name="q7" value="0"><span>否</span></label><label><input type="radio" name="q7" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q8</b>該產品目前是否符合所有適用的資安基本要求？</p><div class="opts"><label><input type="radio" name="q8" value="2"><span>是</span></label><label><input type="radio" name="q8" value="1"><span>部分符合</span></label><label><input type="radio" name="q8" value="0"><span>否</span></label><label><input type="radio" name="q8" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="3"><legend><span>3）弱點處理與更新</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q9</b>貴公司是否具備涵蓋完整生命週期且已文件化的弱點處理流程？</p><div class="opts"><label><input type="radio" name="q9" value="2"><span>是</span></label><label><input type="radio" name="q9" value="1"><span>部分符合</span></label><label><input type="radio" name="q9" value="0"><span>否</span></label><label><input type="radio" name="q9" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q10</b>貴公司是否能於支援期間內免費提供安全更新？</p><div class="opts"><label><input type="radio" name="q10" value="2"><span>是</span></label><label><input type="radio" name="q10" value="1"><span>部分符合</span></label><label><input type="radio" name="q10" value="0"><span>否</span></label><label><input type="radio" name="q10" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q11</b>在可行情況下，貴公司是否支援自動或經使用者同意的安全更新推送？</p><div class="opts"><label><input type="radio" name="q11" value="2"><span>是</span></label><label><input type="radio" name="q11" value="1"><span>部分符合</span></label><label><input type="radio" name="q11" value="0"><span>否</span></label><label><input type="radio" name="q11" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q12</b>產品接近支援終止時，貴公司是否會通知使用者？</p><div class="opts"><label><input type="radio" name="q12" value="2"><span>是</span></label><label><input type="radio" name="q12" value="1"><span>部分符合</span></label><label><input type="radio" name="q12" value="0"><span>否</span></label><label><input type="radio" name="q12" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="4"><legend><span>4）支援期間與維護</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q13</b>貴公司是否已依產品預期使用年限訂定相應的支援期間？</p><div class="opts"><label><input type="radio" name="q13" value="2"><span>是</span></label><label><input type="radio" name="q13" value="1"><span>部分符合</span></label><label><input type="radio" name="q13" value="0"><span>否</span></label><label><input type="radio" name="q13" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q14</b>支援期間是否至少 5 年（預期使用年限較短者除外）？</p><div class="opts"><label><input type="radio" name="q14" value="2"><span>是</span></label><label><input type="radio" name="q14" value="1"><span>部分符合</span></label><label><input type="radio" name="q14" value="0"><span>否</span></label><label><input type="radio" name="q14" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q15</b>若預期使用年限超過 5 年，是否已規劃延長支援？</p><div class="opts"><label><input type="radio" name="q15" value="2"><span>是</span></label><label><input type="radio" name="q15" value="1"><span>部分符合</span></label><label><input type="radio" name="q15" value="0"><span>否</span></label><label><input type="radio" name="q15" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="5"><legend><span>5）技術文件、符合性與 CE 標誌</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q16</b>貴公司是否維護技術文件，說明如何符合基本要求？</p><div class="opts"><label><input type="radio" name="q16" value="2"><span>是</span></label><label><input type="radio" name="q16" value="1"><span>部分符合</span></label><label><input type="radio" name="q16" value="0"><span>否</span></label><label><input type="radio" name="q16" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q17</b>於必要時，該產品是否會加貼 CE 標誌以表明符合性？</p><div class="opts"><label><input type="radio" name="q17" value="2"><span>是</span></label><label><input type="radio" name="q17" value="1"><span>部分符合</span></label><label><input type="radio" name="q17" value="0"><span>否</span></label><label><input type="radio" name="q17" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q18</b>所需的符合性評估（內部管制或第三方）是否已完成或已規劃？</p><div class="opts"><label><input type="radio" name="q18" value="2"><span>是</span></label><label><input type="radio" name="q18" value="1"><span>部分符合</span></label><label><input type="radio" name="q18" value="0"><span>否</span></label><label><input type="radio" name="q18" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q19</b>使用說明是否涵蓋安全使用、更新流程、支援期間與安全除役？</p><div class="opts"><label><input type="radio" name="q19" value="2"><span>是</span></label><label><input type="radio" name="q19" value="1"><span>部分符合</span></label><label><input type="radio" name="q19" value="0"><span>否</span></label><label><input type="radio" name="q19" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="6"><legend><span>6）供應鏈與第三方元件</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q20</b>貴公司是否對第三方元件執行盡職調查（符合性、弱點紀錄、更新政策）？</p><div class="opts"><label><input type="radio" name="q20" value="2"><span>是</span></label><label><input type="radio" name="q20" value="1"><span>部分符合</span></label><label><input type="radio" name="q20" value="0"><span>否</span></label><label><input type="radio" name="q20" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q21</b>貴公司是否維護軟體物料清單（SBOM），至少涵蓋所整合軟體的頂層相依性？</p><div class="opts"><label><input type="radio" name="q21" value="2"><span>是</span></label><label><input type="radio" name="q21" value="1"><span>部分符合</span></label><label><input type="radio" name="q21" value="0"><span>否</span></label><label><input type="radio" name="q21" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q22</b>對於開源元件，貴公司是否追蹤並修補弱點？</p><div class="opts"><label><input type="radio" name="q22" value="2"><span>是</span></label><label><input type="radio" name="q22" value="1"><span>部分符合</span></label><label><input type="radio" name="q22" value="0"><span>否</span></label><label><input type="radio" name="q22" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="7"><legend><span>7）事故通報與透明度</span><small class="sscore">0 分</small></legend>
+    <div class="rq"><p><b>Q23</b>是否設有單一聯絡窗口受理弱點與事故通報？</p><div class="opts"><label><input type="radio" name="q23" value="2"><span>是</span></label><label><input type="radio" name="q23" value="1"><span>部分符合</span></label><label><input type="radio" name="q23" value="0"><span>否</span></label><label><input type="radio" name="q23" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q24</b>針對遭實際利用的漏洞與重大事故，貴公司是否已準備好向相關電腦資安事件應變小組（CSIRT）／歐盟網路安全局（ENISA）通報？</p><div class="opts"><label><input type="radio" name="q24" value="2"><span>是</span></label><label><input type="radio" name="q24" value="1"><span>部分符合</span></label><label><input type="radio" name="q24" value="0"><span>否</span></label><label><input type="radio" name="q24" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q25</b>貴公司是否明確告知使用者支援期間、更新政策與通報管道？</p><div class="opts"><label><input type="radio" name="q25" value="2"><span>是</span></label><label><input type="radio" name="q25" value="1"><span>部分符合</span></label><label><input type="radio" name="q25" value="0"><span>否</span></label><label><input type="radio" name="q25" value="na"><span>不適用</span></label></div></div>
+    <div class="rq"><p><b>Q26</b>是否已建立流程，以符合 CRA 第 14 條所訂 24 小時／72 小時／14 天的通報期限？</p><div class="opts"><label><input type="radio" name="q26" value="2"><span>是</span></label><label><input type="radio" name="q26" value="1"><span>部分符合</span></label><label><input type="radio" name="q26" value="0"><span>否</span></label><label><input type="radio" name="q26" value="na"><span>不適用</span></label></div></div>
+   </fieldset>
+  </form>
+  <div class="rbar"><span>已作答 <b id="rdone">0 / 26</b></span><div class="meter" aria-hidden="true"><i id="rmeter"></i></div><span>得分 <b id="rscore">0 / 0</b></span><span style="display:flex;gap:10px"><button class="btn" type="button" id="rcalc">計算我的就緒程度</button><button class="btn ghost" type="button" id="rreset">重設</button></span></div>
+  <div class="rres" id="rres" hidden></div>
+  <p class="note" style="margin-top:14px">僅供參考，不構成法律意見。具法律拘束力的文本為 Regulation (EU) 2024/2847。</p>
+  <p style="margin-top:20px"><a href="eu-cra.html">← 回到 EU CRA</a>　<a href="en-18031.html">RED（EN 18031）檢測 →</a></p>
+ </div>
+</section>
+<script>
+(function(){
+ var f=document.getElementById('rform'),res=document.getElementById('rres');
+ function calc(){var done=0,got=0,max=0;
+  f.querySelectorAll('.rsec').forEach(function(sec){var s=0;sec.querySelectorAll('.rq').forEach(function(q){var c=q.querySelector('input:checked');if(!c)return;done++;if(c.value!='na'){s+=+c.value;got+=+c.value;max+=2}});sec.querySelector('.sscore').textContent=s+' 分'});
+  document.getElementById('rdone').textContent=done+' / 26';document.getElementById('rscore').textContent=got+' / '+max;
+  document.getElementById('rmeter').style.width=(max?Math.round(got/max*100):0)+'%';return {done:done,got:got,max:max}}
+ f.addEventListener('change',calc);
+ document.getElementById('rcalc').addEventListener('click',function(){var r=calc();res.hidden=false;
+  if(r.done<26){res.innerHTML='<h3>還有 '+(26-r.done)+' 題未作答</h3><p>請回答所有題目（不適用的題目請選「不適用」），以了解目前狀況。</p>';return}
+  if(!r.max){res.innerHTML='<h3>所有題目皆為不適用</h3><p>建議先確認產品是否在 CRA 適用範圍內。<a href="eu-cra.html#check">用 4 題判斷 →</a></p>';return}
+  var p=Math.round(r.got/r.max*100),low=[];
+  f.querySelectorAll('.rsec').forEach(function(sec){var g=0,m=0;sec.querySelectorAll('input:checked').forEach(function(c){if(c.value!='na'){g+=+c.value;m+=2}});if(m&&g/m<.5)low.push(sec.querySelector('legend span').textContent.replace(/^\d）/,''))});
+  var st=p>=80?'準備度高：多數要求已到位':p>=50?'部分就緒：仍有明顯差距':'需要優先補強：建議盡快進行差距分析';
+  res.innerHTML='<p class="kicker">您的就緒程度</p><h3>'+p+'%｜'+st+'</h3>'+(low.length?'<p>得分偏低的面向：<b>'+low.join('、')+'</b></p>':'')+'<p>實驗室可依您的作答，進行 CRA 差距分析並提供排定優先順序的改善清單。</p><p style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#contact" id="rgo">取得實驗室就緒評估 →</a></p>';
+  document.getElementById('rgo').addEventListener('click',function(){var ta=document.querySelector('textarea[name="msg"]');if(ta)ta.value='CRA Readiness 自我評鑑結果：'+p+'%（'+r.got+' / '+r.max+' 分）。'+(low.length?'得分偏低：'+low.join('、')+'。':'')+(ta.value?'\n'+ta.value:'')})});
+ document.getElementById('rreset').addEventListener('click',function(){f.reset();res.hidden=true;calc()});
+})();
+</script>
+{{contact}}

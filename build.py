@@ -83,13 +83,13 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     sitemap[page.name] = {"title": page_title, "cls": meta.get("body", ""), "secs": secs or [("top", "（單頁內容）")]}
 
 # 網站架構圖：試作用頁面，只從頁首黃色橫條進入；不進搜尋索引
-ORDER = ["cybersecurity-lab.html", "eu-cra.html", "medical-device.html", "payment.html", "product-safety.html", "insights.html", "about.html", "privacy.html"]
-NAMES = {"index.html": "首頁", "cybersecurity-lab.html": "資安實驗室", "payment.html": "支付", "eu-cra.html": "EU CRA", "medical-device.html": "醫療器材", "product-safety.html": "安規", "insights.html": "新聞與培訓", "about.html": "關於我們", "privacy.html": "隱私權宣告"}
+ORDER = ["cybersecurity-lab.html", "eu-cra.html", "en-18031.html", "cra-readiness.html", "medical-device.html", "payment.html", "product-safety.html", "insights.html", "about.html", "privacy.html"]
+NAMES = {"index.html": "首頁", "cybersecurity-lab.html": "資安實驗室", "payment.html": "支付", "eu-cra.html": "EU CRA", "en-18031.html": "EU CRA 子頁：RED（EN 18031）", "cra-readiness.html": "EU CRA 子頁：CRA Readiness 自我評鑑", "medical-device.html": "醫療器材", "product-safety.html": "安規", "insights.html": "新聞與培訓", "about.html": "關於我們", "privacy.html": "隱私權宣告"}
 esc = html.escape
 li = lambda f, sid, t: f'<li><a href="{f}#{sid}">{esc(t)}</a></li>'
 home = sitemap["index.html"]
 home_items = "".join(li("index.html", sid, ("輪播：EU CRA → 醫療器材 → 支付 → 安規" if sid == "hero" else t)) for sid, t in home["secs"])
-nav = "".join(f'<a class="{sitemap[f]["cls"]}" href="{f}"><i></i>{NAMES[f]}</a>' for f in ORDER[:-1] if "_v2" not in f)
+nav = "".join(f'<a class="{sitemap[f]["cls"]}" href="{f}"><i></i>{NAMES[f]}</a>' for f in ORDER[:-1] if "_v2" not in f and f not in ("en-18031.html", "cra-readiness.html"))
 cards = "".join(f'<div class="sm-page {sitemap[f]["cls"]}"><h3><a href="{f}">{NAMES[f]}</a></h3><ol>' + "".join(li(f, sid, t) for sid, t in sitemap[f]["secs"]) + "</ol></div>" for f in ORDER)
 sm_body = f"""<section class="band">
  <div class="wrap">
