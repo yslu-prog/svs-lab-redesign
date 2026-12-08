@@ -77,7 +77,10 @@ nav.main>div:hover .drop,nav.main>div:focus-within .drop{opacity:1;visibility:vi
 .hero{position:relative;background:var(--deep);color:#fff}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--cd)}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--cd);position:relative}
+.slide-link{position:absolute;inset:0;z-index:1}
+.slide>div{position:relative;z-index:0;pointer-events:none}.slide .btn{pointer-events:auto;position:relative;z-index:2}
+.hero-ctl{z-index:3}
 .slide>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:clamp(40px,6vw,84px) max(6vw,20px) 100px;max-width:1240px;margin:0 auto}
 .slide .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .slide .tags span{font-size:13px;padding:3px 12px;border:1px solid rgba(255,255,255,.45);border-radius:99px}

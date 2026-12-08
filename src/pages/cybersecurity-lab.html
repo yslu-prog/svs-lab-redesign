@@ -1,52 +1,133 @@
 <!--{"title":"產品資安檢測：滲透測試、源碼檢測、軟體物料清單（SBOM）｜SVS Lab","desc":"ISO/IEC 17025 認證資安檢測：滲透測試、弱點掃描、源碼檢測、SBOM 與供應鏈安全、韌體與嵌入式系統。","nav":"lab","body":"c-lab","need":"資安檢測 / 滲透測試","contact_title":"索取資安檢測報價"}-->
+<style>
+#matrix table{table-layout:fixed;min-width:600px}
+#matrix th:first-child{width:36%}
+#matrix th:not(:first-child){text-align:center}
+#matrix td.y{text-align:center;vertical-align:middle}
+#matrix td,#matrix th{vertical-align:middle}
+#matrix td[colspan]{padding-block:8px}
+@media(max-width:860px){.flow{grid-template-columns:1fr!important}}
+.trow{display:grid;grid-template-columns:2.2em minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow h3{font-size:17px;margin:0}.trow p{margin:0;color:var(--mute);font-size:15px}.trow .std{margin:0}
+@media(max-width:860px){.trow{grid-template-columns:2.2em 1fr}.trow p,.trow .std{grid-column:2}}
+#matrix th small{display:block;font-size:12px;font-weight:400;color:var(--mute);line-height:1.4;margin-bottom:6px}
+#matrix td.grp{font-size:13px;color:var(--mute);background:var(--bg2);padding-block:8px}
+.msub{font-size:clamp(17px,1.6vw,20px);font-weight:600;margin:-4px 0 8px}
+.tlink{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.tlink:hover{color:var(--orange)}.tlink .chev{margin-left:auto;color:var(--mute);font-weight:400}
+.tlink .tn,.tacc .tn{font:600 13px "IBM Plex Mono",monospace;color:var(--orange)}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.route{background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-top:4px solid var(--c);padding:22px 22px 8px}
+.route .rk,.lpanel .rk{font:600 13px "IBM Plex Mono",monospace;color:var(--orange);margin:0 0 6px}
+.route h3{font-size:20px;margin-bottom:6px}.route .rsub{color:var(--mute);font-size:15px}
+.route ul{list-style:none;padding:0;margin:0}.route li{border-top:1px solid var(--line);padding:14px 0}
+.route h4{margin:0 0 4px;font-size:16px}.route li p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}.rchips a{font-size:12px;text-decoration:none;padding:2px 10px;border-radius:99px;background:var(--ct);color:var(--cink)}
+@media(max-width:960px){.routes{grid-template-columns:1fr}}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.xall{padding:8px 16px;font-size:14px}
+.tacc-list{margin-top:22px;border-top:1px solid var(--line)}
+details.tacc{padding:0;background:transparent}
+.tacc summary{display:grid;grid-template-columns:48px 2.4em minmax(0,1fr) 24px;gap:14px;align-items:center;padding:20px 4px;cursor:pointer}
+.tacc summary::after{justify-self:end}
+.tic{width:48px;height:48px;border-radius:50%;background:var(--ct);color:var(--cink);display:grid;place-items:center}.tic svg{width:24px;height:24px}
+.tacc .tt b{display:block;font-size:19px}.tacc .tt span{color:var(--mute);font-size:15px;font-weight:400}
+.tacc .tbody{padding:0 4px 24px calc(48px + 2.4em + 28px);max-width:980px}
+.tacc .tbody p{color:var(--ink);margin:0 0 16px}
+.tgs{display:flex;flex-wrap:wrap;gap:14px 26px}.tg small{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.tg div{display:flex;flex-wrap:wrap;gap:6px}.tg span{font:500 13px "IBM Plex Mono","Noto Sans TC",monospace;border:1px solid var(--line);padding:3px 10px;background:var(--card)}
+.tacc:target,.tacc.flash{animation:flash 1.6s}
+@keyframes flash{0%{background:var(--ct)}100%{background:transparent}}
+@media(max-width:700px){.tacc summary{grid-template-columns:40px minmax(0,1fr) 20px}.tacc .tn{display:none}.tic{width:40px;height:40px}.tacc .tbody{padding-left:4px}}
+.stackwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin-top:26px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:8px}
+.lyr{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:18px 22px;color:#fff;transition:filter .2s;box-shadow:0 8px 14px -8px rgba(6,43,64,.5)}
+.lyr small{display:block;font:600 12px "IBM Plex Mono",monospace;opacity:.8}.lyr b{font-size:18px}
+.lyr.l4{background:#4a7a7c;margin:0 9%}.lyr.l3{background:#147e7e;margin:0 6%}.lyr.l2{background:#004f78;margin:0 3%}.lyr.l1{background:#062b40}
+.lyr:hover,.lyr:focus-visible{filter:brightness(1.15)}.lyr.on{outline:3px solid var(--orange);outline-offset:2px}
+.lpanel{background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:24px}
+.lpanel h3{font-size:21px}.lpanel>p{color:var(--mute)}
+.lmap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px}.lmap small{color:var(--mute);margin-right:4px}
+.sc{font:600 13px "IBM Plex Mono","Noto Sans TC",monospace;text-decoration:none;padding:3px 10px;border:1px solid var(--orange);color:var(--orange)}
+.sc:hover{background:var(--orange);color:#fff}
+@media(max-width:860px){.stackwrap{grid-template-columns:1fr}}
+.pcards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;--rb:#c2531f}
+.pcards li{position:relative;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line) inset,0 10px 24px -18px rgba(6,43,64,.35);padding:30px 24px 26px;display:flex;flex-direction:column}
+.pcards li::before{content:"";position:absolute;top:0;right:0;width:22%;height:3px;background:var(--rb)}
+.pbig{position:absolute;top:-6px;right:6px;font:800 110px/1 "IBM Plex Sans",sans-serif;color:var(--bg2);letter-spacing:-4px;pointer-events:none}
+.pic{position:relative;width:60px;height:60px;border-radius:50%;background:var(--rb);color:#fff;display:grid;place-items:center;margin-bottom:22px}.pic svg{width:26px;height:26px}
+.pcards small{position:relative;font:600 13px "IBM Plex Mono",monospace;color:var(--rb);letter-spacing:1px}
+.pcards h3{position:relative;font-size:20px;margin:14px 0 10px}.pcards p{position:relative;color:var(--mute);font-size:15px;margin:0 0 20px}
+.rib{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--rb);color:#fff;font-size:13px;font-weight:600;padding:12px 16px 18px;clip-path:polygon(0 0,100% 0,100% 100%,92% 82%,84% 100%,76% 82%,68% 100%,60% 82%,52% 100%,44% 82%,36% 100%,28% 82%,20% 100%,12% 82%,4% 100%,0 86%)}
+.rib svg{width:15px;height:15px}
+@media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pcards{grid-template-columns:1fr}}
+</style>
 <section class="band cat img"><img class="bg" src="assets/img/hero-lab-bench.jpg" alt="" fetchpriority="high">
  <div class="wrap">
   <p class="crumbs"><a href="index.html">首頁</a> › 資安實驗室</p>
   <p class="kicker">ISO/IEC 17025 認可實驗室 · Applus+ Laboratories 聯盟夥伴</p>
   <h1>產品資安檢測：找出漏洞，<br>出具可用於送審的報告</h1>
-  <p class="lead">滲透測試、弱點掃描、源碼檢測、SBOM 與韌體分析。同一套技術檢測能力，同時支援 EU CRA、醫療器材與支付產業的合規需求。</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約檢測評估</a><a class="btn ghost" href="#tests">看檢測項目</a></div>
+  <p class="lead">五項技術檢測各自出具技術測試結果報告，也可依需求彙整成符合 MDR、FDA 等法規要求的技術文件，或依評估機構格式出具報告。同一套檢測能力，同時支援 EU CRA、醫療器材與支付產業的合規需求。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">索取報價</a><a class="btn ghost" href="#tests">看檢測項目</a><a class="btn ghost" href="#reports">看報告產製</a></div>
  </div>
 </section>
 <nav class="subnav" aria-label="本頁段落"><div class="scroll">
- <a href="#matrix">對應法規</a><a href="#tests">檢測項目</a><a href="#layers">縱深檢測架構</a><a href="#process">流程與時程</a><a href="#creds">資格證明</a>
+ <a href="#routes">服務路線</a><a href="#matrix">對應法規</a><a href="#tests">檢測項目</a><a href="#layers">縱深檢測架構</a><a href="#reports">報告產製</a><a href="#process">流程與時程</a><a href="#creds">資格證明</a><a href="#faq">常見問題</a>
 </div></nav>
+
+<section class="band" id="routes">
+ <div class="wrap">
+  <p class="kicker">服務總覽</p>
+  <h2>選擇適合的路線：規劃、準備、取證與維運</h2>
+  <p class="lead">三條路線，同一團隊。從確認適用法規、檢查送審文件，到產品上市後的維運，都由台北單一窗口銜接。</p>
+  <div class="routes">
+   <div class="route"><p class="rk">路線 01・規劃</p><h3>在動工之前，先掌握自己的位置</h3><p class="rsub">範圍界定、差距分析與路線規劃，在預約任何一項檢測之前完成。</p><ul><li><h4>法規範圍界定與分類</h4><p>釐清哪些法規與產品分類適用於您的產品，及早確定，而非事後才發現。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a><a class="c-med" href="medical-device.html">醫療器材</a><a class="c-pay" href="payment.html">支付</a></div></li><li><h4>就緒評估與差距分析</h4><p>依法規基本要求評估您的產品，回覆排定優先順序的改善清單。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a><a class="c-med" href="medical-device.html">醫療器材</a><a class="c-pay" href="payment.html">支付</a></div></li><li><h4>驗證策略</h4><p>規劃通往各目標市場最快、且站得住腳的路徑。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a><a class="c-med" href="medical-device.html">醫療器材</a><a class="c-pay" href="payment.html">支付</a></div></li><li><h4>培訓課程</h4><p>涵蓋 EU CRA、MDR 與 ISO 13485，由 Applus+ Laboratories 公告機構審查員授課。</p><div class="rchips"><a class="c-lab" href="insights.html#events">新聞與培訓</a></div></li></ul></div>
+   <div class="route"><p class="rk">路線 02・準備</p><h3>送審文件，送出前先檢查</h3><p class="rsub">技術文件、軟體物料清單（SBOM）與背後的流程，以審查員的角度逐項檢查。</p><ul><li><h4>技術文件與歐盟符合性聲明（EU DoC）檢查</h4><p>依 CRA 附件要求的架構，檢查您準備的技術文件與符合性聲明是否完整。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a></div></li><li><h4>SBOM 建置與分析</h4><p>尚未建立 SBOM 時，由我們掃描產出（報價項目）；已有 SBOM，則由我們檢查。格式為 SPDX／CycloneDX。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a><a class="c-med" href="medical-device.html">醫療器材</a></div></li><li><h4>送件文件檢查</h4><p>檢查 FDA §524B／510(k) 與公告機構所需的資安文件，是否涵蓋審查重點。</p><div class="rchips"><a class="c-med" href="medical-device.html">醫療器材</a></div></li><li><h4>品質管理系統（QMS）整合檢查</h4><p>檢查 IEC 81001-5-1 的資安流程，是否已納入既有的 ISO 13485 品質管理系統。</p><div class="rchips"><a class="c-med" href="medical-device.html">醫療器材</a></div></li><li><h4>事故通報程序檢查</h4><p>檢查您的通報機制，是否符合 CRA 第 14 條所訂 24 小時與 72 小時期限。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a></div></li></ul></div>
+   <div class="route"><p class="rk">路線 03・取證與維運</p><h3>從測試報告到產品上市</h3><p class="rsub">最後一哩路：標誌、公告機構、方案核准，以及上市後的工作。</p><ul><li><h4>CE 標誌取得路徑</h4><p>說明取得 CE 標誌的符合性評估路徑，逐一模組說明。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a></div></li><li><h4>公告機構銜接</h4><p>協助銜接 Applus+ Laboratories 集團旗下兩家歐盟公告機構。</p><div class="rchips"><a class="c-med" href="medical-device.html">醫療器材</a><a class="c-cra" href="eu-cra.html">EU CRA</a></div></li><li><h4>支付方案驗證</h4><p>EMVCo、PCI 與卡組織核准，由台北窗口統一管理。</p><div class="rchips"><a class="c-pay" href="payment.html">支付</a></div></li><li><h4>多市場一致對應</h4><p>一套證據，同時對應 FDA、MDR、NMPA 與 TFDA。</p><div class="rchips"><a class="c-med" href="medical-device.html">醫療器材</a></div></li><li><h4>上市後與監督</h4><p>弱點揭露、SBOM 更新與年度審查。</p><div class="rchips"><a class="c-cra" href="eu-cra.html">EU CRA</a><a class="c-med" href="medical-device.html">醫療器材</a></div></li></ul></div>
+  </div>
+ </div>
+</section>
 
 <section class="band" id="matrix">
  <div class="wrap">
   <p class="kicker">適用對象與對應法規</p>
-  <h2>歐盟 CRA、美國 FDA、歐盟 MDR 各要求哪些資安檢測：對照表</h2>
-  <p class="lead">IoT 與智慧聯網裝置、工控系統（ICS）、智慧醫療器材、支付終端，以及企業伺服器、雲端環境與 Web / App 服務。</p>
+  <h2>5 項技術檢測，對應 3 大合規框架</h2>
+  <p class="msub">歐盟 CRA、美國 FDA、歐盟 MDR 及支付產業，各要求哪些資安檢測？</p>
+  <p class="lead">對應 IoT 與智慧聯網裝置、工控系統（ICS）、智慧醫療器材、支付終端，以及企業伺服器、雲端環境與 Web／App 等產品與服務。</p>
   <div class="scroll" style="margin-top:20px">
    <table>
-    <thead><tr><th>技術檢測項目</th><th>EU CRA<br>EN 18031 / RED</th><th>醫療器材<br>FDA / MDR</th><th>支付<br>PCI / EMVCo</th></tr></thead>
+    <thead><tr><th>技術檢測項目</th><th><small>具數位元素的產品<br>（另有專法者除外）</small>EU CRA<br><span class="note">EN 18031 / RED</span></th><th><small>醫療器材</small>FDA / MDR<br><span class="note">美國・歐盟</span></th><th><small>支付設備<br>（如刷卡機及相關軟硬體）</small>支付<br><span class="note">PCI / EMVCo</span></th></tr></thead>
     <tbody>
-     <tr><td>滲透測試</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-     <tr><td>弱點掃描</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-     <tr><td>源碼檢測</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-     <tr><td>SBOM 與供應鏈安全</td><td class="y">●</td><td class="y">●</td><td class="y">○</td></tr>
-     <tr><td>韌體與嵌入式系統</td><td class="y">●</td><td class="y">●</td><td class="y">○</td></tr>
+     <tr><td colspan="4" class="grp">技術檢測（五項，各自出具檢測結果報告）・點項目看說明</td></tr>
+     <tr><td><a class="tlink" href="#t1"><span class="tn">01</span>滲透測試<span class="chev" aria-hidden="true">›</span></a></td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+     <tr><td><a class="tlink" href="#t2"><span class="tn">02</span>弱點掃描<span class="chev" aria-hidden="true">›</span></a></td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+     <tr><td><a class="tlink" href="#t3"><span class="tn">03</span>源碼檢測<span class="chev" aria-hidden="true">›</span></a></td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+     <tr><td><a class="tlink" href="#t4"><span class="tn">04</span>SBOM 與供應鏈安全<span class="chev" aria-hidden="true">›</span></a></td><td class="y">●</td><td class="y">●</td><td class="y">○</td></tr>
+     <tr><td><a class="tlink" href="#t5"><span class="tn">05</span>韌體與嵌入式系統<span class="chev" aria-hidden="true">›</span></a></td><td class="y">●</td><td class="y">●</td><td class="y">○</td></tr>
+     <tr><td colspan="4" class="grp">報告產製（技術測試結果報告適用所有領域；以下為各領域另行出具的報告形式）</td></tr>
+     <tr><td><a class="tlink" href="#reports">技術文件<br><span class="note">符合法規要求</span><span class="chev" aria-hidden="true">›</span></a></td><td class="y">●</td><td class="y">●</td><td class="y">—</td></tr>
+     <tr><td><a class="tlink" href="#reports">依評估機構格式出具報告<span class="chev" aria-hidden="true">›</span></a></td><td class="y">○</td><td class="y">○</td><td class="y">●</td></tr>
     </tbody>
    </table>
   </div>
   <p class="note" style="margin-top:10px">● 核心適用　○ 視產品型態而定（如聯網支付終端）。矩陣勾選依產品型態調整。</p>
-  <span class="todo">現有網站的對照表沒有顯示勾選內容（爬下來是空白），上表為示意，請實驗室確認。</span>
  </div>
 </section>
 
 <section class="band alt" id="tests">
  <div class="wrap">
   <p class="kicker">檢測項目</p>
-  <h2>弱點掃描、滲透測試、源碼檢測…五種檢測各抓什麼問題</h2>
-  <div class="grid2" style="margin-top:24px">
-   <div class="card accent"><span class="num">01</span><h3>滲透測試</h3><p>模擬真實攻擊情境，找出系統與既有防禦措施的真正弱點。依 OSSTMM 等國際方法論進行，可結合營運或醫療情境（如 HIS、PACS、遠距醫療平台）模擬演練。</p><div class="std"><span>白箱 / 灰箱 / 黑箱</span><span>系統 · 網路 · OS</span><span>Web · API</span><span>Mobile App · IoMT</span><span>OSSTMM</span></div></div>
-   <div class="card accent"><span class="num">02</span><h3>弱點掃描</h3><p>PCI DSS、3DS 與醫療資安規範都要求定期掃描。協助規劃掃描策略、工具選型與調校，也可由實驗室工程師代操，交付風險評估報告與修復建議。</p><div class="std"><span>企業伺服器</span><span>雲端環境</span><span>院內連網主機</span><span>PCI DSS · 3DS</span></div></div>
-   <div class="card accent"><span class="num">03</span><h3>源碼檢測</h3><p>自動化工具加專家人工審查，找出安全瑕疵與邏輯漏洞；可協助導入 DevSecOps 與 CI/CD，並提供開發團隊（含 SaMD / SiMD）安全開發培訓。</p><div class="std"><span>DevSecOps</span><span>CI/CD 整合</span><span>PCI DSS · 3DS · FDA</span></div></div>
-   <div class="card accent"><span class="num">04</span><h3>SBOM 與供應鏈安全</h3><p>整理軟體物料清單，比對已知 CVE 與授權合規，產出符合 FDA §524B 與 EU MDR 的機器可讀 SBOM，並以 VEX 說明各項發現的可利用性。</p><div class="std"><span>SPDX</span><span>CycloneDX</span><span>VEX</span><span>FDA §524B · EU MDR</span></div></div>
-   <div class="card accent"><span class="num">05</span><h3>韌體與嵌入式系統檢測</h3><p>靜態加動態韌體分析：檢視韌體結構、比對第三方元件漏洞、排查硬編碼敏感資訊，並評估 OTA 更新機制與通訊加密強度。</p><div class="std"><span>IoT · 智慧聯網</span><span>ICS 工控</span><span>智慧醫療器材</span><span>IEC 81001-5-1</span></div></div>
-   <div class="card accent"><span class="num">06</span><h3>Common Criteria／EUCC</h3><p>透過 Applus+ Laboratories 巴塞隆納實驗室執行 Common Criteria（ISO/IEC 15408）安全評估；歐盟資安驗證 EUCC 以此為基礎。台北窗口統一接洽。</p><div class="std"><span>CC</span><span>SOG-IS</span><span>ISO/IEC 15408</span></div></div>
+  <div class="thead"><h2>弱點掃描、滲透測試、源碼檢測…<br>五種檢測各抓什麼問題</h2><button class="btn ghost xall" type="button" aria-expanded="false">全部展開</button></div>
+  <div class="tacc-list">
+   <details class="tacc" id="t1"><summary><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span class="tn">01</span><span class="tt"><b>滲透測試</b><span>模擬真實攻擊情境，找出系統與既有防禦措施的實際弱點。</span></span></summary><div class="tbody"><p>由實驗室測試工程師運用常見攻擊工具與技術模擬真實攻擊，評估目標系統與既有安全控制措施的防禦有效性，找出潛在漏洞與弱點。測試依循開源安全測試方法論（OSSTMM）等國際方法進行，並可結合產品實際使用情境，例如醫院資訊系統（HIS）、醫學影像系統（PACS）或遠距醫療平台，進行模擬演練。</p><div class="tgs"><div class="tg"><small>測試方式</small><div><span>白箱</span><span>灰箱</span><span>黑箱</span></div></div><div class="tg"><small>測試範圍</small><div><span>系統／網路／作業系統</span><span>Web 應用／API</span><span>行動 App／醫療物聯網（IoMT）</span><span>模糊測試</span></div></div><div class="tg"><small>方法論</small><div><span>OSSTMM</span></div></div></div></div></details>
+   <details class="tacc" id="t2"><summary><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/></svg></span><span class="tn">02</span><span class="tt"><b>弱點掃描</b><span>定期掃描伺服器、雲端與連網主機，交付風險評估與修復建議。</span></span></summary><div class="tbody"><p>PCI DSS、PCI 3DS 與醫療資訊安全規範，都要求定期執行弱點掃描。我們協助您規劃適合的掃描策略，提供工具選型與調校建議，也可由實驗室工程師代為執行掃描，範圍涵蓋企業伺服器、雲端環境與院內連網主機。掃描完成後，交付風險評估報告與修復建議。</p><div class="tgs"><div class="tg"><small>掃描範圍</small><div><span>企業伺服器</span><span>雲端環境</span><span>院內連網主機</span></div></div><div class="tg"><small>合規依據</small><div><span>PCI DSS</span><span>PCI 3DS</span><span>醫療資安規範</span></div></div><div class="tg"><small>執行方式</small><div><span>可由實驗室代操</span></div></div></div></div></details>
+   <details class="tacc" id="t3"><summary><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><span class="tn">03</span><span class="tt"><b>源碼檢測</b><span>自動化工具加專家人工審查，找出程式碼中的安全瑕疵與邏輯漏洞。</span></span></summary><div class="tbody"><p>安全程式開發（Secure Coding）是軟體韌性的基礎。我們結合自動化靜態分析（SAST）與專家人工審查，找出程式碼中常見的安全瑕疵與邏輯問題，並可協助將源碼檢測導入既有的 DevSecOps 與持續整合／持續部署（CI/CD）流程；也可為開發團隊，包括醫療器材軟體（SaMD／SiMD）團隊，提供安全開發培訓。</p><div class="tgs"><div class="tg"><small>檢測方式</small><div><span>靜態分析（SAST）</span><span>人工審查</span></div></div><div class="tg"><small>導入方式</small><div><span>DevSecOps</span><span>CI/CD 整合</span></div></div><div class="tg"><small>適用對象</small><div><span>一般軟體團隊</span><span>SaMD／SiMD 開發團隊</span></div></div><div class="tg"><small>合規依據</small><div><span>PCI DSS</span><span>PCI 3DS</span><span>FDA</span></div></div></div></div></details>
+   <details class="tacc" id="t4"><summary><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="tn">04</span><span class="tt"><b>SBOM 與供應鏈安全</b><span>盤點軟體物料清單，比對已知漏洞（CVE）與授權，產出機器可讀格式。</span></span></summary><div class="tbody"><p>第三方元件已是現代軟體與醫療器材開發的常態。您尚未建立軟體物料清單（SBOM）時，由我們掃描產出（報價項目）；已有 SBOM，則由我們檢查其完整性與正確性。我們比對已知漏洞（CVE）與授權合規狀況，交付 SPDX 或 CycloneDX 等機器可讀格式，並可提供漏洞可利用性交換（VEX）文件，說明各項漏洞是否實際可被利用。</p><div class="tgs"><div class="tg"><small>輸出格式</small><div><span>SPDX</span><span>CycloneDX</span><span>VEX</span></div></div><div class="tg"><small>合規依據</small><div><span>FDA §524B</span><span>EU MDR</span><span>EU CRA</span></div></div></div></div></details>
+   <details class="tacc" id="t5"><summary><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="tn">05</span><span class="tt"><b>韌體與嵌入式系統</b><span>靜態加動態韌體分析，檢查硬編碼金鑰、OTA 更新與通訊加密強度。</span></span></summary><div class="tbody"><p>針對物聯網（IoT）裝置、工控系統（ICS）與智慧醫療器材，提供靜態與動態韌體安全分析。測試工程師檢視韌體結構、比對第三方元件的已知漏洞、排查硬編碼（Hardcoded）的金鑰與敏感資訊，並評估無線更新（OTA）機制與通訊加密強度，出具資安評估報告。</p><div class="tgs"><div class="tg"><small>適用對象</small><div><span>IoT／智慧聯網裝置</span><span>ICS 工控系統</span><span>智慧醫療器材</span></div></div><div class="tg"><small>合規依據</small><div><span>FDA 上市前資安指引</span><span>ISO 14971</span><span>IEC 81001-5-1</span><span>EN 18031</span></div></div></div></div></details>
   </div>
-  <p class="note" style="margin-top:16px">測試範圍與能力以最新公告之認證範圍為準。</p>
+  <p class="note" style="margin-top:16px">測試範圍與能力以最新公告之認證範圍為準。每項檢測各自出具結果報告。</p>
  </div>
 </section>
 
@@ -55,8 +136,35 @@
   <p class="kicker">縱深檢測架構</p>
   <h2>從晶片、韌體到合規文件：檢測涵蓋的四層</h2>
   <p class="lead">依循 CRA 附件與國際標準，針對產品實際具備的介面與功能執行對應測試。資安測試項目超過百項，我們依產品功能篩選，只測需要的項目。</p>
-  <div class="grid2" style="margin-top:24px"><div class="card accent"><span class="num">第一層　Tier 1</span><h3>硬體與實體介面</h3><p>針對除錯介面（JTAG／SWD／UART）檢視是否關閉或受保護、測試 USB 與記憶卡的未授權存取，並涵蓋 Wi-Fi、藍牙、4G／5G 等無線介面的加密、防禦中間人攻擊及 NFC 介面模糊測試。</p><ul class="tier"><li>除錯介面（JTAG／UART／SWD）實體存取控制與韌體防擷取測試<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>USB 資料介面安全與惡意裝置接入（Rogue Device）防護<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>記憶卡槽與實體介面的資料存取安全<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>無線通訊模組（Wi-Fi、Bluetooth、Cellular）基線安全檢測<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li></ul></div><div class="card accent"><span class="num">第二層　Tier 2</span><h3>作業系統與韌體</h3><p>檢視作業系統（Android、Linux、RTOS）的系統強化與已知弱點（CVE），並驗證韌體與更新機制（含 OTA）的簽章、完整性及降級攻擊防護。</p><ul class="tier"><li>韌體逆向工程與硬編碼金鑰（Hardcoded Keys）掃描<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>作業系統與開源元件的已知弱點（CVE）鑑別<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>韌體更新機制的數位簽章與完整性驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>本機端機敏資料儲存加密驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li></ul></div><div class="card accent"><span class="num">第三層　Tier 3</span><h3>應用程式與雲端通訊</h3><p>執行 App 與 Web 管理介面的靜動態分析、注入與越權測試，並檢驗終端管理系統（TMS）與雲端 API 的傳輸加密及對外暴露面。</p><ul class="tier"><li>iOS／Android 應用程式動態與靜態安全分析（DAST／SAST）<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>Web 管理介面與 API 漏洞鑑別<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>裝置、App 與雲端伺服器間的傳輸加密與協定驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>資料庫存取控制與注入攻擊（Injection）防護測試<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li></ul></div><div class="card accent"><span class="num">第四層　Tier 4</span><h3>合規文件與漏洞處理流程</h3><p>盤點 SBOM 與第三方元件弱點，並審查產品的漏洞處理流程（包含協調揭露政策、更新發布與漏洞公告），確認是否符合法規的上市後義務。</p><ul class="tier"><li>威脅建模（Threat Modeling）與資安風險評估報告檢視<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>軟體物料清單（SBOM）掃描與第三方元件盤點<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>弱點通報處理（VDP）與安全更新發布流程檢視<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>上市前資安技術文件完整性與合規性檢視<span class="ddots"><i class="c-med" title="醫療"></i></span></li></ul></div></div>
+  <div class="stackwrap">
+   <div class="stack" role="tablist" aria-label="四層檢測架構">
+    <button class="lyr l4" type="button" role="tab" aria-selected="false" aria-controls="lp4" id="lt4"><small>第四層・Tier 4</small><b>合規文件與漏洞處理流程</b></button>
+    <button class="lyr l3" type="button" role="tab" aria-selected="false" aria-controls="lp3" id="lt3"><small>第三層・Tier 3</small><b>應用程式與雲端通訊</b></button>
+    <button class="lyr l2" type="button" role="tab" aria-selected="false" aria-controls="lp2" id="lt2"><small>第二層・Tier 2</small><b>作業系統與韌體</b></button>
+    <button class="lyr l1 on" type="button" role="tab" aria-selected="true" aria-controls="lp1" id="lt1"><small>第一層・Tier 1</small><b>硬體與實體介面</b></button>
+   </div>
+   <div class="lpanels">
+    <div class="lpanel" role="tabpanel" id="lp1" aria-labelledby="lt1"><p class="rk">第一層・Tier 1</p><h3>硬體與實體介面</h3><p>針對除錯介面（JTAG／SWD／UART）檢視是否關閉或受保護、測試 USB 與記憶卡的未授權存取，並涵蓋 Wi-Fi、藍牙、4G／5G 等無線介面的加密、防禦中間人攻擊及 NFC 介面模糊測試。</p><div class="lmap"><small>對應檢測</small><a href="#t1" class="sc">01 滲透測試</a><a href="#t5" class="sc">05 韌體與嵌入式系統</a></div><ul class="tier"><li>除錯介面（JTAG／UART／SWD）實體存取控制與韌體防擷取測試<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>USB 資料介面安全與惡意裝置接入（Rogue Device）防護<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>記憶卡槽與實體介面的資料存取安全<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>無線通訊模組（Wi-Fi、Bluetooth、Cellular）基線安全檢測<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li></ul></div>
+    <div class="lpanel" role="tabpanel" id="lp2" aria-labelledby="lt2" hidden><p class="rk">第二層・Tier 2</p><h3>作業系統與韌體</h3><p>檢視作業系統（Android、Linux、RTOS）的系統強化與已知弱點（CVE），並驗證韌體與更新機制（含 OTA）的簽章、完整性及降級攻擊防護。</p><div class="lmap"><small>對應檢測</small><a href="#t2" class="sc">02 弱點掃描</a><a href="#t4" class="sc">04 SBOM 與供應鏈安全</a><a href="#t5" class="sc">05 韌體與嵌入式系統</a></div><ul class="tier"><li>韌體逆向工程與硬編碼金鑰（Hardcoded Keys）掃描<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>作業系統與開源元件的已知弱點（CVE）鑑別<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>韌體更新機制的數位簽章與完整性驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>本機端機敏資料儲存加密驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li></ul></div>
+    <div class="lpanel" role="tabpanel" id="lp3" aria-labelledby="lt3" hidden><p class="rk">第三層・Tier 3</p><h3>應用程式與雲端通訊</h3><p>執行 App 與 Web 管理介面的靜動態分析、注入與越權測試，並檢驗終端管理系統（TMS）與雲端 API 的傳輸加密及對外暴露面。</p><div class="lmap"><small>對應檢測</small><a href="#t1" class="sc">01 滲透測試</a><a href="#t2" class="sc">02 弱點掃描</a><a href="#t3" class="sc">03 源碼檢測</a></div><ul class="tier"><li>iOS／Android 應用程式動態與靜態安全分析（DAST／SAST）<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>Web 管理介面與 API 漏洞鑑別<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>裝置、App 與雲端伺服器間的傳輸加密與協定驗證<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i><i class="c-pay" title="支付"></i></span></li><li>資料庫存取控制與注入攻擊（Injection）防護測試<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li></ul></div>
+    <div class="lpanel" role="tabpanel" id="lp4" aria-labelledby="lt4" hidden><p class="rk">第四層・Tier 4</p><h3>合規文件與漏洞處理流程</h3><p>盤點 SBOM 與第三方元件弱點，並審查產品的漏洞處理流程（包含協調揭露政策、更新發布與漏洞公告），確認是否符合法規的上市後義務。</p><div class="lmap"><small>對應檢測</small><a href="#t4" class="sc">04 SBOM 與供應鏈安全</a><a href="#reports" class="sc">文件檢查</a></div><ul class="tier"><li>威脅建模（Threat Modeling）與資安風險評估報告檢視<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>軟體物料清單（SBOM）掃描與第三方元件盤點<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>弱點通報處理（VDP）與安全更新發布流程檢視<span class="ddots"><i class="c-med" title="醫療"></i><i class="c-cra" title="CRA"></i></span></li><li>上市前資安技術文件完整性與合規性檢視<span class="ddots"><i class="c-med" title="醫療"></i></span></li></ul></div>
+   </div>
+  </div>
   <p class="note" style="margin-top:14px"><span class="ddots"><i class="c-med"></i></span> 醫療器材　<span class="ddots"><i class="c-cra"></i></span> EU CRA　<span class="ddots"><i class="c-pay"></i></span> 支付：表示該項目適用的領域。</p>
+ </div>
+</section>
+
+<section class="band tint" id="reports">
+ <div class="wrap">
+  <p class="kicker">報告產製</p>
+  <h2>送審要交的資安報告，檢測完一起備齊</h2>
+  <p class="lead">依送審對象選擇一種或多種。也可在開發階段先行檢測，降低送審前才補件的風險。</p>
+  <div class="grid3" style="margin-top:26px">
+   <div class="card accent"><span class="num">01</span><h3>技術測試結果報告</h3><p>記載範圍、方法、發現、風險等級（高／中／低）與修復建議；修補後只複測未通過項目。</p></div>
+   <div class="card accent"><span class="num">02</span><h3>技術文件<br><span style="font-size:14px;font-weight:400">符合法規要求</span></h3><p>依 MDR、FDA 等要求整理，例如風險評估與威脅建模、SBOM、資安可追溯矩陣、修補更新計畫、使用環境資安說明。</p><div class="std"><span>FDA §524B</span><span>EU MDR</span><span>EU CRA</span></div></div>
+   <div class="card accent"><span class="num">03</span><h3>依評估機構格式出具報告</h3><p>依評估機構預期的格式與計畫要求出具，例如支付領域的各計畫專屬報告，或提供公告機構作為評估參考。</p><div class="std"><span>PCI／EMVCo</span><span>公告機構</span></div></div>
+  </div>
+  <p class="note" style="margin-top:18px"><b>合作夥伴延伸服務：Common Criteria／EUCC</b>　透過 Applus+ 巴塞隆納實驗室執行（ISO/IEC 15408），適用於作業系統、閘道器、防火牆與安全晶片等，由台北窗口統一接洽。不屬於上述五項檢測。</p>
  </div>
 </section>
 
@@ -64,11 +172,11 @@
  <div class="wrap">
   <p class="kicker">流程與時程</p>
   <h2>從送樣到拿報告：時程與準備資料</h2>
-  <ol class="steps" style="margin-top:24px">
-   <li><h3>範疇界定</h3><p>定義測試目標、標準與深度；約 5–10 個工作天提供固定範疇、報價與時程。</p></li>
-   <li><h3>測試執行</h3><p>依約定範疇測試；發現重大問題立即通知，不等到最終報告。</p></li>
-   <li><h3>報告與修復建議</h3><p>附風險分級與具體修復建議，格式符合主管機關要求，可直接送審。</p></li>
-   <li><h3>複測驗證</h3><p>只複測未通過項目，重新出具報告，留下正式結案紀錄。</p></li>
+  <ol class="pcards" style="margin-top:28px">
+   <li><span class="pbig" aria-hidden="true">01</span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></span><small>步驟 01</small><h3>範疇界定</h3><p>確認適用法規與產品分類（如 CRA）、測試目標與深度；約 5–10 個工作天提供固定範疇、報價與時程。</p><span class="rib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>固定報價＋時程表</span></li>
+   <li><span class="pbig" aria-hidden="true">02</span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></span><small>步驟 02</small><h3>測試執行</h3><p>依約定範疇測試；發現重大問題立即通知，不等到最終報告。</p><span class="rib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg>即時重大告警</span></li>
+   <li><span class="pbig" aria-hidden="true">03</span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><small>步驟 03</small><h3>報告產製與修復建議</h3><p>出具技術測試結果報告，附風險分級與修復建議；需要時，另產出符合 MDR、FDA 等法規要求的技術文件，或依評估機構格式出具報告。</p><span class="rib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>可用於送審的報告</span></li>
+   <li><span class="pbig" aria-hidden="true">04</span><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><small>步驟 04</small><h3>複測驗證</h3><p>只複測未通過項目，重新出具報告，留下正式結案紀錄。</p><span class="rib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>正式結案紀錄</span></li>
   </ol>
   <p class="note" style="margin-top:16px">時程依範疇而定：聚焦型弱點掃描通常幾天內完成；含複測的完整滲透測試一般需要數週。</p>
  </div>
@@ -79,7 +187,7 @@
   <p class="kicker">資格證明</p>
   <h2>為什麼這份報告能當送審的第三方證據</h2>
   <div class="badges" style="margin-top:20px">
-   <div class="badge"><b>ISO/IEC 17025</b><span>認可資安實驗室</span></div>
+   <div class="badge"><b>ISO/IEC 17025</b><span>認可測試實驗室</span></div>
    <div class="badge"><b>Applus+ Laboratories</b><span>聯盟夥伴暨認可實驗室</span></div>
    <div class="badge"><b>OSCP 認證測試人員</b><span>由具資格的工程師主導滲透測試</span></div>
   </div>
@@ -91,6 +199,7 @@
  <div class="wrap" style="max-width:880px">
   <p class="kicker">常見問題</p>
   <h2>資安檢測常見問題</h2>
+  <details><summary>你們只出檢測報告，還是也能產出法規要求的文件？</summary><p>兩者都可以。五項技術檢測各自出具技術測試結果報告；需要送審時，可再依 MDR、FDA 等法規要求整理成技術文件，或依評估機構的格式出具報告。</p></details>
   <details><summary>測試結果可以直接送審嗎？</summary><p>可以。CRA 與醫療器材案件會產出一份「資安管理報告」，格式對應 Annex VII、FDA §524B 與 MDR 技術文件的要求；支付案件則依評估機構預期的格式，產出各計畫專屬報告。</p></details>
   <details><summary>測試都要送到實驗室，還是可以遠端進行？</summary><p>軟體、雲端與應用程式可以完全遠端執行；硬體、韌體與 RED 無線電一致性測試需要進實驗室，多數在台北完成，部分特殊項目交由 Applus+ Laboratories 體系內其他實驗室執行。不論在哪裡測，都由台北統一對接。</p></details>
   <details><summary>送測需要準備什麼？</summary><p>一般建議提供 3 台樣品，實際數量依測試項目調整（例如需要拆機的硬體測試）。文件請提供產品使用手冊，以及規格書、系統架構圖或先前的測試報告。範圍確認後，我們會提供完整的送測清單。</p></details>
@@ -99,4 +208,17 @@
   <details><summary>雲端後端與 App 算在測試範圍內嗎？</summary><p>視產品架構而定。資料若會上傳至伺服器儲存或運算，通常需要一併納入。僅用於控制裝置的 App 無法單獨認證，須與裝置一起測試。</p></details>
  </div>
 </section>
+<script>
+(function(){
+ var list=document.querySelectorAll('details.tacc'),btn=document.querySelector('.xall');
+ function sync(){var all=[].every.call(list,function(d){return d.open});btn.textContent=all?'全部收合':'全部展開';btn.setAttribute('aria-expanded',all)}
+ btn.addEventListener('click',function(){var open=btn.getAttribute('aria-expanded')!=='true';list.forEach(function(d){d.open=open});sync()});
+ list.forEach(function(d){d.addEventListener('toggle',sync)});
+ function go(id){var d=document.getElementById(id);if(d&&d.classList.contains('tacc')){d.open=true;d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'})}}
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#t"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(/^t\d$/.test(id)){e.preventDefault();history.replaceState(null,'','#'+id);go(id)}});
+ if(/^#t\d$/.test(location.hash))go(location.hash.slice(1));
+ var tabs=document.querySelectorAll('.lyr');
+ tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
+})();
+</script>
 {{contact}}
