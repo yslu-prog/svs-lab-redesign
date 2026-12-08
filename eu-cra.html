@@ -18,9 +18,9 @@
   <a class="logos" href="index.html" aria-label="SVS Lab 首頁"><img src="assets/svs-logo.svg" alt="Secure Vectors Surveillance 安合規律檢驗"><i aria-hidden="true"></i><img class="ap" src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
   <nav class="main" aria-label="主選單">
    <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">資安實驗室</a>
-    <div class="drop"><a href="cybersecurity-lab.html#t1">滲透測試</a><a href="cybersecurity-lab.html#t2">弱點掃描</a><a href="cybersecurity-lab.html#t3">源碼檢測</a><a href="cybersecurity-lab.html#t4">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t5">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#routes">服務路線</a><a href="cybersecurity-lab.html#layers">縱深檢測架構（四層）</a><p>四大類共用的技術檢測能力</p></div></div>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">滲透測試</a><a href="cybersecurity-lab.html#t2">弱點掃描</a><a href="cybersecurity-lab.html#t3">源碼檢測</a><a href="cybersecurity-lab.html#t4">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t5">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#layers">縱深檢測架構（四層）</a><a href="cybersecurity-lab.html#stages3">服務三大階段</a><p>四大類共用的技術檢測能力</p></div></div>
    <div class="c-cra"><a href="eu-cra.html" data-nav="cra" aria-current="page">EU CRA</a>
-    <div class="drop"><a href="eu-cra.html#svc">CRA 範圍界定與分類</a><a href="eu-cra.html#svc">CRA 差距分析</a><a href="en-18031.html">RED（EN 18031）檢測</a><a href="eu-cra.html#svc">技術文件與符合性聲明（EU DoC）</a><a href="eu-cra.html#check">適用性檢核（4 題）</a><a href="cra-readiness.html">CRA Readiness 自我評鑑</a></div></div>
+    <div class="drop"><a href="eu-cra.html">CRA 要準備什麼？</a><a href="eu-cra.html#check">CRA 範圍界定與分類</a><a href="cra-readiness.html">CRA 差距分析</a><a href="en-18031.html">RED（EN 18031）自我盤點</a><a href="https://securevectorlab.com/zh-hant/news/en-18031-for-dummies" target="_blank" rel="noopener">RED（EN 18031）入門指南及檢測項目 ↗</a></div></div>
    <div class="c-med"><a href="medical-device.html" data-nav="med">醫療器材</a>
     <div class="drop"><a href="medical-device.html#stages">IEC 81001-5-1 差距分析</a><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR（公告機構 NB 3121／2764）</a><a href="medical-device.html#regs">NMPA / TFDA</a><a href="medical-device.html#stages">上市後監控</a></div></div>
    <div class="c-pay"><a href="payment.html" data-nav="pay">支付</a>
@@ -53,7 +53,7 @@
  </div>
 </section>
 <nav class="subnav" aria-label="本頁段落"><div class="scroll">
- <a href="#who">適用對象</a><a href="#check">適用性檢核</a><a href="#regs">法規重點</a><a href="#svc">服務項目</a><a href="#en18031">EN 18031 檢測</a><a href="#creds">資格證明</a><a href="#posts">相關文章</a>
+ <a href="#who">適用對象</a><a href="#check">適用性檢核</a><a href="#regs">法規重點</a><a href="#svc">服務項目</a><a href="#creds">資格證明</a><a href="#posts">相關文章</a>
 </div></nav>
 
 <section class="band" id="who">
@@ -104,50 +104,12 @@
   <div class="grid2" style="margin-top:24px">
    <div class="card accent"><h3>CRA 範圍界定與分類</h3><p>判定一般類、重要類（第 I / II 級）或關鍵類，這項判定決定您的符合性路徑。</p></div>
    <div class="card accent"><h3>CRA 差距分析</h3><p>對照基本要求進行審查，提供排序後的改善藍圖。</p></div>
-   <div class="card accent"><h3>EN 18031 符合性測試</h3><p>於台北實驗室獨立測試，詳見下方 <a href="#en18031">EN 18031 檢測</a>。</p></div>
+   <div class="card accent"><h3>EN 18031 符合性測試</h3><p>於台北實驗室獨立測試，詳見 <a href="en-18031.html">RED（EN 18031）子頁</a>。</p></div>
    <div class="card accent"><h3>技術文件與符合性聲明（EU DoC）</h3><p>SBOM、測試證據，以及支撐歐盟符合性聲明（DoC）的技術文件；CE 標誌取得路徑逐一模組說明。</p></div>
    <div class="card accent"><h3>軟體與 App 安全測試</h3><p>由<a href="cybersecurity-lab.html">資安實驗室</a>執行滲透測試與源碼檢測。</p></div>
    <div class="card accent"><h3>SBOM 與弱點處理流程檢視</h3><p>機器可讀 SBOM（SPDX / CycloneDX），並檢視上市後的弱點處理流程。</p></div>
   </div>
   <p style="margin-top:20px"><a class="btn ghost" href="cra-readiness.html">做 26 題 CRA Readiness 自我評鑑 →</a></p>
- </div>
-</section>
-
-<section class="band" id="en18031">
- <div class="wrap">
-  <p class="kicker">EN 18031（RED）檢測</p>
-  <h2>RED 資安要求已強制：EN 18031 做完，可延伸到 CRA</h2>
-  <p class="lead">EN 18031 是 RED 網路安全要求的調和標準：網路防護（-1）、個資保護（-2）、金融資產保護（-3）。檢測產出的技術文件與 SBOM，也可作為後續 CRA 合規的基礎。</p>
-  <h3 style="margin-top:28px">測試範圍決定工作量</h3>
-  <div class="scroll">
-   <table>
-    <thead><tr><th>範圍</th><th>適合情境</th><th>必備條件</th><th>工作量與時程</th></tr></thead>
-    <tbody>
-     <tr><td>僅裝置</td><td>產品設定固定、可離線運作</td><td>無線功能送測版本須於出廠時關閉</td><td>最低、最快</td></tr>
-     <tr><td>裝置 + App</td><td>以 App 遠端控制裝置</td><td>配對控制與傳輸加密</td><td>中等</td></tr>
-     <tr><td>裝置 + App + Server</td><td>資料上傳至伺服器儲存或運算</td><td>另加伺服器資料加密與防護</td><td>最高、需時較長</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <h3 style="margin-top:32px">8 步檢測流程</h3>
-  <ol class="steps n8" style="margin-top:14px">
-   <li><h3>樣品與架構交付</h3><p>實體裝置、App、Server 存取資訊與技術文件。</p><span class="who-does">製造商</span></li>
-   <li><h3>EN 18031 差距分析</h3><p>逐項比對標準與技術文件，先找出不符合項目。</p><span class="who-does">安合規律</span></li>
-   <li><h3>適用性判定與設計審查</h3><p>依決策樹判定各機制適用性，並審查 SDLC 紀錄。</p><span class="who-does">製造商 ⇄ 安合規律</span></li>
-   <li><h3>SBOM 與元件掃描</h3><p>找出第三方元件的已知弱點（CVE），有無源碼皆可。</p><span class="who-does">安合規律</span></li>
-   <li><h3>安全測試</h3><p>功能完整性與充分性評鑑：ACM、AUM、SCM、SUM、SSM、GEC 等機制。</p><span class="who-does">安合規律 · 常見延誤環節</span></li>
-   <li><h3>漏洞修補與複測</h3><p>研發團隊修補並調整設計，實驗室複測直到確認修正。</p><span class="who-does">製造商 ⇄ 安合規律 · 常見延誤環節</span></li>
-   <li><h3>報告與公告機構評估</h3><p>出具檢測報告；如需評估可銜接 Applus+ Laboratories NB 0370。</p><span class="who-does">安合規律 → Applus+ Laboratories NB</span></li>
-   <li><h3>上市與文件保存</h3><p>備妥報告與技術文件，供主管機關透過授權代表調閱。</p><span class="who-does">製造商</span></li>
-  </ol>
-  <h3 style="margin-top:32px">送測前最常見的 3 個缺口</h3>
-  <div class="grid3" style="margin-top:14px">
-   <div class="card"><h3>委外開發缺乏紀錄</h3><p>軟韌體外包，卻無人保有 SDLC 紀錄，開發流程審查無法完成。</p></div>
-   <div class="card"><h3>韌體更新沒有驗證</h3><p>具備更新能力，但安裝前缺乏金鑰或簽章確認更新檔真實性。</p></div>
-   <div class="card"><h3>機敏資料明文傳輸</h3><p>過度依賴藍牙預設加密（常未啟用），個資以明文傳輸。</p></div>
-  </div>
-  <p style="margin-top:18px"><a href="https://securevectorlab.com/zh-hant/news/en-18031-testing-process" target="_blank" rel="noopener">完整的送測準備清單與 14 項機制說明 → ↗</a></p>
-  <p style="margin-top:14px"><a class="btn" href="en-18031.html">看 RED（EN 18031）完整說明 →</a></p>
  </div>
 </section>
 
@@ -171,8 +133,6 @@
   <details><summary>我需要公告機構嗎？</summary><p>多數情況下不需要：約 90% 的產品屬於一般類，可依基本要求自我評鑑，尤其是採用 EN 18031 等調和標準時。例外為重要類第 I 級（調和標準適用之前）、第 II 級與關鍵類產品。</p></details>
   <details><summary>我的產品是重要類嗎？</summary><p>依產品的核心功能判斷，而不是看產品內含哪些元件。CRA 附件三列出重要類產品，分為第 I 級（例如作業系統、瀏覽器、路由器與數據機、VPN、密碼管理器、智慧家庭的門鎖與監視器、具社交互動或定位功能的連網玩具）與第 II 級（例如虛擬機器管理程式、防火牆與入侵偵測系統、防竄改微處理器）；附件四為關鍵類（例如智慧電表閘道器、智慧卡與安全元件）。歐盟執委會已於 2025 年 12 月公布實施法規（EU）2025/2392，說明各類別的技術定義；產品只是內含某個重要類元件，並不會因此整體被重新分類。分類決定符合性評估路徑：第 I 級若完整採用調和標準可自我評估，否則須第三方評估；第 II 級與關鍵類須經公告機構評估。不確定時，可從 CRA 範圍界定與分類開始。</p></details>
   <details><summary>CRA 與 RED 有何不同？</summary><p>RED 適用於特定無線電設備類別，已經施行；CRA 涵蓋所有含數位元件的產品。已完成的 RED 資安符合性證據，正是 CRA 技術文件的基礎。</p></details>
-  <details><summary>EN 18031 可以自我宣告嗎？自我宣告也需要第三方檢測嗎？</summary><p>完整套用標準且未涉及限制條件的產品可自我宣告，但須備妥技術文件。法規未強制第三方檢測，但第三方報告可作為客觀佐證，在市場抽查或主管機關調閱時有助說明符合性。允許不設密碼、兒童產品未提供家長控制，或適用 EN 18031-3 時，相關部分須經公告機構評估。</p></details>
-  <details><summary>App 可以單獨取得認證嗎？</summary><p>無法。僅用於控制裝置的 App 須與裝置一併檢測。</p></details>
   <details><summary>CRA 對 SBOM 有哪些要求？開源元件也包含嗎？</summary><p>SBOM 必須是機器可讀格式（SPDX 或 CycloneDX）。在商業活動之外提供的開源軟體不在範圍內；一旦隨商業產品出貨，就必須納入 SBOM 與漏洞處理流程。</p></details>
  </div>
 </section>
@@ -229,7 +189,7 @@
   <div class="cols">
    <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
     <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認可資安實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p></div>
-   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付（PCI／EMVCo）</a><a href="eu-cra.html">EU CRA（具數位元素的產品）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="product-safety.html">安規</a></div>
+   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="eu-cra.html">EU CRA（具數位元素的產品）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="payment.html">支付（PCI／EMVCo）</a><a href="product-safety.html">安規</a></div>
    <div><h4>新聞與培訓</h4><a href="insights.html#media">媒體報導</a><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a></div>
    <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">檢測實績</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
   </div>

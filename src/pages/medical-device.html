@@ -9,14 +9,14 @@
 .risk ul{list-style:none;padding:0;margin:0;font-size:14px}
 .risk li{padding:6px 0 6px 12px;border-left:3px solid #ea6023;margin-bottom:6px;background:light-dark(#fdf3ee,#2a160d)}
 .risk li span{color:#b8441a;margin-right:6px}.risk li b{font-weight:600}.risk li .eff{display:block}
-.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:30px;position:relative}
+.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px;position:relative}
 .stepper::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:21px;height:2px;background:var(--line)}
 .stepper button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 6px;text-align:center;position:relative}
 .stepper .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--cd);background:var(--card);display:grid;place-items:center;font-weight:600;color:var(--cd);transition:.2s}
 .stepper .lbl{font-size:14px;line-height:1.4;color:var(--ink)}
 .stepper button:hover .dot,.stepper button:focus-visible .dot{background:var(--ct)}
 .stepper button.on .dot{background:var(--c);border-color:var(--c);color:#fff}.stepper button.on .lbl{font-weight:600;color:var(--cink)}
-.spanel{margin-top:24px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid var(--c);padding:22px 24px}
+.spanel{margin-top:16px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid var(--c);padding:22px 24px}
 .spanel .rk{font:600 13px "IBM Plex Mono",monospace;color:var(--cink);margin:0 0 4px}.spanel p:last-child{margin:0;color:var(--mute)}
 @media(max-width:760px){.stepper{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}.stepper button{flex:0 0 108px}.stepper::before{display:none}}
 </style>
@@ -75,6 +75,7 @@
  <div class="wrap">
   <p class="kicker">服務七大階段</p>
   <h2>從開發到上市後的資安證據：軟體物料清單（SBOM）、威脅模型、滲透測試</h2>
+  <p style="text-align:right;margin:18px 0 0"><button class="btn ghost sxall" type="button" aria-expanded="false" style="padding:8px 16px;font-size:14px">全部展開</button></p>
   <div class="stepper" role="tablist" aria-label="服務七大階段">
    <button type="button" role="tab" id="sg1" aria-controls="sp1" aria-selected="true" class="on"><span class="dot">1</span><span class="lbl">IEC 81001-5-1 差距分析</span></button>
    <button type="button" role="tab" id="sg2" aria-controls="sp2" aria-selected="false" class=""><span class="dot">2</span><span class="lbl">安全開發審查</span></button>
@@ -148,6 +149,9 @@
  </div>
 </section>
 <script>
-(function(){var t=document.querySelectorAll('.stepper button');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})})})();
+(function(){var t=document.querySelectorAll('.stepper button'),x=document.querySelector('.sxall'),all=false;
+function show(b){all=false;x.textContent='全部展開';x.setAttribute('aria-expanded','false');t.forEach(function(y){var on=y===b;y.classList.toggle('on',on);y.setAttribute('aria-selected',on);document.getElementById(y.getAttribute('aria-controls')).hidden=!on})}
+t.forEach(function(b){b.addEventListener('click',function(){show(b)})});
+x.addEventListener('click',function(){if(all){show(t[0]);return}all=true;x.textContent='全部收合';x.setAttribute('aria-expanded','true');t.forEach(function(y){y.classList.add('on');document.getElementById(y.getAttribute('aria-controls')).hidden=false})})})();
 </script>
 {{contact}}

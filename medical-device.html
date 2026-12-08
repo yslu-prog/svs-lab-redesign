@@ -18,9 +18,9 @@
   <a class="logos" href="index.html" aria-label="SVS Lab 首頁"><img src="assets/svs-logo.svg" alt="Secure Vectors Surveillance 安合規律檢驗"><i aria-hidden="true"></i><img class="ap" src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
   <nav class="main" aria-label="主選單">
    <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">資安實驗室</a>
-    <div class="drop"><a href="cybersecurity-lab.html#t1">滲透測試</a><a href="cybersecurity-lab.html#t2">弱點掃描</a><a href="cybersecurity-lab.html#t3">源碼檢測</a><a href="cybersecurity-lab.html#t4">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t5">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#routes">服務路線</a><a href="cybersecurity-lab.html#layers">縱深檢測架構（四層）</a><p>四大類共用的技術檢測能力</p></div></div>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">滲透測試</a><a href="cybersecurity-lab.html#t2">弱點掃描</a><a href="cybersecurity-lab.html#t3">源碼檢測</a><a href="cybersecurity-lab.html#t4">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t5">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#layers">縱深檢測架構（四層）</a><a href="cybersecurity-lab.html#stages3">服務三大階段</a><p>四大類共用的技術檢測能力</p></div></div>
    <div class="c-cra"><a href="eu-cra.html" data-nav="cra">EU CRA</a>
-    <div class="drop"><a href="eu-cra.html#svc">CRA 範圍界定與分類</a><a href="eu-cra.html#svc">CRA 差距分析</a><a href="en-18031.html">RED（EN 18031）檢測</a><a href="eu-cra.html#svc">技術文件與符合性聲明（EU DoC）</a><a href="eu-cra.html#check">適用性檢核（4 題）</a><a href="cra-readiness.html">CRA Readiness 自我評鑑</a></div></div>
+    <div class="drop"><a href="eu-cra.html">CRA 要準備什麼？</a><a href="eu-cra.html#check">CRA 範圍界定與分類</a><a href="cra-readiness.html">CRA 差距分析</a><a href="en-18031.html">RED（EN 18031）自我盤點</a><a href="https://securevectorlab.com/zh-hant/news/en-18031-for-dummies" target="_blank" rel="noopener">RED（EN 18031）入門指南及檢測項目 ↗</a></div></div>
    <div class="c-med"><a href="medical-device.html" data-nav="med" aria-current="page">醫療器材</a>
     <div class="drop"><a href="medical-device.html#stages">IEC 81001-5-1 差距分析</a><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR（公告機構 NB 3121／2764）</a><a href="medical-device.html#regs">NMPA / TFDA</a><a href="medical-device.html#stages">上市後監控</a></div></div>
    <div class="c-pay"><a href="payment.html" data-nav="pay">支付</a>
@@ -53,14 +53,14 @@
 .risk ul{list-style:none;padding:0;margin:0;font-size:14px}
 .risk li{padding:6px 0 6px 12px;border-left:3px solid #ea6023;margin-bottom:6px;background:light-dark(#fdf3ee,#2a160d)}
 .risk li span{color:#b8441a;margin-right:6px}.risk li b{font-weight:600}.risk li .eff{display:block}
-.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:30px;position:relative}
+.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px;position:relative}
 .stepper::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:21px;height:2px;background:var(--line)}
 .stepper button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 6px;text-align:center;position:relative}
 .stepper .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--cd);background:var(--card);display:grid;place-items:center;font-weight:600;color:var(--cd);transition:.2s}
 .stepper .lbl{font-size:14px;line-height:1.4;color:var(--ink)}
 .stepper button:hover .dot,.stepper button:focus-visible .dot{background:var(--ct)}
 .stepper button.on .dot{background:var(--c);border-color:var(--c);color:#fff}.stepper button.on .lbl{font-weight:600;color:var(--cink)}
-.spanel{margin-top:24px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid var(--c);padding:22px 24px}
+.spanel{margin-top:16px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid var(--c);padding:22px 24px}
 .spanel .rk{font:600 13px "IBM Plex Mono",monospace;color:var(--cink);margin:0 0 4px}.spanel p:last-child{margin:0;color:var(--mute)}
 @media(max-width:760px){.stepper{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}.stepper button{flex:0 0 108px}.stepper::before{display:none}}
 </style>
@@ -119,6 +119,7 @@
  <div class="wrap">
   <p class="kicker">服務七大階段</p>
   <h2>從開發到上市後的資安證據：軟體物料清單（SBOM）、威脅模型、滲透測試</h2>
+  <p style="text-align:right;margin:18px 0 0"><button class="btn ghost sxall" type="button" aria-expanded="false" style="padding:8px 16px;font-size:14px">全部展開</button></p>
   <div class="stepper" role="tablist" aria-label="服務七大階段">
    <button type="button" role="tab" id="sg1" aria-controls="sp1" aria-selected="true" class="on"><span class="dot">1</span><span class="lbl">IEC 81001-5-1 差距分析</span></button>
    <button type="button" role="tab" id="sg2" aria-controls="sp2" aria-selected="false" class=""><span class="dot">2</span><span class="lbl">安全開發審查</span></button>
@@ -192,7 +193,10 @@
  </div>
 </section>
 <script>
-(function(){var t=document.querySelectorAll('.stepper button');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})})})();
+(function(){var t=document.querySelectorAll('.stepper button'),x=document.querySelector('.sxall'),all=false;
+function show(b){all=false;x.textContent='全部展開';x.setAttribute('aria-expanded','false');t.forEach(function(y){var on=y===b;y.classList.toggle('on',on);y.setAttribute('aria-selected',on);document.getElementById(y.getAttribute('aria-controls')).hidden=!on})}
+t.forEach(function(b){b.addEventListener('click',function(){show(b)})});
+x.addEventListener('click',function(){if(all){show(t[0]);return}all=true;x.textContent='全部收合';x.setAttribute('aria-expanded','true');t.forEach(function(y){y.classList.add('on');document.getElementById(y.getAttribute('aria-controls')).hidden=false})})})();
 </script>
 <section class="band tint" id="contact">
  <div class="wrap contact-wrap">
@@ -234,7 +238,7 @@
   <div class="cols">
    <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
     <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認可資安實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p></div>
-   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="payment.html">支付（PCI／EMVCo）</a><a href="eu-cra.html">EU CRA（具數位元素的產品）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="product-safety.html">安規</a></div>
+   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="eu-cra.html">EU CRA（具數位元素的產品）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="payment.html">支付（PCI／EMVCo）</a><a href="product-safety.html">安規</a></div>
    <div><h4>新聞與培訓</h4><a href="insights.html#media">媒體報導</a><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a></div>
    <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">檢測實績</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
   </div>
