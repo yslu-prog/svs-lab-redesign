@@ -42,9 +42,57 @@
   </a>
  </div>
 </section>
-
-
-
+<section class="band" id="makers">
+ <div class="wrap">
+  <p class="kicker">為製造商設計的資安檢測服務</p>
+  <h2>有問題，直接問做測試的工程師</h2>
+  <div class="grid4 justify" style="margin-top:24px">
+   <div class="card"><span class="num">01</span><h3>溝通零時差</h3><p>範圍確認到複測，都由台北檢測團隊以中英文直接回覆；由 Applus+ Laboratories 執行的項目，也只需聯繫台北。</p></div>
+   <div class="card"><span class="num">02</span><h3>只測必要項目</h3><p>依產品實際的介面與功能定範圍，不做用不到的測試；單一型號即可委託。</p></div>
+   <div class="card"><span class="num">03</span><h3>彈性排程</h3><p>配合上市時程，可處理急件；發現問題即時通報，修補後只複測未通過項目。</p></div>
+   <div class="card"><span class="num">04</span><h3>資安檢測報告與 SBOM 延伸使用</h3><ul class="dash"><li>支付－PCI 與 EMVCo 整合檢測</li><li>EU CRA－EN 18031 可銜接 CRA</li><li>醫療器材－一份報告同時對應 FDA、MDR 與 NMPA</li></ul></div>
+  </div>
+ </div>
+</section>
+<style>
+.mpath{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:mp}
+.mpath li{position:relative;counter-increment:mp}
+.mpath li>a,.mpath li>.two{display:flex;flex-direction:column;gap:4px;height:100%;padding:44px 16px 16px;margin-right:16px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;text-decoration:none;color:var(--ink)}
+.mpath li>a:hover{box-shadow:0 0 0 2px var(--orange) inset}
+.mpath li::before{content:counter(mp,decimal-leading-zero);position:absolute;top:14px;left:16px;font:600 13px "IBM Plex Mono",monospace;color:var(--orange)}
+.mpath li:not(:last-child)::after{content:"→";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--orange);font-weight:700}
+.mpath b{font-size:17px}.mpath span{font-size:14px;color:var(--mute)}.mpath .two span a{color:inherit}.mpath .nw{white-space:nowrap}
+.mpath li.end>.two{background:var(--deep);color:#fff;box-shadow:none}.mpath li.end span{color:#cfe0e8}.mpath li.end::before{color:#fff}
+@media(max-width:900px){.mpath{grid-template-columns:1fr 1fr;gap:12px}.mpath li::after{display:none}.mpath li>a,.mpath li>.two{margin-right:0}}
+</style>
+<section class="band alt" id="path">
+ <div class="wrap">
+  <p class="kicker">設備上市路徑</p>
+  <h2>從設計到上市：設備要過哪些檢測</h2>
+  <ol class="mpath">
+   <li><a href="cybersecurity-lab.html#stages3"><b>設計</b><span>法規範圍界定、差距分析</span></a></li>
+   <li><a href="cybersecurity-lab.html#t2"><b>元件與供應商</b><span>SBOM 與供應鏈安全</span></a></li>
+   <li><a href="product-safety.html"><b>安規</b><span>電氣安全、EMC、無線（RF）</span></a></li>
+   <li><a href="eu-cra.html"><b>資安</b><span>EN 18031、EU CRA</span></a></li>
+   <li><span class="two"><b>支付或醫療認證</b><span><a href="payment.html" class="nw">支付（EMV、PCI）</a>・<a href="medical-device.html" class="nw">醫療器材（FDA、MDR）</a></span></span></li>
+   <li class="end"><span class="two"><b>上市</b><span>報告或證書，進入各國市場</span></span></li>
+  </ol>
+ </div>
+</section>
+<section class="band" id="process">
+ <div class="wrap">
+  <p class="kicker">合作流程</p>
+  <h2>從詢問到拿到報告：五個步驟</h2>
+  <p class="lead">服務包含差距分析、技術檢測（含複測）與文件檢查，可依需求選擇。檢測團隊全程說明：開始前告知時程與需準備的資料，檢測中即時通報問題與對應的法規要求。</p>
+  <ol class="track n5" id="track"><span class="run" aria-hidden="true"></span>
+   <li class="step"><span class="dot">01</span><h3>需求盤點</h3><p>提供使用手冊與目標市場，即可開始評估。</p></li>
+   <li class="step"><span class="dot">02</span><h3>測試範圍定義與報價</h3><span class="when">約 5–10 個工作天</span><p>出具測試範圍（Test Plan）與正式報價。</p></li>
+   <li class="step"><span class="dot">03</span><h3>差距分析</h3><span class="svc">服務：差距分析（選配）</span><p>正式檢測前找出缺口，說明需補強的項目。</p></li>
+   <li class="step"><span class="dot">04</span><h3>技術檢測與複測</h3><span class="svc">服務：技術檢測</span><span class="when">最快約 6–8 週出具初版報告<small>修補時間另計</small></span><p>發現問題即時通報，修補後只複測未通過項目。</p></li>
+   <li class="step"><span class="dot">05</span><h3>報告核發與文件檢查</h3><span class="svc">服務：文件檢查</span><p>出具檢測報告，並檢查送審文件是否齊全，作為自我宣告或公告機構評估的佐證。</p></li>
+  </ol>
+ </div>
+</section>
 <section class="band alt" id="who">
 <style>
 .flow3{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr) auto minmax(0,1.2fr) auto minmax(0,.8fr);align-items:stretch;gap:12px;margin-top:26px}
@@ -73,39 +121,9 @@
    <span class="farr" aria-hidden="true">→</span>
    <div class="fnode end"><h3>報告或證書</h3><p>可用於送審、驗證與各國市場准入</p></div>
   </div>
-  <div class="fbranch"><b>支線｜支付系統 PCI 審查</b><div><span>您的支付系統</span><span class="farr" aria-hidden="true">→</span><img src="assets/cred-sv.png" alt="Secure Vectors 安律國際" width="99" height="44"><span><b style="color:inherit">安律國際</b>（母公司，PCI 安全標準委員會認可評估機構）</span><span class="farr" aria-hidden="true">→</span><span>PCI 審查報告</span></div></div>
   <p style="margin-top:20px"><a href="about.html#alliance">了解三方分工 →</a>　<a href="about.html#creds">查看完整認證與資格 →</a></p>
  </div>
 </section>
-
-<section class="band" id="makers">
- <div class="wrap">
-  <p class="kicker">為製造商設計的資安檢測服務</p>
-  <h2>有問題，直接問做測試的工程師</h2>
-  <div class="grid4 justify" style="margin-top:24px">
-   <div class="card"><span class="num">01</span><h3>溝通零時差</h3><p>範圍確認到複測，都由台北檢測團隊以中英文直接回覆；由 Applus+ Laboratories 執行的項目，也只需聯繫台北。</p></div>
-   <div class="card"><span class="num">02</span><h3>只測必要項目</h3><p>依產品實際的介面與功能定範圍，不做用不到的測試；單一型號即可委託。</p></div>
-   <div class="card"><span class="num">03</span><h3>彈性排程</h3><p>配合上市時程，可處理急件；發現問題即時通報，修補後只複測未通過項目。</p></div>
-   <div class="card"><span class="num">04</span><h3>資安檢測報告與 SBOM 延伸使用</h3><ul class="dash"><li>支付－PCI 與 EMVCo 整合檢測</li><li>EU CRA－EN 18031 可銜接 CRA</li><li>醫療器材－一份報告同時對應 FDA、MDR 與 NMPA</li></ul></div>
-  </div>
- </div>
-</section>
-
-<section class="band alt" id="process">
- <div class="wrap">
-  <p class="kicker">合作流程</p>
-  <h2>從詢問到拿到報告：五個步驟</h2>
-  <p class="lead">服務包含差距分析、技術檢測（含複測）與文件檢查，可依需求選擇。檢測團隊全程說明：開始前告知時程與需準備的資料，檢測中即時通報問題與對應的法規要求。</p>
-  <ol class="track n5" id="track"><span class="run" aria-hidden="true"></span>
-   <li class="step"><span class="dot">01</span><h3>需求盤點</h3><p>提供使用手冊與目標市場，即可開始評估。</p></li>
-   <li class="step"><span class="dot">02</span><h3>測試範圍定義與報價</h3><span class="when">約 5–10 個工作天</span><p>出具測試範圍（Test Plan）與正式報價。</p></li>
-   <li class="step"><span class="dot">03</span><h3>差距分析</h3><span class="svc">服務：差距分析（選配）</span><p>正式檢測前找出缺口，說明需補強的項目。</p></li>
-   <li class="step"><span class="dot">04</span><h3>技術檢測與複測</h3><span class="svc">服務：技術檢測</span><span class="when">最快約 6–8 週出具初版報告<small>修補時間另計</small></span><p>發現問題即時通報，修補後只複測未通過項目。</p></li>
-   <li class="step"><span class="dot">05</span><h3>報告核發與文件檢查</h3><span class="svc">服務：文件檢查</span><p>出具檢測報告，並檢查送審文件是否齊全，作為自我宣告或公告機構評估的佐證。</p></li>
-  </ol>
- </div>
-</section>
-
 <section class="band" id="services">
  <div class="wrap">
   <p class="kicker">服務領域</p>
@@ -119,7 +137,6 @@
   </div>
  </div>
 </section>
-
 <section class="band alt" id="news">
  <div class="wrap">
   <h2>最新文章</h2>
@@ -135,8 +152,6 @@
   <p style="margin-top:20px"><a href="insights.html">查看全部 →</a></p>
  </div>
 </section>
-{{contact}}
-
 <section class="band" id="faq">
  <div class="wrap" style="max-width:880px">
   <h2>常見問題</h2>
@@ -146,3 +161,12 @@
   <details><summary>修補期間會影響時程嗎？</summary><p>6–8 週不含修補時間。發現項目會即時說明，修補完成後只複測未通過的項目，以縮短整體時程。</p></details>
  </div>
 </section>
+
+
+
+
+
+
+
+{{contact}}
+

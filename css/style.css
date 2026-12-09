@@ -440,3 +440,5 @@ p,li,td,dd,summary,.lead,.note,small{word-break:normal;line-break:strict}
 .post-search input{width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .dl-card .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+
+details.upl{padding:0;background:transparent;border:0}details.upl>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--cink,var(--ink));padding:6px 0;list-style:none}details.upl>summary::after{display:none}details.upl>summary::-webkit-details-marker{display:none}details.upl[open]>summary{margin-bottom:8px}

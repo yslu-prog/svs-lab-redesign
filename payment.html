@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/zh-hant/payment-fintech", "url": "https://securevectorlab.com/zh-hant/payment-fintech", "name": "國際支付檢測：EMVCo、PCI PTS｜刷卡機與支付晶片｜SVS Lab", "publisher": {"@id": "https://securevectorlab.com/zh-hant#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "驗證應該從哪裡開始？", "acceptedAnswer": {"@type": "Answer", "text": "建議先做範圍界定諮詢。依產品所在的層級，協助你規劃合適的驗證組合。"}}, {"@type": "Question", "name": "驗證通常需要多久？", "acceptedAnswer": {"@type": "Answer", "text": "依產品類型與驗證等級而定。開發早期即與實驗室合作，差距分析會在正式審查計時前就找出不符合項。"}}, {"@type": "Question", "name": "PCI DSS、3DS、PIN Security、ASV 也能一起做嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，四項都能由同一個窗口負責，讓硬體、韌體、軟體與流程一次規劃。"}}, {"@type": "Question", "name": "安合規律（SVS Lab）和 Applus+ Laboratories 是什麼關係？", "acceptedAnswer": {"@type": "Answer", "text": "安合規律是 Applus+ Laboratories 的聯盟夥伴與認可實驗室。一次委託即可涵蓋整個技術層級，PTS 與 MPoC 的證據也能延用至 DSS 範圍。"}}, {"@type": "Question", "name": "「符合」、「核准」、「認證」差在哪裡？", "acceptedAnswer": {"@type": "Answer", "text": "三個詞對應不同的對象與程序。「符合」多用在系統與組織，例如 PCI DSS，由合格安全評估機構（QSA）評估後出具符合性報告（ROC）與符合性證明（AOC）。「核准」用在產品，例如 EMVCo 對通過 Level 1、Level 2 檢測的終端機核發核准函（Letter of Approval），PCI 安全標準委員會（PCI SSC）將通過 PTS POI 評估的設備列入核准清單。「認證」常指 Level 3 的卡組織認證，由各支付系統依自身政策，確認終端機與收單系統整合後能正常交易。"}}, {"@type": "Question", "name": "PCI PTS 核准到期，會有什麼影響？", "acceptedAnswer": {"@type": "Answer", "text": "PCI PTS POI 核准有到期日，到期後設備會從 PCI SSC 的核准清單移除；到期後是否還能採購或繼續使用，由各卡組織自行規定。常見的做法是到期後不再新部署，已部署的設備則在卡組織允許的期間內使用，並規劃汰換。例如 PTS POI v5 設備的到期日已延長至 2027 年 4 月 30 日。開發新設備時，建議依目前仍開放新核准的 PTS POI 版本送測。"}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=e501ed2c">
+<link rel="stylesheet" href="css/style.css?v=7b16a1db">
 </head>
 <body class="c-pay">
 <div class="proto">試作版（不對外）：內容取自現有 securevectorlab.com，依新架構重新歸類。黃色框為待確認事項。<a href="sitemap.html">網站架構圖 →</a></div>
@@ -31,9 +31,9 @@
   <a class="logos" href="index.html" aria-label="SVS Lab 首頁"><img src="assets/svs-logo.svg" alt="Secure Vectors Surveillance 安合規律檢驗"><i aria-hidden="true"></i><img class="ap" src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
   <nav class="main" aria-label="主選單">
    <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">資安實驗室</a>
-    <div class="drop"><a href="cybersecurity-lab.html#t1">滲透測試</a><a href="cybersecurity-lab.html#t2">弱點掃描</a><a href="cybersecurity-lab.html#t3">源碼檢測</a><a href="cybersecurity-lab.html#t4">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t5">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#stages3">服務三大階段</a></div></div>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#t2">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t3">滲透測試</a><a href="cybersecurity-lab.html#t4">弱點掃描</a><a href="cybersecurity-lab.html#t5">源碼檢測</a><a href="cybersecurity-lab.html#stages3">服務三大階段</a></div></div>
    <div class="c-cra"><a href="eu-cra.html" data-nav="cra">EU CRA</a>
-    <div class="drop"><a href="eu-cra.html">CRA 要準備什麼？</a><a href="eu-cra.html#check">CRA 範圍界定與分類</a><a href="cra-readiness.html">CRA 差距分析 ↗</a><a href="en-18031.html">RED（EN 18031）自我盤點 ↗</a><a href="https://securevectorlab.com/zh-hant/news/en-18031-for-dummies" target="_blank" rel="noopener">RED（EN 18031）入門指南及檢測項目 ↗</a></div></div>
+    <div class="drop"><a href="eu-cra.html">CRA 要準備什麼？</a><a href="eu-cra.html#check">CRA 範圍界定與分類</a><a href="cra-readiness.html">CRA 差距分析 ↗</a><a href="en-18031.html">RED（EN 18031）自我盤點 ↗</a><a href="payment-terminal-eu.html">刷卡機：RED（EN 18031-3）與 CRA ↗</a><a href="https://securevectorlab.com/zh-hant/news/en-18031-for-dummies" target="_blank" rel="noopener">RED（EN 18031）入門指南及檢測項目 ↗</a></div></div>
    <div class="c-med"><a href="medical-device.html" data-nav="med">醫療器材</a>
     <div class="drop"><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR（NB 3121／NB 2764）</a><a href="medical-device.html#surfaces">技術檢測服務</a><a href="medical-device.html#stages">IEC 81001-5-1 差距分析</a></div></div>
    <div class="c-pay"><a href="payment.html" data-nav="pay" aria-current="page">支付</a>
@@ -56,6 +56,11 @@
   </div>
  </div>
 </header>
+<style>
+.sgrp{font-size:15px;color:var(--cink);margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}.qlinks span{font-size:13px;opacity:.8;margin-right:4px}.qlinks a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);padding:4px 14px;font-weight:600;font-size:14px}.qlinks a:hover{background:rgba(255,255,255,.15)}
+#svc .grid4 .card .note{margin:6px 0 0}
+</style>
 <section class="band cat img"><img class="bg" src="assets/img/hero-payment.jpg" alt="" fetchpriority="high">
  <div class="wrap">
   <p class="crumbs"><a href="index.html">首頁</a> › 支付</p>
@@ -63,6 +68,7 @@
   <h1>刷卡機、支付晶片上市前的<br>國際支付檢測（PCI／EMVCo）</h1>
   <p class="lead">POS、mPOS 與 SoftPOS 方案：<br>台北單一窗口，完成 EMVCo 與 PCI 檢測及送審，<br>由全球領先的測試、檢驗與認證集團 Applus+ Laboratories 支援。</p>
   <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約檢測評估</a><a class="btn ghost" href="insights.html#downloads">下載一頁說明</a></div>
+  <p class="qlinks"><span>快速連結</span><a href="#emv">EMV</a><a href="#pts">PCI PTS</a><a href="https://www.securevectors.com/zh-hant/pci-dss" target="_blank" rel="noopener">PCI DSS ↗</a><a href="https://www.securevectors.com/zh-hant/pci-asv-buy-online" target="_blank" rel="noopener">ASV ↗</a></p>
  </div>
 </section>
 <nav class="subnav" aria-label="本頁段落"><div class="scroll">
@@ -105,13 +111,22 @@
  <div class="wrap">
   <p class="kicker">服務項目</p>
   <h2>從晶片到後台系統，一個窗口處理</h2>
-  <div class="grid3" style="margin-top:24px">
-   <div class="card accent"><h3>EMVCo Level 1–3</h3><p>終端硬體、支付核心程式與卡組織網路測試，完整三階段驗證。</p><div class="std"><span>接觸式</span><span>感應式</span><span>卡組織網路</span></div></div>
-   <div class="card accent"><h3>PCI PTS</h3><p>終端與 POI 裝置的實體防竄改與韌體安全測試。</p><div class="std"><span>防竄改</span><span>韌體</span></div></div>
+  <h3 class="sgrp">設備檢測｜刷卡機、支付晶片</h3>
+  <div class="grid4">
+   <div class="card accent" id="emv"><h3>EMV Level 1、Level 2</h3><p>終端硬體與支付核心程式測試（終端機型式核准）。</p><div class="std"><span>接觸式</span><span>感應式</span></div></div>
+   <div class="card accent" id="pts"><h3>PCI PTS</h3><p>終端與 POI 裝置的實體防竄改與韌體安全測試。</p><div class="std"><span>防竄改</span><span>韌體</span></div></div>
    <div class="card accent"><h3>PIN Security</h3><p>PIN 輸入裝置、PIN 管理與金鑰處理流程的邏輯安全審查。</p><div class="std"><span>PED</span><span>金鑰管理</span></div></div>
+   <div class="card accent"><h3>EN 18031-3 與 EU CRA</h3><p>銷往歐盟的無線刷卡機，須符合 RED 網路安全要求（<span style="white-space:nowrap">EN 18031-3</span>）；2027 年 12 月起由 CRA 接手。</p><p><a href="payment-terminal-eu.html">刷卡機的歐盟檢測範圍 →</a></p></div>
+  </div>
+  <h3 class="sgrp">整合測試</h3>
+  <div class="grid4">
+   <div class="card accent" id="emv3"><h3>EMV Level 3</h3><p>終端機與收單系統整合後，由各卡組織進行的認證測試。</p><div class="std"><span>卡組織網路</span></div></div>
+  </div>
+  <h3 class="sgrp">軟體與系統</h3>
+  <div class="grid4">
    <div class="card accent"><h3>PCI MPoC / SoftPOS</h3><p>市售（COTS）智慧型手機作為支付終端時的軟體安全測試。</p><div class="std"><span>COTS</span><span>SoftPOS</span></div></div>
-   <div class="card accent"><h3>PCI DSS 與 3DS</h3><p>由 QSA 主導審查支付環境，完成後核發 ROC 與 AOC；3-D Secure 一併測試。</p><div class="std"><span>DSS v4.0</span><span>3DS</span><span>ROC · AOC</span></div></div>
-   <div class="card accent"><h3>ASV 弱點掃描</h3><p>由核准掃描廠商執行每季外部弱點掃描，報告可直接供稽核。</p><div class="std"><span>每季</span><span>外部掃描</span></div></div>
+   <div class="card accent" id="dss"><h3>PCI DSS 與 3DS</h3><p>由 QSA 主導審查支付環境，完成後核發 ROC 與 AOC；3-D Secure 一併測試。</p><p class="note">由母公司安律國際負責。<a href="https://www.securevectors.com/zh-hant/pci-dss" target="_blank" rel="noopener">PCI DSS 服務說明 → ↗</a></p><div class="std"><span>DSS v4.0</span><span>3DS</span><span>ROC · AOC</span></div></div>
+   <div class="card accent" id="asv"><h3>ASV 弱點掃描</h3><p>由核准掃描廠商執行每季外部弱點掃描，報告可直接供稽核。</p><p class="note"><a href="https://www.securevectors.com/zh-hant/pci-asv-buy-online" target="_blank" rel="noopener">ASV 線上購買 → ↗</a></p><div class="std"><span>每季</span><span>外部掃描</span></div></div>
   </div>
   <p class="note" style="margin-top:16px">另提供送測前差距分析與文件檢視、測試安排與執行，以及 EMVCo、PCI 與卡組織核准的全程管理。背後的滲透測試與源碼檢測由<a href="cybersecurity-lab.html">資安實驗室</a>執行。</p>
  </div>
@@ -183,14 +198,15 @@
 <section class="band tint" id="contact">
  <div class="wrap contact-wrap">
   <div class="contact-intro">
-   <h2>預約檢測評估，<br>確認您的測試範圍</h2>
-   <p class="lead">請留下聯絡資訊，我們將與您簡短通話，確認測試範圍。正式委託前可簽署保密協議（NDA），確保您的產品資訊安全。</p>
+   <h2>預約檢測評估，<br>界定您的測試範圍</h2>
+   <p class="lead">請填寫表單，我們將盡快與您聯絡。交換技術文件前皆可先簽署保密協議（NDA）。</p>
+   <p style="margin:14px 0 4px;font-weight:600">收到需求後的三個步驟：</p>
    <ol class="mini-steps">
-    <li>實驗室團隊檢視產品資訊</li>
-    <li>視需要安排簡短通話，確認範圍</li>
-    <li>提供書面測試範圍、時程與報價</li>
+    <li>檢視產品資訊與目標市場</li>
+    <li>視需要安排簡短通話，對焦測試範圍</li>
+    <li>提供書面範圍、時程與報價</li>
    </ol>
-   <div class="ask-lab"><p>需要與實驗室進一步討論？</p><button class="btn ghost open-chat" type="button">聯絡實驗室</button></div>
+   <div class="ask-lab"><p>想先了解實驗室？</p><a class="btn ghost" href="insights.html#downloads">下載實驗室簡介（PDF）</a></div>
   </div>
   <form class="contact" novalidate>
    <input type="hidden" name="need" value="支付">
@@ -202,11 +218,11 @@
    <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
    <fieldset class="full markets"><legend>目標市場（可複選）</legend><label><input type="checkbox" name="market" value="EU">歐盟</label><label><input type="checkbox" name="market" value="US">美國</label><label><input type="checkbox" name="market" value="CN">中國</label><label><input type="checkbox" name="market" value="Other">其他</label></fieldset>
    <label class="full">產品簡述 *<textarea name="msg" rows="4" required placeholder="例如：Wi-Fi 智慧門鈴，搭配手機 App，預計銷往歐盟。也可直接貼上產品網頁連結。"></textarea><span class="err"></span></label>
-   <div class="full">
-    <span class="flabel">產品使用手冊或規格書（選填）</span>
+   <details class="full upl">
+    <summary>＋ 附上產品使用手冊或規格書（選填）</summary>
     <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>
     <ul class="file-list" aria-live="polite"></ul>
-   </div>
+   </details>
    <div class="full">
     <button class="btn" type="submit">取得測試範圍與報價</button>
     <p class="note" style="margin-top:12px">手冊若目前不便提供，可於確認範圍後再補上；送測建議準備 3 台樣品。<br>資料僅用於評估範圍與報價，並依保密義務保護；除合作實驗室外，不提供給第三方。</p>
@@ -232,6 +248,6 @@
  <header><b>安合規律資安實驗室</b><small>週一至週五 09:00–18:00 真人即時回覆</small></header>
  <div class="body">試作版示意。正式上線時換成 tawk.to 或 Crisp 的對話視窗：訪客直接在網頁上打字，同事在手機 App 或後台即時回覆；非上班時間自動轉為留言，隔天回覆。</div>
 </div>
-<script src="js/main.js?v=e501ed2c"></script>
+<script src="js/main.js?v=7b16a1db"></script>
 </body>
 </html>
