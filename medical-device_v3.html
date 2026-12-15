@@ -106,7 +106,7 @@
   <p class="crumbs"><a href="index.html">首頁</a> › 醫療器材</p>
   <p class="kicker">US FDA · EU MDR · 中國 NMPA · 台灣 TFDA</p>
   <h1>醫療器材資安檢測</h1>
-  <p class="lead">依 IEC 81001-5-1，提供資安評估、文件檢查與獨立測試，作為 FDA 送審與 EU MDR 符合性評估的資安證據。可在開發階段先行檢測，降低送審前補件的風險。</p>
+  <p class="lead">FDA 510(k) 與 EU MDR 送審，都要附上資安證據。我們在台北完成滲透測試、SBOM 與弱點評估，並檢查威脅模型等送審文件，在送件前找出問題。</p>
   <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約資安檢測評估</a><a class="btn ghost" href="#stages">查看服務流程</a></div>
   <div class="hero-std"><span>IEC 81001-5-1</span><span>ISO 13485</span><span>FDA §524B</span><span>歐盟法規 MDR｜公告機構 NB 2764・NB 3121</span></div>
  </div>
@@ -137,9 +137,8 @@
    <div class="card accent"><span class="num">美國</span><h3>FDA</h3><p>威脅模型、SBOM，以及弱點經過測試、可以修補的證明。資安列為品質系統設計管制的一部分。</p><div class="std"><span>FD&amp;C Act §524B</span><span>上市前資安指引 2026 年 2 月配合 QMSR 修訂</span></div></div>
    <div class="card accent"><span class="num">歐盟</span><h3>MDR</h3><p>技術文件中的資安內容，於 CE 標示前由公告機構依 MDCG 2019-16 Rev.1 審查。</p><div class="std"><span>MDR Annex I §17</span><span>MDCG 2019-16 Rev.1</span></div></div>
    <div class="card accent"><span class="num">中國</span><h3>NMPA</h3><p>沿用同一套測試，依 NMPA 的文件格式重新編排。</p><div class="std"><span>YY/T 1843-2022</span></div></div>
-   <div class="card accent"><span class="num">台灣</span><h3>TFDA</h3><p>依「適用於製造廠之醫療器材網路安全指引」準備資安文件；無法控制的弱點須在 15 日內通知客戶。</p><div class="std"><span>網路安全指引（2019）</span></div></div>
+   <div class="card accent"><span class="num">台灣</span><h3>TFDA</h3><p>依 TFDA 醫療器材網路安全指引準備資安文件。</p><div class="std"><span>網路安全指引（2019）</span></div></div>
   </div>
-  <span class="todo">TFDA 網路安全指引是否在 2019 年後更新，上線前請再查證一次。</span>
  </div>
 </section>
 
@@ -226,7 +225,7 @@
    <div class="card accent"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2l3.8 3M17.8 7.2l-3.8 3M6.2 16.8l3.8-3M17.8 16.8l-3.8-3"/></svg></span><span class="num">03</span></div><h3>API 閘道</h3><p>弱點掃描、滲透測試。</p><div class="risk"><small>風險</small><ul><li>弱點未修補<span class="eff"><span aria-hidden="true">→</span><b>遭攻擊者利用</b></span></li><li>身分驗證薄弱<span class="eff"><span aria-hidden="true">→</span><b>大規模資料外洩</b></span></li><li>未符合 MDR 附件一（Annex I）資安要求<span class="eff"><span aria-hidden="true">→</span><b>公告機構開立不符合事項（NCR）</b></span></li></ul></div></div>
    <div class="card accent"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><ellipse cx="12" cy="13" rx="3.5" ry="1.3"/><path d="M8.5 13v3c0 .7 1.6 1.3 3.5 1.3s3.5-.6 3.5-1.3v-3"/></svg></span><span class="num">04</span></div><h3>雲端與資料庫</h3><p>基礎架構弱點掃描、滲透測試、雲端存取控制。</p><div class="risk"><small>風險</small><ul><li>雲端遭勒索軟體攻擊<span class="eff"><span aria-hidden="true">→</span><b>系統停擺</b></span></li><li>FDA／MDR 送件<span class="eff"><span aria-hidden="true">→</span><b>於審查階段受阻</b></span></li></ul></div></div>
   </div>
-  <p class="note" style="margin-top:14px">只做弱點掃描不夠：審查員期待看到有資格的人實際攻擊過器材，因此滲透測試由 OSCP 認證測試人員主導，搭配源碼分析、SBOM 分析、App / Web 掃描與模糊測試。</p>
+  <p class="note" style="margin-top:14px">只做弱點掃描不夠，審查員要看到有人實際攻擊過器材。測試項目包括滲透測試、模糊測試、安全功能測試、原始碼與 SBOM 分析，由 OSCP 認證測試人員主導。</p>
  </div>
 </section>
 
@@ -288,7 +287,6 @@
  <div class="wrap" style="max-width:880px">
   <p class="kicker">獨立性與公正性聲明</p>
   <p>SVS 為 ISO/IEC 17025 測試實驗室，提供資安評估、文件檢查與獨立測試。ISO 13485 驗證與 EU MDR 符合性評估，由 Applus+ 旗下公告機構（NB 2764／NB 3121）依其公正性規定獨立執行，SVS 不參與任何驗證或核准決定。</p>
-  <span class="todo">請向 Applus+ 確認：客戶接受過 SVS 的差距分析或培訓後，再找 Notice 驗證是否有間隔期或其他限制。確認後補進聲明。</span>
  </div>
 </section>
 <section class="band tint" id="contact">

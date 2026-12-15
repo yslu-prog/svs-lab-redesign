@@ -18,7 +18,7 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
   <p class="crumbs"><a href="index.html">首頁</a> › <a href="medical-device_v3.html">醫療器材</a> › IEC 81001-5-1</p>
   <p class="kicker">IEC 81001-5-1:2021（第 1 版）</p>
   <h1>IEC 81001-5-1：<br>健康軟體在產品生命週期中的資安活動</h1>
-  <p class="lead">這份標準規範的是「怎麼開發與維護」健康軟體，讓資安從設計一路做到上市後，而不是送件前補一次測試。日本已把它當作主要的符合方式，FDA 列為認可標準，歐盟視為最新技術水準。</p>
+  <p class="lead">這份標準規範的是「怎麼開發與維護」健康軟體，讓資安從設計一路做到上市後，而不是送件前補一次測試。美國 FDA 已列為認可標準，日本把它當作主要的符合方式；歐盟目前也以它作為審查參考。</p>
   <p class="title-en">英文全名：Health software and health IT systems safety, effectiveness and security – Part 5-1: Security – Activities in the product life cycle</p>
   <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約資安檢測評估</a><a class="btn ghost" href="#process">查看服務流程對應</a></div>
  </div>
@@ -48,7 +48,7 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
     </tbody>
    </table>
   </div>
-  <p class="note" style="margin-top:14px">版本：IEC 81001-5-1:2021 第 1 版；IEC 在 2025 年發布解釋單 ISH1，釐清第三方元件分類與弱點嚴重度評分。第 2 版已開始起草，發布後將取代第 1 版。台灣目前沒有官方中文譯名，本頁中文標題為說明用。</p>
+  <p class="note" style="margin-top:14px">現行版本為 2021 年第 1 版，第 2 版起草中。</p>
  </div>
 </section>
 
@@ -66,7 +66,7 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
   </div>
   <p class="note" style="margin-top:14px">5.7.5 要求資安測試由與開發者保持獨立的人員執行，這也是第三方實驗室測試報告的價值所在。</p>
   <h3 id="annex-f" style="margin-top:28px">已經上市的器材：附錄 F「過渡性健康軟體」</h3>
-  <p style="margin-top:8px">開發時還沒有依 81001-5-1 的產品，不必重走整套開發流程。附錄 F 讓製造商針對已上市的產品，評估現有的資安控制、補做測試，並把上市後的弱點管理接上來。2025 年的解釋單 ISH1 說明：過渡性健康軟體指的是整個已上市的產品，不是第三方元件的另一種分類。</p>
+  <p style="margin-top:8px">開發時還沒有依 81001-5-1 的產品，不必重走整套開發流程。附錄 F 讓製造商針對已上市的產品，評估現有的資安控制、補做測試，並把上市後的弱點管理接上來。</p>
  </div>
 </section>
 
@@ -80,13 +80,12 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
     <tbody>
      <tr><td>日本</td><td>2024 年 4 月起全面適用；以 JIS T 81001-5-1 為主要符合方式</td><td>二、三級器材申請要附上符合證據</td></tr>
      <tr><td>美國 FDA</td><td>FDA 認可的共識標準</td><td>可作為安全產品開發框架（SPDF）的證據，但單靠它不足以滿足 §524B</td></tr>
-     <tr><td>歐盟 MDR</td><td>視為最新技術水準，尚未列為調和標準；歐盟要求的採納期限為 2028 年 5 月 27 日</td><td>可作為技術文件的佐證，但不會自動推定符合</td></tr>
-     <tr><td>台灣 TFDA</td><td>2019 年網路安全指引未引用</td><td>指引參考 UL 2900、AAMI TIR57 等；同時要送其他市場時，以 81001-5-1 建立流程最省事</td></tr>
+     <tr><td>歐盟 MDR</td><td>目前作為最新技術水準的審查參考</td><td>可作為技術文件中的資安佐證</td></tr>
+     <tr><td>台灣 TFDA</td><td>依 TFDA 醫療器材網路安全指引審查</td><td>以 81001-5-1 建立的流程與文件可以直接沿用</td></tr>
     </tbody>
    </table>
   </div>
   <p class="note" style="margin-top:12px">資料整理至 2026 年 12 月，以各主管機關最新公告為準。</p>
-  <span class="todo">上線前請再查證：歐盟最新一次調和標準修訂決定是否已列入 81001-5-1、TFDA 指引是否更新。</span>
  </div>
 </section>
 
@@ -145,7 +144,7 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
   <details><summary>零件更新或出現新弱點時，哪些文件和測試要重做？</summary><p>標準要求組態管理（第 8 章）與問題解決（第 9 章）。實務上把 SBOM 裡的每個元件對應到威脅、資安需求與測試項目，元件改版或出現新的 CVE 時，就能找出要重新評估的項目，只補做受影響的測試。</p></details>
   <details><summary>做了 IEC 81001-5-1，FDA 送件就沒問題了嗎？</summary><p>不夠。FDA 認可這份標準，但 §524B 還要求 SBOM、弱點監控與修補計畫等具體內容，送件文件要逐項對應。</p></details>
   <details><summary>可以取得 IEC 81001-5-1 證書嗎？</summary><p>市場上有驗證機構透過 IECEE CB 制度提供這份標準的驗證。SVS 是測試實驗室，提供評估與測試報告，不發證。</p></details>
-  <details><summary>台灣送件一定要做 IEC 81001-5-1 嗎？</summary><p>TFDA 現行指引沒有引用它。但如果產品同時要送美國、歐盟或日本，用 81001-5-1 建立流程可以一次滿足多個市場的期待。</p></details>
+  <details><summary>台灣送件一定要做 IEC 81001-5-1 嗎？</summary><p>台灣依 TFDA 醫療器材網路安全指引審查。如果產品同時要送美國、歐盟或日本，用 81001-5-1 建立流程，可以一次對應多個市場。</p></details>
  </div>
 </section>
 
