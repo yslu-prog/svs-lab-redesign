@@ -82,7 +82,7 @@
    <div class="card accent"><span class="num">中國</span><h3>NMPA</h3><p>沿用同一套測試，依 NMPA 的文件格式重新編排。</p><div class="std"><span>YY/T 1843-2022</span></div></div>
    <div class="card accent"><span class="num">台灣</span><h3>TFDA</h3><p>依「適用於製造廠之醫療器材網路安全指引」準備資安文件；無法控制的弱點須在 15 日內通知客戶。</p><div class="std"><span>網路安全指引（2019）</span></div></div>
   </div>
-  <span class="todo">TFDA 指引是否在 2019 年後更新、FDA 對 IEC 81001-5-1 的認可狀態，上線前請再查證一次。</span>
+  <span class="todo">TFDA 網路安全指引是否在 2019 年後更新，上線前請再查證一次。</span>
  </div>
 </section>
 
@@ -109,10 +109,6 @@
    <div><small>第 2 層</small><b>IEC 81001-5-1 安全開發流程</b><span>威脅建模、資安需求、安全編碼、資安測試、弱點管理與修補。<br>製造商執行，SVS 檢查差距。<a href="medical-iec-81001-5-1_v3.html" target="_blank" rel="noopener">IEC 81001-5-1 說明 →</a></span><span class="ev"><small>審查時會看</small>威脅模型、資安風險評估、SBOM、弱點管理與揭露程序</span></div>
    <div><small>第 3 層</small><b>產品資安測試</b><span>滲透測試、弱點評估、SBOM 與韌體分析，證明控制措施真的有效。<br>SVS 執行並出具報告。<a href="#stages">服務流程 →</a></span><span class="ev"><small>審查時會看</small>獨立第三方測試報告、修補後複測報告、資安追溯矩陣</span></div>
   </div>
-  <div class="diff">
-   <div><b>三層架構回答「資安怎麼做」：</b>從品質系統到測試證據，一層接一層。</div>
-   <div><b>下一段合規範圍回答「一台器材要過哪些關」：</b>資安只是其中一塊，還有品質、風險、安規與個資。</div>
-  </div>
  </div>
 </section>
 
@@ -123,22 +119,22 @@
   <p style="margin-top:12px">以一台連網血壓計為例：器材本身、配對的 App、網站與資料庫都在審查範圍內。資安只是其中一塊，品質、風險、安規與個資也各有對應的標準與負責單位。</p>
   <div class="map">
    <div class="col mfr"><h3>系統與流程</h3>
-    <div class="it"><span class="no">0</span><div><b>ISO 13485 品質管理</b><small>所有紀錄的基礎</small></div></div>
-    <div class="it"><span class="no">4</span><div><b>ISO 14971 風險管理</b><small>評估對病人安全的影響</small></div></div>
-    <div class="it"><span class="no">5</span><div><b>IEC 62304 軟體生命週期</b><small>醫療軟體的開發與維護</small></div></div>
+    <div class="it"><span class="no">1</span><div><b>ISO 13485 品質管理</b><small>所有紀錄的基礎</small></div></div>
+    <div class="it"><span class="no">2</span><div><b>ISO 14971 風險管理</b><small>評估對病人安全的影響</small></div></div>
+    <div class="it"><span class="no">3</span><div><b>IEC 62304 軟體生命週期</b><small>醫療軟體的開發與維護</small></div></div>
     <span class="mwho">製造商建立 → <a href="medical-iso-13485_v3.html" target="_blank" rel="noopener">ISO 13485 說明</a></span>
    </div>
    <div class="col svs"><h3>連網醫療器材：資安與個資</h3>
     <div class="dev"><span>器材本體</span><span>配對 App</span><span>網站／API</span><span>雲端資料庫</span></div>
-    <div class="it"><span class="no">6</span><div><b>IEC 81001-5-1 醫療資安</b><small>器材、App、網站與雲端的開發流程與測試</small></div></div>
-    <div class="it"><span class="no">8</span><div><b>GDPR 特種個資</b><small>健康資料存放在資料庫與雲端</small></div></div>
+    <div class="it"><span class="no">4</span><div><b>IEC 81001-5-1 醫療資安</b><small>器材、App、網站與雲端的開發流程與測試</small></div></div>
+    <div class="it"><span class="no">5</span><div><b>GDPR 特種個資</b><small>健康資料存放在資料庫與雲端</small></div></div>
     <span class="mwho">SVS 評估與測試 → <a href="#stages">服務流程</a></span>
    </div>
    <div class="col safe"><h3>安規</h3>
-    <div class="it"><span class="no">1</span><div><b>IEC 60601-1 電氣安全</b><small>漏電、過熱、電池、絕緣</small></div></div>
-    <div class="it"><span class="no">2</span><div><b>IEC 60601-1-2 電磁相容</b><small>EMI、EMS、RF 抗擾</small></div></div>
-    <div class="it"><span class="no">3</span><div><b>RED 2014/53/EU 無線</b><small>Bluetooth、Wi-Fi、LTE</small></div></div>
-    <div class="it"><span class="no">7</span><div><b>IEC 62366-1 可用性</b><small>高齡使用者、誤操作、App 操作流程</small></div></div>
+    <div class="it"><span class="no">6</span><div><b>IEC 60601-1 電氣安全</b><small>漏電、過熱、電池、絕緣</small></div></div>
+    <div class="it"><span class="no">7</span><div><b>IEC 60601-1-2 電磁相容</b><small>EMI、EMS、RF 抗擾</small></div></div>
+    <div class="it"><span class="no">8</span><div><b>RED 2014/53/EU 無線</b><small>Bluetooth、Wi-Fi、LTE</small></div></div>
+    <div class="it"><span class="no">9</span><div><b>IEC 62366-1 可用性</b><small>高齡使用者、誤操作、App 操作流程</small></div></div>
     <span class="mwho">由 Applus+ Laboratories 實驗室網絡提供 → <a href="https://securevectorlab.webflow.io/zh-hant/product-safety">安規服務</a></span>
    </div>
   </div>
@@ -149,14 +145,16 @@
  <div class="wrap">
   <p class="kicker">服務流程</p>
   <h2>四個步驟，從風險分析到上市後</h2>
-  <p style="margin-top:12px">每個步驟都標出交付物與出具單位。四個步驟展開後是七個階段，與 IEC 81001-5-1 的條款對照請見 <a href="medical-iec-81001-5-1_v3.html#process" target="_blank" rel="noopener">IEC 81001-5-1 說明：服務流程對應</a>。</p>
+  <p style="margin-top:12px">每個步驟列出包含的服務項目、交付物與出具單位。各項目對應的標準條款，請見 <a href="medical-iec-81001-5-1_v3.html#process" target="_blank" rel="noopener">IEC 81001-5-1 說明</a>。</p>
   <ol class="steps" style="margin-top:22px">
-   <li><h3>風險分析</h3><p>檢查威脅模型與資安風險評估，對照 ISO 14971 風險檔案，確認威脅、危害與控制措施是否串得起來。</p><span class="who-does">製造商撰寫｜SVS 出具檢查意見</span><ul class="sub"><li>階段 1　威脅模型與風險檢查</li></ul></li>
-   <li><h3>差距分析</h3><p>對照 IEC 81001-5-1 與 MDCG 2019-16，列出品質系統裡還缺的資安程序，例如 SBOM 政策與弱點揭露程序。</p><span class="who-does">SVS 出具差距分析報告（不是證書）</span><ul class="sub"><li>階段 2　差距分析</li><li>階段 3　安全開發檢查</li></ul></li>
-   <li><h3>評估與測試</h3><p>滲透測試、弱點評估、韌體與 SBOM 分析，涵蓋四大攻擊面；修補後複測未通過項目。</p><span class="who-does">SVS 執行並出具測試報告（ISO/IEC 17025）</span><ul class="sub"><li>階段 4　技術性安全測試</li></ul></li>
-   <li><h3>法規與上市後支援</h3><p>測試證據依 FDA、MDR、NMPA 的格式對照；上市後弱點監控、SBOM 更新掃描與複測。</p><span class="who-does">製造商送件｜SVS 提供測試證據與複測</span><ul class="sub"><li>階段 5　測試報告與文件格式對照</li><li>階段 6　上市後監控</li></ul></li>
+   <li><h3>風險分析</h3><p>檢查威脅模型與資安風險評估，對照 ISO 14971 風險檔案，確認威脅、危害與控制措施是否串得起來。</p><span class="who-does">製造商撰寫｜SVS 出具檢查意見</span><ul class="sub"><li>威脅模型與風險檢查</li></ul></li>
+   <li><h3>差距分析</h3><p>對照 IEC 81001-5-1 與 MDCG 2019-16，列出品質系統裡還缺的資安程序，例如 SBOM 政策與弱點揭露程序。</p><span class="who-does">SVS 出具差距分析報告</span><ul class="sub"><li>差距分析</li><li>安全開發檢查</li></ul></li>
+   <li><h3>評估與測試</h3><p>滲透測試、弱點評估、韌體與 SBOM 分析，涵蓋四大攻擊面；修補後複測未通過項目。</p><span class="who-does">SVS 執行並出具測試報告（ISO/IEC 17025）</span><ul class="sub"><li>技術性安全測試</li></ul></li>
+   <li><h3>法規與上市後支援</h3><p>測試證據依 FDA、MDR、NMPA 的格式對照；上市後弱點監控、SBOM 更新掃描與複測。</p><span class="who-does">製造商送件｜SVS 提供測試證據與複測</span><ul class="sub"><li>測試報告與文件格式對照</li><li>上市後監控</li></ul></li>
   </ol>
-  <div class="decide"><b>階段 7　審查與決定，不在 SVS 的服務範圍：</b>CE 證書、ISO 13485 證書由公告機構 Notice（NB 2764／NB 3121）核發；FDA、NMPA、TFDA 由各主管機關審查。</div>
+  <div class="decide"><b>審查與決定：</b>CE 證書、ISO 13485 證書由公告機構 Notice（NB 2764／NB 3121）核發；FDA、NMPA、TFDA 由各主管機關審查。</div>
+  <p class="note" style="margin-top:14px">需要團隊培訓？MDR 醫療器材資安實作坊、ISO 13485 內部稽核員培訓，請見 <a href="insights.html#events">培訓與研討會 →</a></p>
+  <div class="card accent" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">不確定要從哪一步開始？</h3><p style="margin:6px 0 0">告訴我們產品與目標市場，實驗室 1–2 個工作天內回覆該做的項目、時程與報價。</p></div><a class="btn" href="#contact">預約資安檢測評估</a></div>
   <p class="note" style="margin-top:14px">實際測試範圍以最新公告之認可範圍為準。</p>
  </div>
 </section>

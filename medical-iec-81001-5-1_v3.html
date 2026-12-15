@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab</title>
+<title>IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、服務流程對應｜SVS Lab</title>
 <meta name="description" content="IEC 81001-5-1 規範健康軟體在產品生命週期中的資安活動。第 4 到 9 章白話說明、美日歐台的採用情況、與 ISO 13485 的條款對照，以及已上市器材的附錄 F 路徑。">
 <link rel="icon" href="assets/svs-logo.svg">
 <link rel="canonical" href="https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="SVS Lab 安合規律">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3">
-<meta property="og:title" content="IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab">
+<meta property="og:title" content="IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、服務流程對應｜SVS Lab">
 <meta property="og:description" content="IEC 81001-5-1 規範健康軟體在產品生命週期中的資安活動。第 4 到 9 章白話說明、美日歐台的採用情況、與 ISO 13485 的條款對照，以及已上市器材的附錄 F 路徑。">
-<meta property="og:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-server.jpg">
+<meta property="og:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-iec81001.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab">
+<meta name="twitter:title" content="IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、服務流程對應｜SVS Lab">
 <meta name="twitter:description" content="IEC 81001-5-1 規範健康軟體在產品生命週期中的資安活動。第 4 到 9 章白話說明、美日歐台的採用情況、與 ISO 13485 的條款對照，以及已上市器材的附錄 F 路徑。">
-<meta name="twitter:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-server.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3", "url": "https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3", "name": "IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab", "publisher": {"@id": "https://securevectorlab.com/zh-hant#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "零件更新或出現新弱點時，哪些文件和測試要重做？", "acceptedAnswer": {"@type": "Answer", "text": "標準要求組態管理（第 8 章）與問題解決（第 9 章）。實務上把 SBOM 裡的每個元件對應到威脅、資安需求與測試項目，元件改版或出現新的 CVE 時，就能找出要重新評估的項目，只補做受影響的測試。"}}, {"@type": "Question", "name": "做了 IEC 81001-5-1，FDA 送件就沒問題了嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不夠。FDA 認可這份標準，但 §524B 還要求 SBOM、弱點監控與修補計畫等具體內容，送件文件要逐項對應。"}}, {"@type": "Question", "name": "可以取得 IEC 81001-5-1 證書嗎？", "acceptedAnswer": {"@type": "Answer", "text": "市場上有驗證機構透過 IECEE CB 制度提供這份標準的驗證。SVS 是測試實驗室，提供評估與測試報告，不發證。"}}, {"@type": "Question", "name": "台灣送件一定要做 IEC 81001-5-1 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "TFDA 現行指引沒有引用它。但如果產品同時要送美國、歐盟或日本，用 81001-5-1 建立流程可以一次滿足多個市場的期待。"}}]}]}</script>
+<meta name="twitter:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-iec81001.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3", "url": "https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3", "name": "IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、服務流程對應｜SVS Lab", "publisher": {"@id": "https://securevectorlab.com/zh-hant#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "零件更新或出現新弱點時，哪些文件和測試要重做？", "acceptedAnswer": {"@type": "Answer", "text": "標準要求組態管理（第 8 章）與問題解決（第 9 章）。實務上把 SBOM 裡的每個元件對應到威脅、資安需求與測試項目，元件改版或出現新的 CVE 時，就能找出要重新評估的項目，只補做受影響的測試。"}}, {"@type": "Question", "name": "做了 IEC 81001-5-1，FDA 送件就沒問題了嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不夠。FDA 認可這份標準，但 §524B 還要求 SBOM、弱點監控與修補計畫等具體內容，送件文件要逐項對應。"}}, {"@type": "Question", "name": "可以取得 IEC 81001-5-1 證書嗎？", "acceptedAnswer": {"@type": "Answer", "text": "市場上有驗證機構透過 IECEE CB 制度提供這份標準的驗證。SVS 是測試實驗室，提供評估與測試報告，不發證。"}}, {"@type": "Question", "name": "台灣送件一定要做 IEC 81001-5-1 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "TFDA 現行指引沒有引用它。但如果產品同時要送美國、歐盟或日本，用 81001-5-1 建立流程可以一次滿足多個市場的期待。"}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v=7b16a1db">
@@ -70,7 +70,7 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
 @media(max-width:900px){.cl6{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cl6{grid-template-columns:1fr}ul.docs{columns:1}}
 </style>
-<section class="band cat img"><img class="bg" src="assets/img/hero-medical.jpg" alt="" fetchpriority="high">
+<section class="band cat img"><img class="bg" src="assets/img/hero-iec81001.jpg" alt="" fetchpriority="high">
  <div class="wrap">
   <p class="crumbs"><a href="index.html">首頁</a> › <a href="medical-device_v3.html">醫療器材</a> › IEC 81001-5-1</p>
   <p class="kicker">IEC 81001-5-1:2021（第 1 版）</p>
@@ -143,29 +143,30 @@ ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;
    </table>
   </div>
   <p class="note" style="margin-top:12px">資料整理至 2026 年 12 月，以各主管機關最新公告為準。</p>
-  <span class="todo">上線前請再查證：FDA 認可編號（13-122）、歐盟最新一次調和標準修訂決定是否已列入、TFDA 指引是否更新。</span>
+  <span class="todo">上線前請再查證：歐盟最新一次調和標準修訂決定是否已列入 81001-5-1、TFDA 指引是否更新。</span>
  </div>
 </section>
 
 <section class="band tint" id="process">
  <div class="wrap">
   <p class="kicker">服務流程對應</p>
-  <h2>四個步驟、七個階段，對應到哪些條款</h2>
-  <p style="margin-top:12px">醫療器材主頁的「四個步驟」展開後就是下面七個階段，順序相同：風險分析 → 差距分析 → 評估與測試 → 法規與上市後支援，最後由公告機構或主管機關審查。每一列標出對應的條款、交付物，以及文件由誰出具。</p>
+  <h2>服務流程的每個項目，對應到哪些條款</h2>
+  <p style="margin-top:12px">醫療器材主頁的四個步驟，各自包含下列服務項目。每一列標出對應的條款、交付物，以及文件由誰出具。</p>
   <div class="scroll" style="margin-top:20px">
    <table class="s7">
-    <thead><tr><th>服務流程步驟</th><th>階段</th><th>IEC 81001-5-1</th><th>ISO 13485 *</th><th>交付物</th><th>出具／決定</th></tr></thead>
+    <thead><tr><th>服務流程步驟</th><th>服務項目</th><th>IEC 81001-5-1</th><th>ISO 13485 *</th><th>交付物</th><th>出具／決定</th></tr></thead>
     <tbody>
-     <tr><td>1 風險分析</td><td>1 威脅模型與風險檢查</td><td>4.2、第 7 章、附錄 C</td><td>7.1、7.3.3</td><td>威脅模型與資安風險評估的檢查意見；與 ISO 14971 風險檔案的追溯檢查</td><td>製造商撰寫；SVS 出具檢查意見</td></tr>
-     <tr><td>2 差距分析</td><td>2 差距分析</td><td>4.1、4.3；舊產品看附錄 F</td><td>4.2、7.3、7.4、8.5</td><td>差距分析報告：品質系統裡還缺的資安程序（資安 SOP、SBOM 政策、弱點揭露程序）</td><td>SVS 出具（不是證書）</td></tr>
-     <tr><td>2 差距分析</td><td>3 安全開發檢查</td><td>5.1–5.5</td><td>7.3.2–7.3.5、7.4</td><td>源碼與韌體檢查意見、SBOM 分析報告</td><td>製造商開發；SVS 出具檢查意見</td></tr>
-     <tr><td>3 評估與測試</td><td>4 技術性安全測試</td><td>5.6、5.7.1–5.7.5</td><td>7.3.6</td><td>滲透測試、弱點評估、韌體與 SBOM 分析報告；修補後複測報告</td><td>SVS 執行並出具（ISO/IEC 17025）</td></tr>
-     <tr><td>4 法規與上市後支援</td><td>5 測試報告與文件格式對照</td><td>5.8、附錄 E</td><td>4.2.3、7.3.7</td><td>測試證據依 FDA、MDR、NMPA 格式對照；資安追溯矩陣的文件檢查；審查方提問時說明報告</td><td>製造商編製技術文件並送件；SVS 提供測試報告</td></tr>
-     <tr><td>4 法規與上市後支援</td><td>6 上市後監控</td><td>第 6 章、第 9 章、4.1.7</td><td>8.2.1、8.5</td><td>弱點監控、SBOM 更新掃描、修補驗證複測報告</td><td>製造商負責通報與矯正預防；SVS 出具複測報告</td></tr>
-     <tr class="off"><td>審查決定</td><td>7 審查與決定</td><td>—</td><td>ISO 13485 驗證</td><td>CE 證書、ISO 13485 證書；FDA、NMPA、TFDA 審查結果</td><td>公告機構 Notice（NB 2764／NB 3121）或主管機關</td></tr>
+     <tr><td>1 風險分析</td><td>威脅模型與風險檢查</td><td>4.2、第 7 章、附錄 C</td><td>7.1、7.3.3</td><td>威脅模型與資安風險評估的檢查意見；與 ISO 14971 風險檔案的追溯檢查</td><td>製造商撰寫；SVS 出具檢查意見</td></tr>
+     <tr><td>差距分析</td><td>差距分析</td><td>4.1、4.3；舊產品看附錄 F</td><td>4.2、7.3、7.4、8.5</td><td>差距分析報告：品質系統裡還缺的資安程序（資安 SOP、SBOM 政策、弱點揭露程序）</td><td>SVS 出具</td></tr>
+     <tr><td>差距分析</td><td>安全開發檢查</td><td>5.1–5.5</td><td>7.3.2–7.3.5、7.4</td><td>源碼與韌體檢查意見、SBOM 分析報告</td><td>製造商開發；SVS 出具檢查意見</td></tr>
+     <tr><td>3 評估與測試</td><td>技術性安全測試</td><td>5.6、5.7.1–5.7.5</td><td>7.3.6</td><td>滲透測試、弱點評估、韌體與 SBOM 分析報告；修補後複測報告</td><td>SVS 執行並出具（ISO/IEC 17025）</td></tr>
+     <tr><td>4 法規與上市後支援</td><td>測試報告與文件格式對照</td><td>5.8、附錄 E</td><td>4.2.3、7.3.7</td><td>測試證據依 FDA、MDR、NMPA 格式對照；資安追溯矩陣的文件檢查；審查方提問時說明報告</td><td>製造商編製技術文件並送件；SVS 提供測試報告</td></tr>
+     <tr><td>4 法規與上市後支援</td><td>上市後監控</td><td>第 6 章、第 9 章、4.1.7</td><td>8.2.1、8.5</td><td>弱點監控、SBOM 更新掃描、修補驗證複測報告</td><td>製造商負責通報與矯正預防；SVS 出具複測報告</td></tr>
+     <tr class="off"><td>審查決定</td><td>審查與決定</td><td>—</td><td>ISO 13485 驗證</td><td>CE 證書、ISO 13485 證書；FDA、NMPA、TFDA 審查結果</td><td>公告機構 Notice（NB 2764／NB 3121）或主管機關</td></tr>
     </tbody>
    </table>
   </div>
+    <div class="card accent" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">不確定要從哪一步開始？</h3><p style="margin:6px 0 0">告訴我們產品與目標市場，實驗室 1–2 個工作天內回覆該做的項目、時程與報價。</p></div><a class="btn" href="#contact">預約資安檢測評估</a></div>
   <p class="note" style="margin-top:12px">* ISO 13485 條款對照是 SVS 依兩份標準的結構所做的專業解讀，不是官方對照表。培訓課程另行安排，不在檢測流程內，詳見<a href="insights.html#events">培訓與研討會</a>。</p>
  </div>
 </section>

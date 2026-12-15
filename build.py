@@ -56,7 +56,8 @@ CANON = {"index.html": "", "eu-cra.html": "/eu-cra", "en-18031.html": "/en-18031
          "medical-device.html": "/medical-device-testing", "payment.html": "/payment-fintech", "cybersecurity-lab.html": "/services",
          "product-safety.html": "/product-safety", "insights.html": "/news-listing", "about.html": "/about-us", "privacy.html": "/privacy"}
 OGIMG = {"eu-cra.html": "hero-cra.jpg", "en-18031.html": "hero-cra.jpg", "cra-readiness.html": "hero-cra.jpg", "payment-terminal-eu.html": "hero-payment.jpg", "medical-device.html": "hero-medical.jpg",
-         "payment.html": "hero-payment.jpg", "product-safety.html": "hero-safety.jpg", "cybersecurity-lab.html": "hero-lab-bench.jpg"}
+         "payment.html": "hero-payment.jpg", "product-safety.html": "hero-safety.jpg", "cybersecurity-lab.html": "hero-lab-bench.jpg",
+         "medical-device_v3.html": "hero-medical.jpg", "medical-iec-81001-5-1_v3.html": "hero-iec81001.jpg", "medical-iso-13485_v3.html": "hero-iso13485.jpg"}
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "安合規律檢驗有限公司", "alternateName": ["Secure Vectors Surveillance Inc.", "SVS Lab"],
        "url": SITE, "logo": ASSET + "assets/svs-logo.svg", "email": "service@securevectors.com",
        "parentOrganization": {"@type": "Organization", "name": "安律國際（Secure Vectors）", "url": "https://www.securevectors.com/zh-hant"},
