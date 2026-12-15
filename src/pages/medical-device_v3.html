@@ -1,4 +1,4 @@
-<!--{"title": "醫療器材資安檢測 v3｜IEC 81001-5-1、FDA 524B、EU MDR｜SVS Lab", "desc": "依 IEC 81001-5-1 提供醫療器材資安評估、文件檢查與獨立測試，作為 FDA 送審與 EU MDR 符合性評估的資安證據；ISO/IEC 17025 實驗室。預約資安檢測評估。", "nav": "med", "body": "c-med", "need": "醫療器材（FDA / MDR）", "contact_title": "預約資安檢測評估"}-->
+<!--{"title": "醫療器材資安檢測 v3｜FDA 510(k) 資安、SBOM、滲透測試、IEC 81001-5-1｜SVS Lab", "desc": "依 IEC 81001-5-1 提供醫療器材資安評估、文件檢查與獨立測試，作為 FDA 送審與 EU MDR 符合性評估的資安證據；ISO/IEC 17025 實驗室。預約資安檢測評估。", "nav": "med", "body": "c-med", "need": "醫療器材（FDA / MDR）", "contact_title": "預約資安檢測評估"}-->
 <style>
 .surf .card{display:flex;flex-direction:column}
 .shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -25,7 +25,23 @@
 .scope .who-does{display:block;font-size:13px;color:var(--cink);font-weight:600;margin-top:12px}
 .safety{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
 .decide{margin-top:16px;padding:16px 20px;background:var(--bg);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid #98a2b3;color:var(--mute)}
-@media(max-width:900px){.roles,.scope,.safety{grid-template-columns:1fr 1fr}.layers div{grid-template-columns:1fr}}
+.layers div{grid-template-columns:70px 230px 1fr 1fr}
+.layers .ev{font-size:14px}.layers .ev small{display:block;margin-bottom:2px}
+.layers div:first-child .ev small{color:#e6f0f0}
+.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.diff div{padding:14px 18px;background:var(--bg);box-shadow:0 0 0 1px var(--line) inset;font-size:15px}
+.map{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px;margin-top:24px;align-items:stretch}
+.map .col{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;box-shadow:0 0 0 1px var(--line) inset;background:var(--card)}
+.map .col h3{font-size:16px;margin:0 0 4px}
+.map .col.mfr{border-top:4px solid #98a2b3}.map .col.svs{border-top:4px solid var(--c);background:var(--ct)}.map .col.safe{border-top:4px solid #004f78}
+.map .it{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--card);border-radius:8px;box-shadow:0 0 0 1px var(--line) inset}
+.map .it b{display:block;font-size:15px}.map .it small{display:block;color:var(--mute);font-size:13px}
+.map .no{flex:0 0 26px;height:26px;border-radius:50%;background:#b8441a;color:#fff;font:600 13px "IBM Plex Mono",monospace;display:grid;place-items:center}
+.map .dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0}
+.map .dev span{padding:10px;text-align:center;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;font-size:14px;font-weight:600}
+.map .mwho{margin-top:auto;font-size:13px;font-weight:600;color:var(--cink)}
+.steps .sub{list-style:none;padding:0;margin:10px 0 0;font-size:13px;color:var(--mute)}.steps .sub li{counter-increment:none;padding:4px 0 4px 10px;border:0;border-left:2px solid var(--line);box-shadow:none;background:none;margin:0}.steps .sub li::before{content:none}
+@media(max-width:900px){.roles,.scope,.safety{grid-template-columns:1fr 1fr}.layers div{grid-template-columns:1fr}.map,.diff{grid-template-columns:1fr}}
 @media(max-width:560px){.roles,.scope,.safety{grid-template-columns:1fr}}
 </style>
 <section class="band cat img"><img class="bg" src="assets/img/hero-medical.jpg" alt="" fetchpriority="high">
@@ -39,7 +55,7 @@
  </div>
 </section>
 <nav class="subnav" aria-label="本頁段落"><div class="scroll">
- <a href="#who">適用對象</a><a href="#regs">最新法規</a><a href="#roles">三方分工</a><a href="#framework">三層架構</a><a href="#scope">合規範圍</a><a href="#stages">服務流程</a><a href="#surfaces">四大攻擊面</a><a href="#deliverables">交付文件</a><a href="#creds">資格證明</a><a href="#faq">常見問題</a>
+ <a href="#who">適用對象</a><a href="#regs">最新法規</a><a href="#roles">角色分工</a><a href="#framework">三層架構</a><a href="#scope">合規範圍</a><a href="#stages">服務流程</a><a href="#surfaces">四大攻擊面</a><a href="#deliverables">交付文件</a><a href="#creds">資格證明</a><a href="#faq">常見問題</a>
 </div></nav>
 
 <section class="band" id="who">
@@ -52,7 +68,7 @@
    <li><b>醫療軟體</b><br>SaMD（軟體本身就是醫療器材）、SiMD（內建在器材裡的軟體與韌體）</li>
    <li><b>配對 App 與雲端平台</b><br>手機介面、API 閘道、資料庫</li>
   </ul>
-  <p class="note" style="margin-top:14px">已經上市的器材，可以走 IEC 81001-5-1 附錄 F 的「過渡性健康軟體」路徑補齊證據。<a href="medical-iec-81001-5-1_v3.html#annex-f">了解附錄 F →</a></p>
+  <p class="note" style="margin-top:14px">已經上市的器材，可以走 IEC 81001-5-1 附錄 F 的「過渡性健康軟體」路徑補齊證據。<a href="medical-iec-81001-5-1_v3.html#annex-f" target="_blank" rel="noopener">了解附錄 F →</a></p>
  </div>
 </section>
 
@@ -72,7 +88,7 @@
 
 <section class="band" id="roles">
  <div class="wrap">
-  <p class="kicker">三方分工</p>
+  <p class="kicker">角色分工</p>
   <h2>產品的測試、審查與送件，各由誰負責？</h2>
   <div class="roles">
    <div class="card"><span class="num">製造商</span><h3>建立系統、撰寫文件、負責送件</h3><p>建立 ISO 13485 品質管理系統，把資安活動寫進設計管制；撰寫威脅模型、風險管理檔案與技術文件，向主管機關或公告機構送件。</p></div>
@@ -86,12 +102,16 @@
 <section class="band tint" id="framework">
  <div class="wrap">
   <p class="kicker">三層架構</p>
-  <h2>品質系統 × 安全開發流程 × 產品測試</h2>
-  <p style="margin-top:12px">資安不是送件前補一份報告。主管機關期待資安活動寫進品質管理系統，從設計一路運作到上市後；IEC 81001-5-1 本身也以「已建立品質管理系統」為前提。</p>
+  <h2>資安怎麼做：品質系統 × 安全開發流程 × 產品測試</h2>
+  <p style="margin-top:12px">資安不是送件前補一份報告。主管機關期待資安活動寫進品質管理系統，從設計一路運作到上市後；IEC 81001-5-1 本身也以「已建立品質管理系統」為前提。三層由下往上疊：先有系統，才有流程，最後用測試證明。</p>
   <div class="layers">
-   <div><small>第 3 層</small><b>產品資安測試</b><span>滲透測試、弱點評估、SBOM、韌體分析，證明控制措施有效。SVS 執行並出具報告。</span></div>
-   <div><small>第 2 層</small><b>IEC 81001-5-1 安全開發流程</b><span>威脅建模、資安需求、安全編碼、資安測試、弱點管理與修補。製造商執行，SVS 評估差距。<a href="medical-iec-81001-5-1_v3.html">IEC 81001-5-1 說明 →</a></span></div>
-   <div><small>第 1 層</small><b>ISO 13485 品質管理系統</b><span>文件管制、設計管制、供應商管理、矯正預防、上市後回饋，承載所有資安紀錄。製造商建立，驗證由公告機構執行。<a href="medical-iso-13485_v3.html">ISO 13485 說明 →</a></span></div>
+   <div><small>第 1 層</small><b>ISO 13485 品質管理系統</b><span>文件管制、設計管制、供應商管理、矯正預防、上市後回饋，承載所有資安紀錄。<br>製造商建立，驗證由公告機構執行。<a href="medical-iso-13485_v3.html" target="_blank" rel="noopener">ISO 13485 說明 →</a></span><span class="ev"><small>審查時會看</small>品質手冊與程序書、設計管制紀錄、CAPA 紀錄；ISO 13485 證書或 FDA 查廠結果</span></div>
+   <div><small>第 2 層</small><b>IEC 81001-5-1 安全開發流程</b><span>威脅建模、資安需求、安全編碼、資安測試、弱點管理與修補。<br>製造商執行，SVS 檢查差距。<a href="medical-iec-81001-5-1_v3.html" target="_blank" rel="noopener">IEC 81001-5-1 說明 →</a></span><span class="ev"><small>審查時會看</small>威脅模型、資安風險評估、SBOM、弱點管理與揭露程序</span></div>
+   <div><small>第 3 層</small><b>產品資安測試</b><span>滲透測試、弱點評估、SBOM 與韌體分析，證明控制措施真的有效。<br>SVS 執行並出具報告。<a href="#stages">服務流程 →</a></span><span class="ev"><small>審查時會看</small>獨立第三方測試報告、修補後複測報告、資安追溯矩陣</span></div>
+  </div>
+  <div class="diff">
+   <div><b>三層架構回答「資安怎麼做」：</b>從品質系統到測試證據，一層接一層。</div>
+   <div><b>下一段合規範圍回答「一台器材要過哪些關」：</b>資安只是其中一塊，還有品質、風險、安規與個資。</div>
   </div>
  </div>
 </section>
@@ -100,23 +120,27 @@
  <div class="wrap">
   <p class="kicker">合規範圍</p>
   <h2>一台連網醫療器材，要過哪些關？</h2>
-  <p style="margin-top:12px">資安只是其中一塊。從品質系統、資安到電氣安全，各有對應的標準與負責單位。</p>
-  <div class="scope">
-   <div class="card"><h3>系統與流程</h3><ul>
-    <li>ISO 13485 品質管理<small>所有紀錄的基礎</small></li>
-    <li>ISO 14971 風險管理<small>評估對病人安全的影響</small></li>
-    <li>IEC 62304 軟體生命週期<small>醫療軟體的開發與維護</small></li>
-   </ul><span class="who-does">製造商建立 → <a href="medical-iso-13485_v3.html">ISO 13485 說明</a></span></div>
-   <div class="card accent"><h3>資安與個資</h3><ul>
-    <li>IEC 81001-5-1 醫療資安<small>器材、App、網站與雲端</small></li>
-    <li>GDPR 特種個資<small>健康資料存放在資料庫與雲端</small></li>
-   </ul><span class="who-does">SVS 評估與測試 → <a href="#stages">服務流程</a></span></div>
-   <div class="card"><h3>安規</h3><ul>
-    <li>IEC 60601-1 電氣安全<small>漏電、過熱、電池、絕緣</small></li>
-    <li>IEC 60601-1-2 電磁相容<small>EMI、EMS、RF 抗擾</small></li>
-    <li>RED 2014/53/EU 無線<small>Bluetooth、Wi-Fi、LTE</small></li>
-    <li>IEC 62366-1 可用性<small>高齡使用者、誤操作、App 操作流程</small></li>
-   </ul><span class="who-does">由 Applus+ Laboratories 實驗室網絡提供 → <a href="https://securevectorlab.webflow.io/zh-hant/product-safety">安規服務</a></span></div>
+  <p style="margin-top:12px">以一台連網血壓計為例：器材本身、配對的 App、網站與資料庫都在審查範圍內。資安只是其中一塊，品質、風險、安規與個資也各有對應的標準與負責單位。</p>
+  <div class="map">
+   <div class="col mfr"><h3>系統與流程</h3>
+    <div class="it"><span class="no">0</span><div><b>ISO 13485 品質管理</b><small>所有紀錄的基礎</small></div></div>
+    <div class="it"><span class="no">4</span><div><b>ISO 14971 風險管理</b><small>評估對病人安全的影響</small></div></div>
+    <div class="it"><span class="no">5</span><div><b>IEC 62304 軟體生命週期</b><small>醫療軟體的開發與維護</small></div></div>
+    <span class="mwho">製造商建立 → <a href="medical-iso-13485_v3.html" target="_blank" rel="noopener">ISO 13485 說明</a></span>
+   </div>
+   <div class="col svs"><h3>連網醫療器材：資安與個資</h3>
+    <div class="dev"><span>器材本體</span><span>配對 App</span><span>網站／API</span><span>雲端資料庫</span></div>
+    <div class="it"><span class="no">6</span><div><b>IEC 81001-5-1 醫療資安</b><small>器材、App、網站與雲端的開發流程與測試</small></div></div>
+    <div class="it"><span class="no">8</span><div><b>GDPR 特種個資</b><small>健康資料存放在資料庫與雲端</small></div></div>
+    <span class="mwho">SVS 評估與測試 → <a href="#stages">服務流程</a></span>
+   </div>
+   <div class="col safe"><h3>安規</h3>
+    <div class="it"><span class="no">1</span><div><b>IEC 60601-1 電氣安全</b><small>漏電、過熱、電池、絕緣</small></div></div>
+    <div class="it"><span class="no">2</span><div><b>IEC 60601-1-2 電磁相容</b><small>EMI、EMS、RF 抗擾</small></div></div>
+    <div class="it"><span class="no">3</span><div><b>RED 2014/53/EU 無線</b><small>Bluetooth、Wi-Fi、LTE</small></div></div>
+    <div class="it"><span class="no">7</span><div><b>IEC 62366-1 可用性</b><small>高齡使用者、誤操作、App 操作流程</small></div></div>
+    <span class="mwho">由 Applus+ Laboratories 實驗室網絡提供 → <a href="https://securevectorlab.webflow.io/zh-hant/product-safety">安規服務</a></span>
+   </div>
   </div>
  </div>
 </section>
@@ -125,14 +149,14 @@
  <div class="wrap">
   <p class="kicker">服務流程</p>
   <h2>四個步驟，從風險分析到上市後</h2>
-  <p style="margin-top:12px">每個步驟都標出交付物與出具單位。完整的條款對照，請見 <a href="medical-iec-81001-5-1_v3.html#stages7">IEC 81001-5-1 七階段對照表</a>。</p>
+  <p style="margin-top:12px">每個步驟都標出交付物與出具單位。四個步驟展開後是七個階段，與 IEC 81001-5-1 的條款對照請見 <a href="medical-iec-81001-5-1_v3.html#process" target="_blank" rel="noopener">IEC 81001-5-1 說明：服務流程對應</a>。</p>
   <ol class="steps" style="margin-top:22px">
-   <li><h3>風險分析</h3><p>檢查威脅模型與資安風險評估，對照 ISO 14971 風險檔案，確認威脅、危害與控制措施是否串得起來。</p><span class="who-does">製造商撰寫｜SVS 出具檢查意見</span></li>
-   <li><h3>差距分析</h3><p>對照 IEC 81001-5-1 與 MDCG 2019-16，列出品質系統裡還缺的資安程序，例如 SBOM 政策與弱點揭露程序。</p><span class="who-does">SVS 出具差距分析報告（不是證書）</span></li>
-   <li><h3>評估與測試</h3><p>滲透測試、弱點評估、韌體與 SBOM 分析，涵蓋四大攻擊面；修補後複測未通過項目。</p><span class="who-does">SVS 執行並出具測試報告（ISO/IEC 17025）</span></li>
-   <li><h3>法規與上市後支援</h3><p>測試證據依 FDA、MDR、NMPA 的格式對照；上市後弱點監控、SBOM 更新掃描與複測。</p><span class="who-does">製造商送件｜SVS 提供測試證據與複測</span></li>
+   <li><h3>風險分析</h3><p>檢查威脅模型與資安風險評估，對照 ISO 14971 風險檔案，確認威脅、危害與控制措施是否串得起來。</p><span class="who-does">製造商撰寫｜SVS 出具檢查意見</span><ul class="sub"><li>階段 1　威脅模型與風險檢查</li></ul></li>
+   <li><h3>差距分析</h3><p>對照 IEC 81001-5-1 與 MDCG 2019-16，列出品質系統裡還缺的資安程序，例如 SBOM 政策與弱點揭露程序。</p><span class="who-does">SVS 出具差距分析報告（不是證書）</span><ul class="sub"><li>階段 2　差距分析</li><li>階段 3　安全開發檢查</li></ul></li>
+   <li><h3>評估與測試</h3><p>滲透測試、弱點評估、韌體與 SBOM 分析，涵蓋四大攻擊面；修補後複測未通過項目。</p><span class="who-does">SVS 執行並出具測試報告（ISO/IEC 17025）</span><ul class="sub"><li>階段 4　技術性安全測試</li></ul></li>
+   <li><h3>法規與上市後支援</h3><p>測試證據依 FDA、MDR、NMPA 的格式對照；上市後弱點監控、SBOM 更新掃描與複測。</p><span class="who-does">製造商送件｜SVS 提供測試證據與複測</span><ul class="sub"><li>階段 5　測試報告與文件格式對照</li><li>階段 6　上市後監控</li></ul></li>
   </ol>
-  <div class="decide"><b>審查與決定不在 SVS 的服務範圍：</b>CE 證書、ISO 13485 證書由公告機構 Notice（NB 2764／NB 3121）核發；FDA、NMPA、TFDA 由各主管機關審查。</div>
+  <div class="decide"><b>階段 7　審查與決定，不在 SVS 的服務範圍：</b>CE 證書、ISO 13485 證書由公告機構 Notice（NB 2764／NB 3121）核發；FDA、NMPA、TFDA 由各主管機關審查。</div>
   <p class="note" style="margin-top:14px">實際測試範圍以最新公告之認可範圍為準。</p>
  </div>
 </section>
@@ -182,8 +206,9 @@
   <p class="kicker">常見問題</p>
   <h2>醫療器材資安常見問題</h2>
   <details><summary>FDA、EU MDR、NMPA 需要各自做資安測試嗎？</summary><p>不一定。同一套測試可以延伸對應多個市場，重疊的項目不必重做；但各市場的文件格式不同，報告仍要依各自要求編排。</p></details>
-  <details><summary>IEC 81001-5-1 是什麼？我需要它嗎？</summary><p>它規範健康軟體在產品生命週期中該做哪些資安活動。它不取代 IEC 62304，而是把資安活動嵌進現有開發流程，並與 ISO 14971 風險管理連結。<a href="medical-iec-81001-5-1_v3.html">完整說明 →</a></p></details>
+  <details><summary>IEC 81001-5-1 是什麼？我需要它嗎？</summary><p>它規範健康軟體在產品生命週期中該做哪些資安活動。它不取代 IEC 62304，而是把資安活動嵌進現有開發流程，並與 ISO 14971 風險管理連結。<a href="medical-iec-81001-5-1_v3.html" target="_blank" rel="noopener">完整說明 →</a></p></details>
   <details><summary>ISO 13485 和 IEC 81001-5-1 要先做哪個？</summary><p>先有 ISO 13485 品質系統，再把 81001-5-1 的資安程序寫進去。最省事的做法，是在第一次 ISO 13485 稽核前就納入資安程序，避免取證後再改版。</p></details>
+  <details><summary>零件更新或出現新弱點時，哪些測試要重做？</summary><p>如果 SBOM 裡的每個元件都對應到威脅、資安需求與測試項目，元件改版或出現新的 CVE 時，就能直接找出要重新評估的項目和要補的測試，不必整份重做。我們可以只複測受影響的項目。</p></details>
   <details><summary>SVS 可以發 ISO 13485 或 IEC 81001-5-1 證書嗎？</summary><p>不行。SVS 是測試實驗室，提供評估與測試報告。ISO 13485 驗證與 MDR 符合性評估由公告機構獨立執行。</p></details>
   <details><summary>MDR 資安需要公告機構嗎？</summary><p>若器材類別的 CE 標示需要公告機構，技術文件（含資安內容）會由公告機構審查。我們的測試報告可納入技術文件，作為第三方測試證據。</p></details>
   <details><summary>送件缺少 SBOM 會怎樣？</summary><p>FDA 可能據此作出拒收（refuse-to-accept）決定；MDR 審查發現的缺口會轉為不符合事項（NCR），拖延進度。</p></details>
