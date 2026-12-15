@@ -79,6 +79,12 @@ def seo_block(name, meta, body):
     out.append('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     return "\n".join(out)
 
+# 醫療器材 v3 試作頁專用的下拉選單（只套用在檔名含 _v3 的頁面，不影響其他頁）
+MED_V3 = ('<div class="c-med"><a href="medical-device_v3.html" data-nav="med">醫療器材</a>\n'
+          '    <div class="drop"><a href="medical-device_v3.html#regs">FDA §524B</a><a href="medical-device_v3.html#regs">EU MDR（NB 3121／NB 2764）</a>'
+          '<a href="medical-iso-13485_v3.html">ISO 13485 品質系統與資安</a><a href="medical-iec-81001-5-1_v3.html">IEC 81001-5-1 醫療軟體資安</a>'
+          '<a href="medical-device_v3.html#surfaces">技術檢測服務</a><a href="medical-device_v3.html#stages">服務流程</a></div></div>')
+
 index = []
 sitemap = {}
 for page in sorted((root / "src" / "pages").glob("*.html")):
@@ -86,11 +92,15 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     meta_line, body = raw.split("\n", 1)
     meta = json.loads(re.search(r"<!--(.*)-->", meta_line).group(1))
     nav = meta.get("nav", "")
-    h = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else header
+    hdr = re.sub(r'<div class="c-med">.*?</div></div>', lambda m: MED_V3, header, count=1, flags=re.S) if "_v3" in page.name else header
+    h = hdr.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else hdr
     body = body.replace("{{contact}}", contact.replace("{{need}}", meta.get("need", "")))
     out = HEAD.format(title=meta["title"], desc=meta.get("desc", ""), body=meta.get("body", ""), seo=seo_block(page.name, meta, body)) + h + body + footer
     (root / page.name).write_text(newtab(out), encoding="utf-8")
     print("built", page.name)
+
+    if "_v3" in page.name:  # v3 試作頁不進站內搜尋與架構圖，避免影響現行頁面
+        continue
 
     # 搜尋索引：每個有 id 的 section 一筆，標題取該段的 h1/h2
     page_title = meta["title"].split("｜")[0]

@@ -1,0 +1,114 @@
+<!--{"title": "ISO 13485 與醫療器材資安 v3｜品質系統、驗證分工、資安條款｜SVS Lab", "desc": "ISO 13485 是醫療器材品質管理系統標準，也是資安紀錄的基礎。說明各市場怎麼看待 ISO 13485、資安程序該放在哪些條款，以及驗證與測試的分工。", "nav": "med", "body": "c-med", "need": "醫療器材（FDA / MDR）"}-->
+<style>
+.mk td:first-child,.cmap td:first-child{font-weight:600;white-space:nowrap}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.split .card ul{margin:10px 0 0;padding-left:18px}.split .card li{margin-bottom:6px}
+.split .card.no{background:var(--bg);box-shadow:0 0 0 1px var(--line) inset}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band cat img"><img class="bg" src="assets/img/hero-medical.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">首頁</a> › <a href="medical-device_v3.html">醫療器材</a> › ISO 13485</p>
+  <p class="kicker">ISO 13485:2016 · 醫療器材品質管理系統</p>
+  <h1>ISO 13485：<br>醫療器材資安紀錄的基礎</h1>
+  <p class="lead">ISO 13485 驗證的是公司的品質管理系統，不是單一產品。主管機關期待資安活動寫進這套系統，從設計管制一路運作到上市後的矯正預防。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約資安檢測評估</a><a class="btn ghost" href="#roles">誰負責驗證？</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="本頁段落"><div class="scroll">
+ <a href="#what">是什麼</a><a href="#markets">各市場要求</a><a href="#security">資安放在哪裡</a><a href="#roles">驗證與測試分工</a><a href="#faq">常見問題</a>
+</div></nav>
+
+<section class="band" id="what">
+ <div class="wrap">
+  <p class="kicker">是什麼</p>
+  <h2>一套管理整個產品生命週期的品質系統</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><h3>管什麼</h3><p>文件管制、設計與開發管制、供應商管理、生產與追溯、客訴處理、矯正預防（CAPA）。產品的每份紀錄都放在這套系統裡。</p></div>
+   <div class="card accent"><h3>跟資安的關係</h3><p>IEC 81001-5-1 以「已有品質管理系統」為前提。資安程序不另起爐灶，而是寫進 ISO 13485 的既有流程。<a href="medical-iec-81001-5-1_v3.html">IEC 81001-5-1 說明 →</a></p></div>
+   <div class="card accent"><h3>版本</h3><p>現行版本是 ISO 13485:2016，2025 年經複審確認維持不變，預計沿用到 2030 年前後。現在依它建立系統，不會白做。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="markets">
+ <div class="wrap">
+  <p class="kicker">各市場要求</p>
+  <h2>同一套品質系統，各市場的檢查方式不同</h2>
+  <div class="scroll" style="margin-top:20px">
+   <table class="mk">
+    <thead><tr><th>市場</th><th>怎麼要求</th><th>由誰查核</th></tr></thead>
+    <tbody>
+     <tr><td>歐盟 MDR</td><td>EN ISO 13485:2016/A11:2021 為調和標準，符合即可推定符合 MDR 的品質系統要求</td><td>公告機構在符合性評估（Annex IX）中稽核品質系統</td></tr>
+     <tr><td>美國 FDA</td><td>品質管理系統法規（QMSR）自 2026 年 2 月 2 日生效，以引用方式納入 ISO 13485:2016</td><td>FDA 查廠；FDA 不核發 ISO 13485 證書</td></tr>
+     <tr><td>台灣 TFDA</td><td>依「醫療器材品質管理系統準則」（2021 年 4 月發布）申請 QMS 核准</td><td>TFDA</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <span class="todo">請確認：台灣品質管理系統準則與 ISO 13485 的條文對應、TFDA 是否接受 MDSAP 報告，上線前再補。</span>
+ </div>
+</section>
+
+<section class="band" id="security">
+ <div class="wrap">
+  <p class="kicker">資安放在哪裡</p>
+  <h2>資安程序寫進 ISO 13485 的哪些條款</h2>
+  <div class="scroll" style="margin-top:20px">
+   <table class="cmap">
+    <thead><tr><th>ISO 13485 條款</th><th>要放進去的資安活動</th><th>IEC 81001-5-1</th></tr></thead>
+    <tbody>
+     <tr><td>4.2 文件管制</td><td>資安程序、資安紀錄與醫療器材檔案的管理</td><td>4.1</td></tr>
+     <tr><td>7.1 產品實現規劃</td><td>資安風險管理計畫，與 ISO 14971 風險管理連結</td><td>4.2、第 7 章</td></tr>
+     <tr><td>7.3 設計與開發</td><td>威脅模型、資安需求、安全架構、資安驗證與滲透測試</td><td>第 5 章、第 7 章</td></tr>
+     <tr><td>7.4 採購</td><td>第三方元件與 SBOM 管理、供應商資安要求</td><td>4.1.5、4.3</td></tr>
+     <tr><td>8.2.1 回饋</td><td>上市後弱點監控與通報接收</td><td>第 9 章</td></tr>
+     <tr><td>8.5 矯正預防</td><td>弱點修補、更新發布與協同揭露</td><td>第 6 章、第 9 章</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:12px">本對照是 SVS 依兩份標準的結構所做的專業解讀，不是官方對照表。最省事的做法，是在第一次 ISO 13485 稽核前就把資安程序納入系統範圍，避免取證後再改版。</p>
+ </div>
+</section>
+
+<section class="band tint" id="roles">
+ <div class="wrap">
+  <p class="kicker">驗證與測試分工</p>
+  <h2>驗證由公告機構執行，SVS 負責測試</h2>
+  <div class="split">
+   <div class="card accent"><h3>SVS 提供</h3><ul>
+    <li>資安程序的差距分析：對照 IEC 81001-5-1，列出品質系統裡還缺的資安程序</li>
+    <li>文件檢查：威脅模型、SBOM、資安追溯矩陣</li>
+    <li>獨立資安測試報告（ISO/IEC 17025），作為設計驗證的證據</li>
+   </ul></div>
+   <div class="card no"><h3>SVS 不提供</h3><ul>
+    <li>ISO 13485 驗證與發證</li>
+    <li>代寫品質手冊或程序書</li>
+    <li>保證驗證或審查結果</li>
+   </ul></div>
+  </div>
+  <p style="margin-top:18px">ISO 13485 驗證由 Applus+ 旗下的 Notice 執行。Notice 依 ISO/IEC 17021-1 取得認可，也是 EU MDR 指定公告機構（NB 2764、NB 3121），依其公正性規定獨立做出驗證決定。</p>
+  <span class="todo">請向 Applus+ 確認：客戶接受過 SVS 的差距分析或培訓後，再找 Notice 驗證是否有間隔期或其他限制；ISO 13485 證書由哪一個法人出具。</span>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">常見問題</p>
+  <h2>ISO 13485 常見問題</h2>
+  <details><summary>拿到 ISO 13485 證書，產品就能上市嗎？</summary><p>不能。證書證明的是公司的品質系統，產品還要依各國法規登記或取得許可，例如 FDA 上市前送審、歐盟 CE 標示、TFDA 查驗登記。</p></details>
+  <details><summary>已經有 ISO 9001，還需要 ISO 13485 嗎？</summary><p>需要。ISO 13485 架構與 ISO 9001 相近，但多了醫療器材特有的要求，例如風險管理、追溯、滅菌與上市後監督。既有的 ISO 9001 文件可以作為起點。</p></details>
+  <details><summary>SVS 可以幫我們拿 ISO 13485 證書嗎？</summary><p>SVS 不發證，也不代寫品質系統文件。我們提供資安程序的差距分析與獨立測試；驗證由公告機構獨立執行。</p></details>
+  <details><summary>沒有 ISO 13485，可以先做資安測試嗎？</summary><p>可以。產品測試可以先做，結果之後放進品質系統的設計驗證紀錄。但送審時，主管機關會檢查資安活動是否有品質系統支撐。</p></details>
+ </div>
+</section>
+
+<section class="band alt" id="posts">
+ <div class="wrap">
+  <p class="kicker">延伸閱讀</p>
+  <div class="grid3" style="margin-top:12px">
+   <a class="post" href="https://www.securevectors.com/zh-hant/news/understanding-the-iso-13485-medical-device-quality-management-system-in-one-article"><div class="pic">ISO 13485</div><div class="meta"><small>2026 年 5 月 11 日 · <span class="ext">安律國際網站 ↗</span></small><h3>一篇看懂 ISO 13485 醫療器材品質管理系統</h3></div></a>
+  </div>
+  <p style="margin-top:18px"><a href="medical-device_v3.html">← 回到醫療器材</a>　<a href="medical-iec-81001-5-1_v3.html">IEC 81001-5-1 說明 →</a></p>
+ </div>
+</section>
+{{contact}}

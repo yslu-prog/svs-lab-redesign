@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab</title>
+<meta name="description" content="IEC 81001-5-1 規範健康軟體在產品生命週期中的資安活動。第 4 到 9 章白話說明、美日歐台的採用情況、與 ISO 13485 的條款對照，以及已上市器材的附錄 F 路徑。">
+<link rel="icon" href="assets/svs-logo.svg">
+<link rel="canonical" href="https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SVS Lab 安合規律">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3">
+<meta property="og:title" content="IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab">
+<meta property="og:description" content="IEC 81001-5-1 規範健康軟體在產品生命週期中的資安活動。第 4 到 9 章白話說明、美日歐台的採用情況、與 ISO 13485 的條款對照，以及已上市器材的附錄 F 路徑。">
+<meta property="og:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-server.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab">
+<meta name="twitter:description" content="IEC 81001-5-1 規範健康軟體在產品生命週期中的資安活動。第 4 到 9 章白話說明、美日歐台的採用情況、與 ISO 13485 的條款對照，以及已上市器材的附錄 F 路徑。">
+<meta name="twitter:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-server.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3", "url": "https://securevectorlab.com/zh-hant/medical-iec-81001-5-1_v3", "name": "IEC 81001-5-1 醫療資安標準說明 v3｜條款、各國地位、七階段對照｜SVS Lab", "publisher": {"@id": "https://securevectorlab.com/zh-hant#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "IEC 81001-5-1 跟 IEC 62304 有什麼不同？", "acceptedAnswer": {"@type": "Answer", "text": "IEC 62304 管醫療軟體的開發與維護流程，81001-5-1 在同樣的流程上加入資安活動。81001-5-1 不要求一定要先符合 62304，但章節順序相同，兩者很容易一起運作。"}}, {"@type": "Question", "name": "做了 IEC 81001-5-1，FDA 送件就沒問題了嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不夠。FDA 認可這份標準，但 §524B 還要求 SBOM、弱點監控與修補計畫等具體內容，送件文件要逐項對應。"}}, {"@type": "Question", "name": "可以取得 IEC 81001-5-1 證書嗎？", "acceptedAnswer": {"@type": "Answer", "text": "市場上有驗證機構透過 IECEE CB 制度提供這份標準的驗證。SVS 是測試實驗室，提供評估與測試報告，不發證。"}}, {"@type": "Question", "name": "台灣送件一定要做 IEC 81001-5-1 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "TFDA 現行指引沒有引用它。但如果產品同時要送美國、歐盟或日本，用 81001-5-1 建立流程可以一次滿足多個市場的期待。"}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=7b16a1db">
+</head>
+<body class="c-med">
+<div class="proto">試作版（不對外）：內容取自現有 securevectorlab.com，依新架構重新歸類。黃色框為待確認事項。<a href="sitemap.html">網站架構圖 →</a></div>
+<header class="top">
+ <div class="bar">
+  <a class="logos" href="index.html" aria-label="SVS Lab 首頁"><img src="assets/svs-logo.svg" alt="Secure Vectors Surveillance 安合規律檢驗"><i aria-hidden="true"></i><img class="ap" src="assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
+  <nav class="main" aria-label="主選單">
+   <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">資安實驗室</a>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">韌體與嵌入式系統</a><a href="cybersecurity-lab.html#t2">SBOM 與供應鏈安全</a><a href="cybersecurity-lab.html#t3">滲透測試</a><a href="cybersecurity-lab.html#t4">弱點掃描</a><a href="cybersecurity-lab.html#t5">源碼檢測</a><a href="cybersecurity-lab.html#stages3">服務三大階段</a></div></div>
+   <div class="c-cra"><a href="eu-cra.html" data-nav="cra">EU CRA</a>
+    <div class="drop"><a href="eu-cra.html">CRA 要準備什麼？</a><a href="eu-cra.html#check">CRA 範圍界定與分類</a><a href="cra-readiness.html">CRA 差距分析 ↗</a><a href="payment-terminal-eu.html">刷卡機：RED（EN 18031-3）與 CRA ↗</a><a href="en-18031.html">RED（EN 18031）自我盤點 ↗</a><a href="https://securevectorlab.com/zh-hant/news/en-18031-for-dummies" target="_blank" rel="noopener">RED（EN 18031）入門指南及檢測項目 ↗</a></div></div>
+   <div class="c-med"><a href="medical-device_v3.html" data-nav="med" aria-current="page">醫療器材</a>
+    <div class="drop"><a href="medical-device_v3.html#regs">FDA §524B</a><a href="medical-device_v3.html#regs">EU MDR（NB 3121／NB 2764）</a><a href="medical-iso-13485_v3.html">ISO 13485 品質系統與資安</a><a href="medical-iec-81001-5-1_v3.html">IEC 81001-5-1 醫療軟體資安</a><a href="medical-device_v3.html#surfaces">技術檢測服務</a><a href="medical-device_v3.html#stages">服務流程</a></div></div>
+   <div class="c-pay"><a href="payment.html" data-nav="pay">支付</a>
+    <div class="drop"><a href="payment.html#svc">EMV Level 1–3</a><a href="payment.html#svc">PCI PTS、MPoC 等</a><a href="https://www.securevectors.com/zh-hant/pci-dss" target="_blank" rel="noopener">PCI DSS ↗</a><a href="https://www.securevectors.com/zh-hant/pci-asv-buy-online" target="_blank" rel="noopener">PCI ASV ↗</a></div></div>
+   <div class="c-safe"><a href="product-safety.html" data-nav="safe">安規</a>
+    <div class="drop"><a href="product-safety.html#svc">電氣安全（IEC）</a><a href="product-safety.html#svc">EMC 電磁相容</a><a href="product-safety.html#svc">無線與行動網路</a><a href="product-safety.html#regs">各國市場准入</a><p>由 Applus+ Laboratories 實驗室網絡提供</p></div></div>
+   <div><a href="insights.html" data-nav="ins">新聞與培訓</a>
+    <div class="drop"><a href="insights.html#media">媒體報導</a><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a></div></div>
+   <div><a href="about.html" data-nav="about">關於我們</a>
+    <div class="drop"><a href="about.html#alliance">三方分工</a><a href="about.html#why">業界優勢</a><a href="about.html#cases">檢測實績</a><a href="about.html#creds">認證與資格</a></div></div>
+  </nav>
+  <div class="tools"><button class="search-btn" type="button" aria-label="站內搜尋" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="#">EN / 繁中</a><a class="btn" href="#contact">索取報價</a></div>
+  <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
+ </div>
+<div class="search-panel" hidden>
+  <div class="search-inner">
+   <label class="sr" for="site-q">站內搜尋</label>
+   <input id="site-q" type="search" placeholder="搜尋服務、標準或文章，例如：EN 18031、SBOM、PCI" autocomplete="off">
+   <ul class="search-results" aria-live="polite"></ul>
+  </div>
+ </div>
+</header>
+<style>
+.cl6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.cl6 .card h3{margin-top:4px}
+.title-en{font-size:14px;color:#d3e2e8;margin-top:10px}
+.mk td:first-child,.s7 td:first-child{font-weight:600;white-space:nowrap}
+.s7 td:nth-child(2){white-space:nowrap}
+.s7 tr.off td{color:var(--mute)}
+ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:900px){.cl6{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cl6{grid-template-columns:1fr}ul.docs{columns:1}}
+</style>
+<section class="band cat img"><img class="bg" src="assets/img/hero-medical.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">首頁</a> › <a href="medical-device_v3.html">醫療器材</a> › IEC 81001-5-1</p>
+  <p class="kicker">IEC 81001-5-1:2021（第 1 版）</p>
+  <h1>IEC 81001-5-1：<br>健康軟體在產品生命週期中的資安活動</h1>
+  <p class="lead">這份標準規範的是「怎麼開發與維護」健康軟體，讓資安從設計一路做到上市後，而不是送件前補一次測試。日本已把它當作主要的符合方式，FDA 列為認可標準，歐盟視為最新技術水準。</p>
+  <p class="title-en">英文全名：Health software and health IT systems safety, effectiveness and security – Part 5-1: Security – Activities in the product life cycle</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">預約資安檢測評估</a><a class="btn ghost" href="#stages7">查看七階段對照</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="本頁段落"><div class="scroll">
+ <a href="#what">標準是什麼</a><a href="#clauses">第 4–9 章</a><a href="#markets">各市場地位</a><a href="#stages7">七階段對照</a><a href="#docs">典型文件</a><a href="#annex-f">已上市器材</a><a href="#faq">常見問題</a>
+</div></nav>
+
+<section class="band" id="what">
+ <div class="wrap">
+  <p class="kicker">標準是什麼</p>
+  <h2>一份「流程」標準，放進既有的品質系統裡</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><h3>流程要求從哪裡來</h3><p>流程要求源自工控資安標準 IEC 62443-4-1，再依健康軟體的需要調整；章節順序跟醫療軟體標準 IEC 62304 一致，開發團隊讀起來不陌生。</p></div>
+   <div class="card accent"><h3>前提是已有品質系統</h3><p>第 4 章要求組織有品質管理系統與風險管理系統。醫療器材廠實務上就是 ISO 13485 加上 ISO 14971，資安程序寫進去，而不是另起一套。<a href="medical-iso-13485_v3.html">ISO 13485 說明 →</a></p></div>
+   <div class="card accent"><h3>適用範圍</h3><p>所有健康軟體：獨立的醫療軟體（SaMD）、器材裡的軟體與韌體（SiMD），以及搭配的 App 與雲端服務。</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">版本：IEC 81001-5-1:2021 第 1 版；IEC 在 2025 年發布解釋單 ISH1，釐清第三方元件分類與弱點嚴重度評分。第 2 版已開始起草，發布後將取代第 1 版。台灣目前沒有官方中文譯名，本頁中文標題為說明用。</p>
+ </div>
+</section>
+
+<section class="band alt" id="clauses">
+ <div class="wrap">
+  <p class="kicker">第 4–9 章</p>
+  <h2>標準要求製造商做哪些事</h2>
+  <div class="cl6">
+   <div class="card"><span class="num">第 4 章</span><h3>一般要求</h3><p>品質管理、資安風險管理，以及第三方元件（SOUP）的分類與管理。</p></div>
+   <div class="card"><span class="num">第 5 章</span><h3>軟體開發</h3><p>資安需求、縱深防禦架構、安全編碼、實作檢查與資安測試，包含 5.7.4 滲透測試、5.7.5 測試者與開發者的利益衝突管理。</p></div>
+   <div class="card"><span class="num">第 6 章</span><h3>軟體維護</h3><p>上市後的更新與修補，同樣要經過資安評估與驗證。</p></div>
+   <div class="card"><span class="num">第 7 章</span><h3>資安風險管理</h3><p>建立威脅模型（附錄 C 介紹 STRIDE 等方法）、評估與控制資安風險，並與 ISO 14971 的病人安全風險連結。</p></div>
+   <div class="card"><span class="num">第 8 章</span><h3>組態管理</h3><p>版本、元件與 SBOM 要一致，任何變更都可追溯。</p></div>
+   <div class="card"><span class="num">第 9 章</span><h3>問題解決</h3><p>接收弱點通報、分析、修補，並與研究人員及使用者協同揭露（CVD）。</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">5.7.5 要求資安測試由與開發者保持獨立的人員執行，這也是第三方實驗室測試報告的價值所在。</p>
+ </div>
+</section>
+
+<section class="band" id="markets">
+ <div class="wrap">
+  <p class="kicker">各市場地位</p>
+  <h2>各國怎麼看待 IEC 81001-5-1</h2>
+  <div class="scroll" style="margin-top:20px">
+   <table class="mk">
+    <thead><tr><th>市場</th><th>地位</th><th>對送件的意義</th></tr></thead>
+    <tbody>
+     <tr><td>日本</td><td>2024 年 4 月起全面適用；以 JIS T 81001-5-1 為主要符合方式</td><td>二、三級器材申請要附上符合證據</td></tr>
+     <tr><td>美國 FDA</td><td>FDA 認可的共識標準</td><td>可作為安全產品開發框架（SPDF）的證據，但單靠它不足以滿足 §524B</td></tr>
+     <tr><td>歐盟 MDR</td><td>視為最新技術水準，尚未列為調和標準；歐盟要求的採納期限為 2028 年 5 月 27 日</td><td>可作為技術文件的佐證，但不會自動推定符合</td></tr>
+     <tr><td>台灣 TFDA</td><td>2019 年網路安全指引未引用</td><td>指引參考 UL 2900、AAMI TIR57 等；同時要送其他市場時，以 81001-5-1 建立流程最省事</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:12px">資料整理至 2026 年 12 月，以各主管機關最新公告為準。</p>
+  <span class="todo">上線前請再查證：FDA 認可編號（13-122）、歐盟最新一次調和標準修訂決定是否已列入、TFDA 指引是否更新。</span>
+ </div>
+</section>
+
+<section class="band tint" id="stages7">
+ <div class="wrap">
+  <p class="kicker">七階段對照</p>
+  <h2>服務七階段 × 標準條款 × 交付物</h2>
+  <p style="margin-top:12px">醫療器材主頁的「四個步驟」展開後就是下面七個階段，順序相同：風險分析 → 差距分析 → 評估與測試 → 法規與上市後支援，最後由公告機構或主管機關審查。每一列標出對應的條款、交付物，以及文件由誰出具。</p>
+  <div class="scroll" style="margin-top:20px">
+   <table class="s7">
+    <thead><tr><th>階段</th><th>屬於主頁哪一步</th><th>IEC 81001-5-1</th><th>ISO 13485 *</th><th>交付物</th><th>出具／決定</th></tr></thead>
+    <tbody>
+     <tr><td>1 威脅模型與風險檢查</td><td>風險分析</td><td>4.2、第 7 章、附錄 C</td><td>7.1、7.3.3</td><td>威脅模型與資安風險評估的檢查意見；與 ISO 14971 風險檔案的追溯檢查</td><td>製造商撰寫；SVS 出具檢查意見</td></tr>
+     <tr><td>2 差距分析</td><td>差距分析</td><td>4.1、4.3；舊產品看附錄 F</td><td>4.2、7.3、7.4、8.5</td><td>差距分析報告：品質系統裡還缺的資安程序（資安 SOP、SBOM 政策、弱點揭露程序）</td><td>SVS 出具（不是證書）</td></tr>
+     <tr><td>3 安全開發檢查</td><td>差距分析</td><td>5.1–5.5</td><td>7.3.2–7.3.5、7.4</td><td>源碼與韌體檢查意見、SBOM 分析報告</td><td>製造商開發；SVS 出具檢查意見</td></tr>
+     <tr><td>4 技術性安全測試</td><td>評估與測試</td><td>5.6、5.7.1–5.7.5</td><td>7.3.6</td><td>滲透測試、弱點評估、韌體與 SBOM 分析報告；修補後複測報告</td><td>SVS 執行並出具（ISO/IEC 17025）</td></tr>
+     <tr><td>5 測試報告與文件格式對照</td><td>法規與上市後支援</td><td>5.8、附錄 E</td><td>4.2.3、7.3.7</td><td>測試證據依 FDA、MDR、NMPA 格式對照；資安追溯矩陣的文件檢查；審查方提問時說明報告</td><td>製造商編製技術文件並送件；SVS 提供測試報告</td></tr>
+     <tr><td>6 上市後監控</td><td>法規與上市後支援</td><td>第 6 章、第 9 章、4.1.7</td><td>8.2.1、8.5</td><td>弱點監控、SBOM 更新掃描、修補驗證複測報告</td><td>製造商負責通報與矯正預防；SVS 出具複測報告</td></tr>
+     <tr class="off"><td>7 審查與決定</td><td>不屬於 SVS 服務</td><td>—</td><td>ISO 13485 驗證</td><td>CE 證書、ISO 13485 證書；FDA、NMPA、TFDA 審查結果</td><td>公告機構 Notice（NB 2764／NB 3121）或主管機關</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:12px">* ISO 13485 條款對照是 SVS 依兩份標準的結構所做的專業解讀，不是官方對照表。培訓課程另行安排，不在檢測流程內，詳見<a href="insights.html#events">培訓與研討會</a>。</p>
+ </div>
+</section>
+
+<section class="band" id="docs">
+ <div class="wrap">
+  <p class="kicker">典型文件</p>
+  <h2>依 IEC 81001-5-1 開發，通常會留下這些文件</h2>
+  <ul class="docs">
+   <li>資安開發計畫（納入品質系統的程序）</li>
+   <li>威脅模型與資安風險評估</li>
+   <li>資安需求與架構說明</li>
+   <li>軟體物料清單（SBOM）與第三方元件管理紀錄</li>
+   <li>資安測試計畫與測試報告（含滲透測試）</li>
+   <li>給使用者的資安說明與強化指引</li>
+   <li>弱點管理與協同揭露（CVD）程序</li>
+   <li>上市後修補與更新紀錄</li>
+  </ul>
+  <p class="note" style="margin-top:14px">文件由製造商建立並保存。SVS 可以在送審前做文件檢查，並出具測試報告作為其中的獨立測試證據。</p>
+ </div>
+</section>
+
+<section class="band alt" id="annex-f">
+ <div class="wrap">
+  <p class="kicker">已上市器材</p>
+  <h2>附錄 F：已經上市的「過渡性健康軟體」</h2>
+  <p style="margin-top:12px">開發時還沒有依 81001-5-1 的產品，不必重走整套開發流程。附錄 F 讓製造商針對已上市的產品，評估現有的資安控制、補做測試，並把上市後的弱點管理接上來。</p>
+  <p class="note" style="margin-top:14px">2025 年的解釋單 ISH1 說明：過渡性健康軟體指的是整個已上市的產品，不是第三方元件的另一種分類。</p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">常見問題</p>
+  <h2>IEC 81001-5-1 常見問題</h2>
+  <details><summary>IEC 81001-5-1 跟 IEC 62304 有什麼不同？</summary><p>IEC 62304 管醫療軟體的開發與維護流程，81001-5-1 在同樣的流程上加入資安活動。81001-5-1 不要求一定要先符合 62304，但章節順序相同，兩者很容易一起運作。</p></details>
+  <details><summary>做了 IEC 81001-5-1，FDA 送件就沒問題了嗎？</summary><p>不夠。FDA 認可這份標準，但 §524B 還要求 SBOM、弱點監控與修補計畫等具體內容，送件文件要逐項對應。</p></details>
+  <details><summary>可以取得 IEC 81001-5-1 證書嗎？</summary><p>市場上有驗證機構透過 IECEE CB 制度提供這份標準的驗證。SVS 是測試實驗室，提供評估與測試報告，不發證。</p></details>
+  <details><summary>台灣送件一定要做 IEC 81001-5-1 嗎？</summary><p>TFDA 現行指引沒有引用它。但如果產品同時要送美國、歐盟或日本，用 81001-5-1 建立流程可以一次滿足多個市場的期待。</p></details>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap"><p><a href="medical-device_v3.html">← 回到醫療器材</a>　<a href="medical-iso-13485_v3.html">ISO 13485 說明 →</a></p></div>
+</section>
+<section class="band tint" id="contact">
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <h2>預約檢測評估，<br>界定您的測試範圍</h2>
+   <p class="lead">請填寫表單，我們將盡快與您聯絡。交換技術文件前皆可先簽署保密協議（NDA）。</p>
+   <p style="margin:14px 0 4px;font-weight:600">收到需求後的三個步驟：</p>
+   <ol class="mini-steps">
+    <li>檢視產品資訊與目標市場</li>
+    <li>視需要安排簡短通話，對焦測試範圍</li>
+    <li>提供書面範圍、時程與報價</li>
+   </ol>
+   <div class="ask-lab"><p>想先了解實驗室？</p><a class="btn ghost" href="insights.html#downloads">下載實驗室簡介（PDF）</a></div>
+  </div>
+  <form class="contact" novalidate>
+   <input type="hidden" name="need" value="醫療器材（FDA / MDR）">
+   <label>公司名稱 *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>聯絡人 *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>聯絡電話<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>產品名稱／型號<input name="product"></label>
+   <label>預計需要報告的時間<input name="due" placeholder="例如：2027 年第二季"></label>
+   <fieldset class="full markets"><legend>目標市場（可複選）</legend><label><input type="checkbox" name="market" value="EU">歐盟</label><label><input type="checkbox" name="market" value="US">美國</label><label><input type="checkbox" name="market" value="CN">中國</label><label><input type="checkbox" name="market" value="Other">其他</label></fieldset>
+   <label class="full">產品簡述 *<textarea name="msg" rows="4" required placeholder="例如：Wi-Fi 智慧門鈴，搭配手機 App，預計銷往歐盟。也可直接貼上產品網頁連結。"></textarea><span class="err"></span></label>
+   <details class="full upl">
+    <summary>＋ 附上產品使用手冊或規格書（選填）</summary>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>拖曳檔案到這裡，或點選選擇檔案</b><span>可一次選取多個檔案，也可分次加入（PDF、Word、PowerPoint、Excel、ZIP）</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </details>
+   <div class="full">
+    <button class="btn" type="submit">取得測試範圍與報價</button>
+    <p class="note" style="margin-top:12px">手冊若目前不便提供，可於確認範圍後再補上；送測建議準備 3 台樣品。<br>資料僅用於評估範圍與報價，並依保密義務保護；除合作實驗室外，不提供給第三方。</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
+    <p><b>安合規律檢驗有限公司</b><br>Secure Vectors Surveillance Inc.<br>ISO/IEC 17025 認可資安實驗室<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories 聯盟夥伴暨認可實驗室 ↗</a></p></div>
+   <div><h4>服務</h4><a href="cybersecurity-lab.html">資安實驗室</a><a href="eu-cra.html">EU CRA（具數位元素的產品）</a><a href="medical-device.html">醫療器材（MDR／FDA）</a><a href="payment.html">支付（PCI／EMVCo）</a><a href="product-safety.html">安規</a></div>
+   <div><h4>新聞與培訓</h4><a href="insights.html#media">媒體報導</a><a href="insights.html#articles">知識專欄</a><a href="insights.html#events">培訓與研討會</a><a href="insights.html#downloads">下載專區</a></div>
+   <div><h4>公司</h4><a href="about.html">關於我們</a><a href="about.html#creds">認證與資格</a><a href="about.html#cases">檢測實績</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+  </div>
+  <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · 安合規律檢驗有限公司 · 版權所有 · <a class="inline" href="privacy.html">隱私權政策</a></span><span>台灣・台北　資安實驗室｜測試、檢驗與驗證</span></div>
+ </div>
+</footer>
+<div class="fab-group"><button class="to-top" type="button" aria-label="回到頁首" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>線上諮詢</button></div>
+<div class="chat-box" role="dialog" aria-label="線上諮詢">
+ <header><b>安合規律資安實驗室</b><small>週一至週五 09:00–18:00 真人即時回覆</small></header>
+ <div class="body">試作版示意。正式上線時換成 tawk.to 或 Crisp 的對話視窗：訪客直接在網頁上打字，同事在手機 App 或後台即時回覆；非上班時間自動轉為留言，隔天回覆。</div>
+</div>
+<script src="js/main.js?v=7b16a1db"></script>
+</body>
+</html>
