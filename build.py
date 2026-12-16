@@ -63,6 +63,14 @@ ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "安合規律檢�
        "parentOrganization": {"@type": "Organization", "name": "安律國際（Secure Vectors）", "url": "https://www.securevectors.com/zh-hant"},
        "description": "台灣 ISO/IEC 17025 認可資安實驗室，Applus+ Laboratories 聯盟夥伴暨認可實驗室。"}
 
+EU = ("EU CRA", "eu-cra.html"); MED = ("醫療器材", "medical-device.html")
+CRUMBS = {"cybersecurity-lab.html": [("資安實驗室", "cybersecurity-lab.html")], "eu-cra.html": [EU],
+          "en-18031.html": [EU, ("RED（EN 18031）", "en-18031.html")], "cra-readiness.html": [EU, ("CRA 差距分析", "cra-readiness.html")],
+          "payment-terminal-eu.html": [EU, ("刷卡機：RED 與 CRA", "payment-terminal-eu.html")], "medical-device.html": [MED],
+          "medical-iec-81001-5-1.html": [MED, ("IEC 81001-5-1", "medical-iec-81001-5-1.html")], "medical-iso-13485.html": [MED, ("ISO 13485", "medical-iso-13485.html")],
+          "payment.html": [("支付", "payment.html")], "product-safety.html": [("安規", "product-safety.html")], "insights.html": [("新聞與培訓", "insights.html")],
+          "about.html": [("關於我們", "about.html")], "privacy.html": [("隱私權宣告", "privacy.html")]}
+
 def seo_block(name, meta, body):
     base = name.replace("_v4", "")
     url = SITE + CANON.get(base, "/" + base.replace(".html", ""))
@@ -73,6 +81,12 @@ def seo_block(name, meta, body):
            f'<meta property="og:url" content="{url}">', f'<meta property="og:title" content="{t}">', f'<meta property="og:description" content="{d}">', f'<meta property="og:image" content="{img}">',
            '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{t}">', f'<meta name="twitter:description" content="{d}">', f'<meta name="twitter:image" content="{img}">']
     graph = [ORG] if name == "index.html" else [{"@type": "WebPage", "@id": url, "url": url, "name": meta["title"], "publisher": {"@id": SITE + "#org"}}]
+    trail = CRUMBS.get(name.replace("_v4", "").replace("_v3", ""))
+    if trail:  # 麵包屑結構化資料（BreadcrumbList）：首頁 > 上層 > 本頁
+        items = [("首頁", "index.html")] + trail
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + CANON.get(p, "/" + p.replace(".html", "")) if p != "index.html" else SITE + "/"}
+            for i, (n, p) in enumerate(items)]})
     faq = re.search(r'id="faq".*?(?=id="terms"|</section>)', body, flags=re.S)
     if faq:
         qa = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", faq.group(0), flags=re.S)
@@ -95,8 +109,15 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     meta = json.loads(re.search(r"<!--(.*)-->", meta_line).group(1))
     nav = meta.get("nav", "")
     hdr = re.sub(r'<div class="c-med">.*?</div></div>', lambda m: MED_V3, header, count=1, flags=re.S) if "_v3" in page.name else header
+    if "_v4" in page.name:  # v4 試作頁：選單同步 v4 的段落調整（正式替換時再改回 partials）
+        hdr = hdr.replace('<a href="cybersecurity-lab.html#stages3">服務三大階段</a>', '')
+        hdr = hdr.replace('<a href="about.html#alliance">三方分工</a><a href="about.html#why">業界優勢</a><a href="about.html#creds">認證與資格</a>',
+                          '<a href="about.html#why">業界優勢</a><a href="about.html#creds">認證與資格</a><a href="about.html#alliance">服務體系</a>')
     h = hdr.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else hdr
-    body = body.replace("{{contact}}", contact.replace("{{need}}", meta.get("need", "")))
+    if "{{contact}}" not in body:  # 沒有聯絡表單的頁面（如隱私權），頁首的預約按鈕連回首頁表單
+        h = h.replace('href="#contact"', 'href="index.html#contact"')
+    ct = contact
+    body = body.replace("{{contact}}", ct.replace("{{need}}", meta.get("need", "")))
     out = HEAD.format(title=meta["title"], desc=meta.get("desc", ""), body=meta.get("body", ""), seo=seo_block(page.name, meta, body)) + h + body + footer
     (root / page.name).write_text(newtab(out), encoding="utf-8")
     print("built", page.name)

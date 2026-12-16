@@ -185,7 +185,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,
 
 footer{background:#002433;color:#c4d5dc;font-size:14px}
 footer .cols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:28px}
-footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer h4,footer .fh{color:#fff;margin:0 0 10px;font-size:15px;font-weight:700}
 footer a{display:block;text-decoration:none;padding:3px 0}
 footer a:hover{color:#fff}
 footer .flogos{display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:10px 14px;width:max-content;max-width:100%;margin-bottom:12px}
@@ -261,7 +261,7 @@ img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-
 
 /* footer：brochure 的淺色設計 */
 footer{background:var(--card);color:var(--mute);border-top:1px solid var(--line);font-size:14px}
-footer h4{color:light-dark(var(--navy),#7cc6ea)}
+footer h4,footer .fh{color:light-dark(var(--navy),#7cc6ea)}
 footer a{color:var(--mute)}
 footer a:hover{color:light-dark(var(--navy),#fff)}
 footer b{color:var(--ink)!important}
@@ -442,3 +442,12 @@ p,li,td,dd,summary,.lead,.note,small{word-break:normal;line-break:strict}
 .dl-card .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 
 details.upl{padding:0;background:transparent;border:0}details.upl>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--cink,var(--ink));padding:6px 0;list-style:none}details.upl>summary::after{display:none}details.upl>summary::-webkit-details-marker{display:none}details.upl[open]>summary{margin-bottom:8px}
+/* v4：子頁相關文章改為窄標籤（首頁維持照片卡） */
+.post .ptag{align-self:flex-start;margin:16px 18px 0;padding:3px 12px;border-radius:99px;background:var(--ct,var(--line));color:var(--cink,var(--ink));font-size:12.5px;font-weight:700;line-height:1.5}
+.post .ptag+.meta{padding-top:8px}
+.qlist .qx{display:block;margin-top:4px;font-size:13.5px;color:var(--mute)}
+.logos img{width:auto}
+.chk+.rules{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.chk+.rules summary{cursor:pointer;font-weight:700;color:light-dark(var(--navy),#7cc6ea)}
+.chk+.rules ol{margin:12px 0 8px;padding-left:22px;line-height:1.75}
+.chk+.rules p{margin:0;font-size:15px;color:var(--mute)}
