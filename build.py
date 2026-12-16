@@ -64,8 +64,9 @@ ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "安合規律檢�
        "description": "台灣 ISO/IEC 17025 認可資安實驗室，Applus+ Laboratories 聯盟夥伴暨認可實驗室。"}
 
 def seo_block(name, meta, body):
-    url = SITE + CANON.get(name, "/" + name.replace(".html", ""))
-    img = ASSET + "assets/img/" + OGIMG.get(name, "hero-server.jpg")
+    base = name.replace("_v4", "")
+    url = SITE + CANON.get(base, "/" + base.replace(".html", ""))
+    img = ASSET + "assets/img/" + OGIMG.get(base, "hero-server.jpg")
     t, d = html.escape(meta["title"]), html.escape(meta.get("desc", ""))
     out = [f'<link rel="canonical" href="{url}">',
            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="SVS Lab 安合規律">', '<meta property="og:locale" content="zh_TW">',
@@ -121,7 +122,7 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
         txt = text_of(sec)
         if len(txt) < 20:
             continue
-        index.append({"page": page_title, "title": title, "url": page.name + (f"#{sid}" if sid else ""), "text": txt[:1500]})
+        if "_v4" not in page.name: index.append({"page": page_title, "title": title, "url": page.name + (f"#{sid}" if sid else ""), "text": txt[:1500]})
 
     sitemap[page.name] = {"title": page_title, "cls": meta.get("body", ""), "secs": secs or [("top", "（單頁內容）")]}
 
