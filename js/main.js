@@ -1,3 +1,4 @@
+const EN = (document.documentElement.lang || '').startsWith('en');
 {
   const top = document.querySelector('header.top');
   const menuBtn = document.querySelector('.menu-btn');
@@ -10,7 +11,7 @@
   if (track) {
     const slides = [...track.children];
     const dots = document.querySelector('.dots');
-    dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="第 ${i + 1} 張：${s.dataset.name}">${s.dataset.name}</button>`).join('');
+    dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="${EN ? 'Slide ' + (i + 1) + ': ' : '第 ' + (i + 1) + ' 張：'}${s.dataset.name}">${s.dataset.name}</button>`).join('');
     const dotBtns = [...dots.children];
     let cur = 0;
     const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft, behavior: 'smooth' }); };
@@ -30,7 +31,7 @@
     let userPaused = reduce, hover = false, timer = null;
     const tick = () => { if (!userPaused && !hover && !document.hidden) go(cur + 1); };
     const start = () => { clearInterval(timer); timer = setInterval(tick, 6000); };
-    const setPaused = p => { userPaused = p; pauseBtn.textContent = p ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', p ? '播放輪播' : '暫停輪播'); };
+    const setPaused = p => { userPaused = p; pauseBtn.textContent = p ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', p ? (EN ? 'Play carousel' : '播放輪播') : (EN ? 'Pause carousel' : '暫停輪播')); };
     setPaused(userPaused);
     pauseBtn.addEventListener('click', () => { setPaused(!userPaused); start(); });
     hero.addEventListener('mouseenter', () => { hover = true; });
@@ -91,11 +92,11 @@
     form.querySelectorAll('[required]').forEach(f => {
       const err = f.parentElement.querySelector('.err');
       const bad = !f.value.trim() || (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
-      if (err) err.textContent = bad ? (f.type === 'email' ? '請輸入正確的公司信箱' : '此欄必填') : '';
+      if (err) err.textContent = bad ? (f.type === 'email' ? (EN ? 'Enter a valid work email' : '請輸入正確的公司信箱') : (EN ? 'This field is required' : '此欄必填')) : '';
       if (bad) ok = false;
     });
     if (!ok) return;
-    form.innerHTML = '<p class="ok">試作版不會真的送出。正式上線時，這裡會接 Webflow 表單，並顯示「已收到您的詢問，將於一個工作天內回覆」。</p>';
+    form.innerHTML = EN ? '<p class="ok">Prototype only: nothing is sent. On the live site this connects to the Webflow form and shows “Thank you. We have received your enquiry and will reply within one business day.”</p>' : '<p class="ok">試作版不會真的送出。正式上線時，這裡會接 Webflow 表單，並顯示「已收到您的詢問，將於一個工作天內回覆」。</p>';
   });
   if (form) form.addEventListener('input', e => { const err = e.target.parentElement.querySelector('.err'); if (err) err.textContent = ''; });
 
@@ -127,7 +128,7 @@
   document.querySelectorAll('.drop-zone').forEach(zone => {
     const input = zone.querySelector('input'), list = zone.parentElement.querySelector('.file-list');
     let files = [];
-    const render = () => { list.innerHTML = ''; files.forEach((f, i) => { const li = document.createElement('li'); li.textContent = `${f.name}（${Math.max(1, Math.round(f.size / 1024))} KB）`; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '移除 ' + f.name); x.onclick = () => { files.splice(i, 1); render(); }; li.append(x); list.append(li); }); };
+    const render = () => { list.innerHTML = ''; files.forEach((f, i) => { const li = document.createElement('li'); li.textContent = `${f.name}（${Math.max(1, Math.round(f.size / 1024))} KB）`; const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', (EN ? 'Remove ' : '移除 ') + f.name); x.onclick = () => { files.splice(i, 1); render(); }; li.append(x); list.append(li); }); };
     const add = fl => { files = files.concat([...fl]); render(); };
     input.addEventListener('change', () => { add(input.files); input.value = ''; });
     ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('over'); }));
@@ -146,10 +147,10 @@
       const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       if (!terms.length || !idx) { out.innerHTML = ''; return; }
       const hits = idx.map(r => { const hay = (r.title + ' ' + r.text).toLowerCase(); if (!terms.every(w => hay.includes(w))) return null; const score = terms.reduce((n, w) => n + (r.title.toLowerCase().includes(w) ? 3 : 1), 0); return { r, score }; }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
-      if (!hits.length) { out.innerHTML = '<li class="empty">找不到相關內容，試試其他關鍵字，或直接<a href="#contact">聯絡實驗室</a>。</li>'; return; }
+      if (!hits.length) { out.innerHTML = EN ? '<li class="empty">No results. Try another keyword, or <a href="#contact">contact the lab</a>.</li>' : '<li class="empty">找不到相關內容，試試其他關鍵字，或直接<a href="#contact">聯絡實驗室</a>。</li>'; return; }
       out.innerHTML = hits.map(({ r }) => { const t = r.text.toLowerCase(), i = Math.max(0, t.indexOf(terms[0]) - 20); const snip = r.text.slice(i, i + 80); return `<li><a href="${esc(r.url)}"><small>${esc(r.page)}</small><b>${hl(r.title, terms)}</b><span>${hl(snip, terms)}</span></a></li>`; }).join('');
     };
-    const open = o => { sPanel.hidden = !o; sBtn.setAttribute('aria-expanded', o); if (o) { q.focus(); if (!idx) fetch('search-index.json').then(r => r.json()).then(d => { idx = d; run(); }).catch(() => { out.innerHTML = '<li class="empty">搜尋暫時無法使用。</li>'; }); } };
+    const open = o => { sPanel.hidden = !o; sBtn.setAttribute('aria-expanded', o); if (o) { q.focus(); if (!idx) fetch('search-index.json').then(r => r.json()).then(d => { idx = d; run(); }).catch(() => { out.innerHTML = EN ? '<li class="empty">Search is temporarily unavailable.</li>' : '<li class="empty">搜尋暫時無法使用。</li>'; }); } };
     sBtn.addEventListener('click', () => open(sPanel.hidden));
     q.addEventListener('input', run);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sPanel.hidden) { open(false); sBtn.focus(); } });

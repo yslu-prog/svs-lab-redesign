@@ -1,0 +1,106 @@
+<!--{"title": "CRA Gap Analysis: 26-Question Self-Assessment | SVS Lab", "desc": "Check your EU Cyber Resilience Act (CRA) readiness in 26 questions: scope, risk, vulnerability handling, documentation and incident reporting.", "nav": "cra", "body": "c-cra", "need": "EU CRA / readiness assessment", "contact_title": "Get a lab readiness assessment"}-->
+<style>
+.rsec{border:0;padding:0;margin:0 0 26px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+.rsec legend{float:left;width:100%;display:flex;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--ct);color:var(--cink);font-weight:700}
+.rsec legend small{font-weight:600}
+.rq{clear:both;padding:14px 20px;border-top:1px solid var(--line)}.rq p{margin:0 0 10px}.rq p b{font:600 13px "IBM Plex Mono",monospace;color:var(--cink);margin-right:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{cursor:pointer}.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;padding:6px 16px;border:1px solid var(--line);font-size:14px}
+.opts input:checked+span{background:var(--c);border-color:var(--c);color:#fff}.opts input:focus-visible+span{outline:2px solid var(--c);outline-offset:2px}
+.rbar{position:sticky;bottom:0;z-index:5;margin-top:10px;padding:16px 20px;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.rbar b{font-size:20px}.rbar .meter{flex:1 1 200px;height:8px;background:rgba(255,255,255,.2)}.rbar .meter i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.rbar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.rres{margin-top:18px;padding:22px 24px;border-left:4px solid var(--c);background:var(--card);box-shadow:0 0 0 1px var(--line) inset}
+</style>
+<section class="band cat img"><img width="2000" height="820" class="bg" src="assets/img/hero-cra.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › <a href="eu-cra.html">EU CRA</a> › CRA gap analysis</p>
+  <p class="kicker">Regulation (EU) 2024/2847 · Self-assessment</p>
+  <h1>CRA gap analysis: how ready are you?<br>26 questions, about 3 minutes</h1>
+  <p class="lead">This self-assessment helps manufacturers quickly gauge their cybersecurity readiness and find compliance gaps. Results are a first indication only and do not constitute legal advice.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#assess">Start the assessment</a><a class="btn ghost" href="eu-cra.html#check">First check whether the CRA applies (4 questions)</a></div>
+ </div>
+</section>
+
+<section class="band" id="assess">
+ <div class="wrap" style="max-width:980px">
+  <p class="kicker">CRA self-assessment</p>
+  <h2>Seven areas, 26 questions</h2>
+  <p class="lead">For each question choose: Yes (2 points), Partly (1 point) or No (0 points). Questions marked N/A are not scored.</p>
+  <details class="rules"><summary>How to read your result (text version)</summary>
+   <ol>
+    <li>Readiness = total score ÷ (number of applicable questions × 2). N/A questions are excluded.</li>
+    <li>80% or higher: well prepared; most requirements are in place.</li>
+    <li>50%–79%: partly ready; clear gaps remain.</li>
+    <li>Below 50%: priority improvements needed; we recommend a CRA gap analysis soon.</li>
+    <li>Any of the seven areas scoring below 50% is flagged as “low scoring” and is a priority for improvement.</li>
+   </ol>
+  </details>
+  <form id="rform" style="margin-top:22px">
+   <fieldset class="rsec" data-sec="1"><legend><span>1) Scope and classification</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q1</b>Do you make products with digital elements available on the EU market (with or without remote data processing)?</p><div class="opts"><label><input type="radio" name="q1" value="2"><span>Yes</span></label><label><input type="radio" name="q1" value="1"><span>Partly</span></label><label><input type="radio" name="q1" value="0"><span>No</span></label><label><input type="radio" name="q1" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q2</b>Are you familiar with the CRA’s horizontal cybersecurity requirements for these products?</p><div class="opts"><label><input type="radio" name="q2" value="2"><span>Yes</span></label><label><input type="radio" name="q2" value="1"><span>Partly</span></label><label><input type="radio" name="q2" value="0"><span>No</span></label><label><input type="radio" name="q2" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q3</b>Have you confirmed the product is in scope, or identified an applicable exclusion (medical devices, vehicles, aviation)?</p><div class="opts"><label><input type="radio" name="q3" value="2"><span>Yes</span></label><label><input type="radio" name="q3" value="1"><span>Partly</span></label><label><input type="radio" name="q3" value="0"><span>No</span></label><label><input type="radio" name="q3" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q4</b>Have you classified the product under the CRA as default, important (Class I / II) or critical?</p><div class="opts"><label><input type="radio" name="q4" value="2"><span>Yes</span></label><label><input type="radio" name="q4" value="1"><span>Partly</span></label><label><input type="radio" name="q4" value="0"><span>No</span></label><label><input type="radio" name="q4" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="2"><legend><span>2) Risk management and secure lifecycle</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q5</b>Do you carry out a formal cybersecurity risk assessment from design through maintenance, and update it regularly?</p><div class="opts"><label><input type="radio" name="q5" value="2"><span>Yes</span></label><label><input type="radio" name="q5" value="1"><span>Partly</span></label><label><input type="radio" name="q5" value="0"><span>No</span></label><label><input type="radio" name="q5" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q6</b>Have you mapped the CRA essential cybersecurity requirements (Annex I) to your security measures and risks?</p><div class="opts"><label><input type="radio" name="q6" value="2"><span>Yes</span></label><label><input type="radio" name="q6" value="1"><span>Partly</span></label><label><input type="radio" name="q6" value="0"><span>No</span></label><label><input type="radio" name="q6" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q7</b>Have you implemented a secure development lifecycle?</p><div class="opts"><label><input type="radio" name="q7" value="2"><span>Yes</span></label><label><input type="radio" name="q7" value="1"><span>Partly</span></label><label><input type="radio" name="q7" value="0"><span>No</span></label><label><input type="radio" name="q7" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q8</b>Does the product currently meet all applicable essential cybersecurity requirements?</p><div class="opts"><label><input type="radio" name="q8" value="2"><span>Yes</span></label><label><input type="radio" name="q8" value="1"><span>Partly</span></label><label><input type="radio" name="q8" value="0"><span>No</span></label><label><input type="radio" name="q8" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="3"><legend><span>3) Vulnerability handling and updates</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q9</b>Do you have a documented vulnerability handling process covering the whole lifecycle?</p><div class="opts"><label><input type="radio" name="q9" value="2"><span>Yes</span></label><label><input type="radio" name="q9" value="1"><span>Partly</span></label><label><input type="radio" name="q9" value="0"><span>No</span></label><label><input type="radio" name="q9" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q10</b>Can you provide security updates free of charge during the support period?</p><div class="opts"><label><input type="radio" name="q10" value="2"><span>Yes</span></label><label><input type="radio" name="q10" value="1"><span>Partly</span></label><label><input type="radio" name="q10" value="0"><span>No</span></label><label><input type="radio" name="q10" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q11</b>Where technically feasible, do you support automatic security updates or updates with user consent?</p><div class="opts"><label><input type="radio" name="q11" value="2"><span>Yes</span></label><label><input type="radio" name="q11" value="1"><span>Partly</span></label><label><input type="radio" name="q11" value="0"><span>No</span></label><label><input type="radio" name="q11" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q12</b>Do you notify users when the end of the support period is approaching?</p><div class="opts"><label><input type="radio" name="q12" value="2"><span>Yes</span></label><label><input type="radio" name="q12" value="1"><span>Partly</span></label><label><input type="radio" name="q12" value="0"><span>No</span></label><label><input type="radio" name="q12" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="4"><legend><span>4) Support period and maintenance</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q13</b>Have you set a support period that reflects the product’s expected lifetime?</p><div class="opts"><label><input type="radio" name="q13" value="2"><span>Yes</span></label><label><input type="radio" name="q13" value="1"><span>Partly</span></label><label><input type="radio" name="q13" value="0"><span>No</span></label><label><input type="radio" name="q13" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q14</b>Is the support period at least 5 years (unless the expected lifetime is shorter)?</p><div class="opts"><label><input type="radio" name="q14" value="2"><span>Yes</span></label><label><input type="radio" name="q14" value="1"><span>Partly</span></label><label><input type="radio" name="q14" value="0"><span>No</span></label><label><input type="radio" name="q14" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q15</b>If the expected lifetime is longer than 5 years, have you planned extended support?</p><div class="opts"><label><input type="radio" name="q15" value="2"><span>Yes</span></label><label><input type="radio" name="q15" value="1"><span>Partly</span></label><label><input type="radio" name="q15" value="0"><span>No</span></label><label><input type="radio" name="q15" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="5"><legend><span>5) Technical documentation, conformity and CE marking</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q16</b>Do you maintain technical documentation showing how the essential requirements are met?</p><div class="opts"><label><input type="radio" name="q16" value="2"><span>Yes</span></label><label><input type="radio" name="q16" value="1"><span>Partly</span></label><label><input type="radio" name="q16" value="0"><span>No</span></label><label><input type="radio" name="q16" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q17</b>Where required, will the product carry the CE marking to show conformity?</p><div class="opts"><label><input type="radio" name="q17" value="2"><span>Yes</span></label><label><input type="radio" name="q17" value="1"><span>Partly</span></label><label><input type="radio" name="q17" value="0"><span>No</span></label><label><input type="radio" name="q17" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q18</b>Has the required conformity assessment (internal control or third party) been completed or planned?</p><div class="opts"><label><input type="radio" name="q18" value="2"><span>Yes</span></label><label><input type="radio" name="q18" value="1"><span>Partly</span></label><label><input type="radio" name="q18" value="0"><span>No</span></label><label><input type="radio" name="q18" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q19</b>Do the user instructions cover secure use, the update process, the support period and secure decommissioning?</p><div class="opts"><label><input type="radio" name="q19" value="2"><span>Yes</span></label><label><input type="radio" name="q19" value="1"><span>Partly</span></label><label><input type="radio" name="q19" value="0"><span>No</span></label><label><input type="radio" name="q19" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="6"><legend><span>6) Supply chain and third-party components</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q20</b>Do you perform due diligence on third-party components (conformity, vulnerability history, update policy)?</p><div class="opts"><label><input type="radio" name="q20" value="2"><span>Yes</span></label><label><input type="radio" name="q20" value="1"><span>Partly</span></label><label><input type="radio" name="q20" value="0"><span>No</span></label><label><input type="radio" name="q20" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q21</b>Do you maintain a software bill of materials (SBOM) covering at least the top-level dependencies of integrated software?</p><div class="opts"><label><input type="radio" name="q21" value="2"><span>Yes</span></label><label><input type="radio" name="q21" value="1"><span>Partly</span></label><label><input type="radio" name="q21" value="0"><span>No</span></label><label><input type="radio" name="q21" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q22</b>Do you track and fix vulnerabilities in open-source components?</p><div class="opts"><label><input type="radio" name="q22" value="2"><span>Yes</span></label><label><input type="radio" name="q22" value="1"><span>Partly</span></label><label><input type="radio" name="q22" value="0"><span>No</span></label><label><input type="radio" name="q22" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+   <fieldset class="rsec" data-sec="7"><legend><span>7) Incident reporting and transparency</span><small class="sscore">0 pts</small></legend>
+    <div class="rq"><p><b>Q23</b>Is there a single point of contact for vulnerability and incident reports?</p><div class="opts"><label><input type="radio" name="q23" value="2"><span>Yes</span></label><label><input type="radio" name="q23" value="1"><span>Partly</span></label><label><input type="radio" name="q23" value="0"><span>No</span></label><label><input type="radio" name="q23" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q24</b>Are you ready to report actively exploited vulnerabilities and severe incidents to the relevant CSIRT and ENISA?</p><div class="opts"><label><input type="radio" name="q24" value="2"><span>Yes</span></label><label><input type="radio" name="q24" value="1"><span>Partly</span></label><label><input type="radio" name="q24" value="0"><span>No</span></label><label><input type="radio" name="q24" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q25</b>Do you clearly inform users of the support period, update policy and reporting channel?</p><div class="opts"><label><input type="radio" name="q25" value="2"><span>Yes</span></label><label><input type="radio" name="q25" value="1"><span>Partly</span></label><label><input type="radio" name="q25" value="0"><span>No</span></label><label><input type="radio" name="q25" value="na"><span>N/A</span></label></div></div>
+    <div class="rq"><p><b>Q26</b>Do you have a process to meet the 24-hour, 72-hour and 14-day reporting deadlines in Article 14 of the CRA?</p><div class="opts"><label><input type="radio" name="q26" value="2"><span>Yes</span></label><label><input type="radio" name="q26" value="1"><span>Partly</span></label><label><input type="radio" name="q26" value="0"><span>No</span></label><label><input type="radio" name="q26" value="na"><span>N/A</span></label></div></div>
+   </fieldset>
+  </form>
+  <div class="rbar"><span>Answered <b id="rdone">0 / 26</b></span><div class="meter" aria-hidden="true"><i id="rmeter"></i></div><span>Score <b id="rscore">0 / 0</b></span><span style="display:flex;gap:10px"><button class="btn" type="button" id="rcalc">Calculate my readiness</button><button class="btn ghost" type="button" id="rreset">Reset</button></span></div>
+  <div class="rres" id="rres" hidden></div>
+  <p class="note" style="margin-top:14px">For reference only; not legal advice. The legally binding text is Regulation (EU) 2024/2847.</p>
+  <p style="margin-top:20px"><a href="eu-cra.html">← Back to EU CRA</a>&emsp;<a href="en-18031.html">RED (EN 18031) testing →</a></p>
+ </div>
+</section>
+<script>
+(function(){
+ var f=document.getElementById('rform'),res=document.getElementById('rres');
+ function calc(){var done=0,got=0,max=0;
+  f.querySelectorAll('.rsec').forEach(function(sec){var s=0;sec.querySelectorAll('.rq').forEach(function(q){var c=q.querySelector('input:checked');if(!c)return;done++;if(c.value!='na'){s+=+c.value;got+=+c.value;max+=2}});sec.querySelector('.sscore').textContent=s+' pts'});
+  document.getElementById('rdone').textContent=done+' / 26';document.getElementById('rscore').textContent=got+' / '+max;
+  document.getElementById('rmeter').style.width=(max?Math.round(got/max*100):0)+'%';return {done:done,got:got,max:max}}
+ f.addEventListener('change',calc);
+ document.getElementById('rcalc').addEventListener('click',function(){var r=calc();res.hidden=false;
+  if(r.done<26){res.innerHTML='<h3>'+(26-r.done)+' questions still unanswered</h3><p>Please answer every question (choose “N/A” where a question does not apply) to see your result.</p>';return}
+  if(!r.max){res.innerHTML='<h3>All questions marked N/A</h3><p>First check whether the product is in CRA scope. <a href="eu-cra.html#check">Check in 4 questions →</a></p>';return}
+  var p=Math.round(r.got/r.max*100),low=[];
+  f.querySelectorAll('.rsec').forEach(function(sec){var g=0,m=0;sec.querySelectorAll('input:checked').forEach(function(c){if(c.value!='na'){g+=+c.value;m+=2}});if(m&&g/m<.5)low.push(sec.querySelector('legend span').textContent.replace(/^\d\) /,''))});
+  var st=p>=80?'Well prepared: most requirements are in place':p>=50?'Partly ready: clear gaps remain':'Priority improvements needed: we recommend a gap analysis soon';
+  res.innerHTML='<p class="kicker">Your readiness</p><h3>'+p+'% | '+st+'</h3>'+(low.length?'<p>Low-scoring areas: <b>'+low.join(', ')+'</b></p>':'')+'<p>Based on your answers, the lab can run a CRA gap analysis and give you a prioritized improvement list.</p><p style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#contact" id="rgo">Get a lab readiness assessment →</a></p>';
+  document.getElementById('rgo').addEventListener('click',function(){var ta=document.querySelector('textarea[name="msg"]');if(ta)ta.value='CRA readiness self-assessment result: '+p+'% ('+r.got+' / '+r.max+' points).'+(low.length?' Low-scoring areas: '+low.join(', ')+'.':'')+(ta.value?'\n'+ta.value:'')})});
+ document.getElementById('rreset').addEventListener('click',function(){f.reset();res.hidden=true;calc()});
+})();
+</script>
+{{contact}}

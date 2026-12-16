@@ -1,0 +1,156 @@
+<!--{"title": "Medical Device Cybersecurity Testing (FDA, MDR) | SVS Lab", "desc": "One IEC 81001-5-1 evidence set for FDA §524B, EU MDR and NMPA: SBOM and penetration testing at an ISO/IEC 17025-accredited lab in Taipei.", "nav": "med", "body": "c-med", "need": "Medical devices (FDA / MDR)", "contact_title": "Plan my test scope for three markets"}-->
+<style>
+.surf .card{display:flex;flex-direction:column}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sic{width:52px;height:52px;border-radius:50%;background:var(--ct);color:var(--cink);display:grid;place-items:center}.sic svg{width:26px;height:26px}
+.surf .num{margin:0}
+.risk{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.risk small{display:block;font-size:12px;font-weight:600;color:#b8441a;margin-bottom:6px;letter-spacing:1px}
+.risk ul{list-style:none;padding:0;margin:0;font-size:14px}
+.risk li{padding:6px 0 6px 12px;border-left:3px solid #ea6023;margin-bottom:6px;background:light-dark(#fdf3ee,#2a160d)}
+.risk li span{color:#b8441a;margin-right:6px}.risk li b{font-weight:600}.risk li .eff{display:block}
+.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px;position:relative}
+.stepper::before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:21px;height:2px;background:var(--line)}
+.stepper button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 6px;text-align:center;position:relative}
+.stepper .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--cd);background:var(--card);display:grid;place-items:center;font-weight:600;color:var(--cd);transition:.2s}
+.stepper .lbl{font-size:14px;line-height:1.4;color:var(--ink)}
+.stepper button:hover .dot,.stepper button:focus-visible .dot{background:var(--ct)}
+.stepper button.on .dot{background:var(--c);border-color:var(--c);color:#fff}.stepper button.on .lbl{font-weight:600;color:var(--cink)}
+.spanel{margin-top:16px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid var(--c);padding:22px 24px}
+.spanel .rk{font:600 13px "IBM Plex Mono",monospace;color:var(--cink);margin:0 0 4px}.spanel p:last-child{margin:0;color:var(--mute)}
+@media(max-width:760px){.stepper{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}.stepper button{flex:0 0 108px}.stepper::before{display:none}}
+</style>
+<section class="band cat img"><img width="2000" height="812" class="bg" src="assets/img/hero-medical.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Medical devices</p>
+  <p class="kicker">US FDA · EU MDR · China NMPA · Taiwan TFDA</p>
+  <h1>Medical device cybersecurity testing:<br>the evidence US FDA and EU MDR<br>reviewers expect</h1>
+  <p class="lead">FDA, EU MDR and NMPA all ask for the same cybersecurity evidence in different formats. Test once in Taipei and receive reports in the format each submission needs. Testing during development also lowers the risk of deficiency requests before review.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">Book a testing assessment</a><a class="btn ghost" href="insights.html#downloads">Download the one-page overview</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="scroll">
+ <a href="#who">Who it applies to</a><a href="#surfaces">Four attack surfaces</a><a href="#stages">Service stages</a><a href="#deliverables">Deliverables</a><a href="#regs">Regulations</a><a href="#creds">Credentials</a>
+</div></nav>
+
+<section class="band" id="who">
+ <div class="wrap">
+  <p class="kicker">Who it applies to</p>
+  <h2>Medical devices that need cybersecurity testing: connected, software-based or wireless</h2>
+  <ul class="who" style="margin-top:20px">
+   <li><b>Connected medical devices</b><br>Patient monitors, implantable devices</li>
+   <li><b>Medical software</b><br>SaMD / SiMD</li>
+   <li><b>Companion apps and cloud platforms</b><br>Mobile interfaces, API gateways, databases</li>
+  </ul>
+ </div>
+</section>
+
+
+<section class="band" id="surfaces">
+ <div class="wrap">
+  <p class="kicker">Four attack surfaces</p>
+  <h2>From device and app to cloud: what we test</h2>
+  <div class="grid4 surf" style="margin-top:22px">
+   <div class="card accent"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 3 6 1.5-3H18M9 21h6M12 17v4"/></svg></span><span class="num">01</span></div><h3>Medical device</h3><p>Device testing, SBOM scanning, firmware vulnerability scanning, source code and firmware review.</p><div class="risk"><small>Risk</small><ul><li>Firmware tampering<span class="eff"><span aria-hidden="true">→</span><b>Inaccurate readings and misdiagnosis</b></span></li><li>Missing SBOM<span class="eff"><span aria-hidden="true">→</span><b>Incomplete FDA §524B submission; deficiency requests in MDR review</b></span></li></ul></div></div>
+   <div class="card accent"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><span class="num">02</span></div><h3>Mobile app</h3><p>Penetration testing, SBOM scanning, app vulnerability scanning.</p><div class="risk"><small>Risk</small><ul><li>Man-in-the-middle attack<span class="eff"><span aria-hidden="true">→</span><b>Theft of patient data</b></span></li></ul></div></div>
+   <div class="card accent"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2l3.8 3M17.8 7.2l-3.8 3M6.2 16.8l3.8-3M17.8 16.8l-3.8-3"/></svg></span><span class="num">03</span></div><h3>API gateway</h3><p>Vulnerability scanning, penetration testing.</p><div class="risk"><small>Risk</small><ul><li>Unpatched vulnerabilities<span class="eff"><span aria-hidden="true">→</span><b>Exploited by attackers</b></span></li><li>Weak authentication<span class="eff"><span aria-hidden="true">→</span><b>Large-scale data breach</b></span></li><li>Not meeting MDR Annex I cybersecurity requirements<span class="eff"><span aria-hidden="true">→</span><b>Nonconformity report (NCR) from the notified body</b></span></li></ul></div></div>
+   <div class="card accent"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><ellipse cx="12" cy="13" rx="3.5" ry="1.3"/><path d="M8.5 13v3c0 .7 1.6 1.3 3.5 1.3s3.5-.6 3.5-1.3v-3"/></svg></span><span class="num">04</span></div><h3>Cloud and database</h3><p>Infrastructure vulnerability scanning, penetration testing, cloud access control.</p><div class="risk"><small>Risk</small><ul><li>Ransomware attack on the cloud<span class="eff"><span aria-hidden="true">→</span><b>System outage</b></span></li><li>FDA / MDR submission<span class="eff"><span aria-hidden="true">→</span><b>Held up in review</b></span></li></ul></div></div>
+  </div>
+  <p class="note" style="margin-top:14px">A vulnerability scan alone is not enough: reviewers expect evidence that qualified testers have actually attacked the device. Penetration tests are led by OSCP-certified testers and combined with source code analysis, SBOM analysis, app and web scanning and fuzz testing.</p>
+ </div>
+</section>
+
+<section class="band tint" id="stages">
+ <div class="wrap">
+  <p class="kicker">Service stages</p>
+  <h2>Following the IEC 81001-5-1 lifecycle: cybersecurity evidence from development to post-market</h2>
+  <p style="text-align:right;margin:18px 0 0"><button class="btn ghost sxall" type="button" aria-expanded="false" style="padding:8px 16px;font-size:14px">Expand all</button></p>
+  <div class="stepper" role="tablist" aria-label="Service stages">
+   <button type="button" role="tab" id="sg1" aria-controls="sp1" aria-selected="true" class="on"><span class="dot">1</span><span class="lbl">IEC 81001-5-1 gap analysis</span></button>
+   <button type="button" role="tab" id="sg2" aria-controls="sp2" aria-selected="false" class=""><span class="dot">2</span><span class="lbl">Secure development review</span></button>
+   <button type="button" role="tab" id="sg3" aria-controls="sp3" aria-selected="false" class=""><span class="dot">3</span><span class="lbl">Risk-based testing</span></button>
+   <button type="button" role="tab" id="sg4" aria-controls="sp4" aria-selected="false" class=""><span class="dot">4</span><span class="lbl">Technical security testing</span></button>
+   <button type="button" role="tab" id="sg5" aria-controls="sp5" aria-selected="false" class=""><span class="dot">5</span><span class="lbl">Test reports and technical documentation</span></button>
+   <button type="button" role="tab" id="sg6" aria-controls="sp6" aria-selected="false" class=""><span class="dot">6</span><span class="lbl">Post-market monitoring</span></button>
+   <button type="button" role="tab" id="sg7" aria-controls="sp7" aria-selected="false" class=""><span class="dot">7</span><span class="lbl">Training and report follow-up</span></button>
+  </div>
+  <div class="spanels">
+   <div class="spanel" role="tabpanel" id="sp1" aria-labelledby="sg1"><p class="rk">STAGE 1/7</p><h3>IEC 81001-5-1 gap analysis</h3><p>Readiness assessment and mapping to MDCG 2019-16 Rev.1, with ISO 13485 / FDA QMSR as the QMS baseline.</p></div>
+   <div class="spanel" role="tabpanel" id="sp2" aria-labelledby="sg2" hidden><p class="rk">STAGE 2/7</p><h3>Secure development review</h3><p>Review of the security activities within your IEC 62304 software lifecycle.</p></div>
+   <div class="spanel" role="tabpanel" id="sp3" aria-labelledby="sg3" hidden><p class="rk">STAGE 3/7</p><h3>Risk-based testing</h3><p>Test findings are traced to the ISO 14971 risk management file, from threat and hazard to risk control.</p></div>
+   <div class="spanel" role="tabpanel" id="sp4" aria-labelledby="sg4" hidden><p class="rk">STAGE 4/7</p><h3>Technical security testing</h3><p>SBOM, penetration testing, vulnerability assessment and firmware scanning across all four attack surfaces.</p></div>
+   <div class="spanel" role="tabpanel" id="sp5" aria-labelledby="sg5" hidden><p class="rk">STAGE 5/7</p><h3>Test reports and technical documentation</h3><p>Structured to FDA §524B and MDR Annex I §17, with a check of your FDA §524B / 510(k) and notified body submission documents. See the deliverables below.</p></div>
+   <div class="spanel" role="tabpanel" id="sp6" aria-labelledby="sg6" hidden><p class="rk">STAGE 6/7</p><h3>Post-market monitoring</h3><p>Vulnerability monitoring and coordinated vulnerability disclosure (CVD), patch management, SBOM updates and post-market surveillance (PMS) reporting.</p></div>
+   <div class="spanel" role="tabpanel" id="sp7" aria-labelledby="sg7" hidden><p class="rk">STAGE 7/7</p><h3>Training and report follow-up</h3><p>MDR workshops and ISO 13485 internal auditor training. We explain the report when reviewers raise questions and retest after corrections.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">Actual test scope follows the latest published accreditation scope.</p>
+ </div>
+</section>
+
+<section class="band" id="deliverables">
+ <div class="wrap">
+  <p class="kicker">Deliverables</p>
+  <h2>Beyond testing: the documents your submission needs</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><span class="num">01</span><h3>Technical test report</h3><p>Results of each test, risk ratings and remediation advice.</p></div>
+   <div class="card accent"><span class="num">02</span><h3>Technical documentation<br><span style="font-size:14px;font-weight:400">meeting FDA and MDR requirements</span></h3><p>Risk assessment, SBOM, cybersecurity traceability matrix and more, adaptable to each market.</p></div>
+   <div class="card accent"><span class="num">03</span><h3>Reports for notified body review</h3><p>For MDR projects, we connect you with Applus+ Laboratories EU notified bodies.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">For FDA submissions, the manufacturer prepares the design documentation, architecture diagrams and ISO 14971 risk management report; the lab provides the test and analysis reports.</p>
+ </div>
+</section>
+
+<section class="band alt" id="regs">
+ <div class="wrap">
+  <p class="kicker">Regulations</p>
+  <h2>FDA §524B, EU MDR and China NMPA: every review asks for cybersecurity evidence</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><span class="num">United States</span><h3>FDA</h3><p>Threat model, SBOM, and evidence that vulnerabilities have been tested and can be patched.</p><div class="std"><span>FD&amp;C Act §524B</span><span>Final guidance updated June 2025</span></div></div>
+   <div class="card accent"><span class="num">European Union</span><h3>MDR</h3><p>The same evidence, reviewed by the notified body against MDCG 2019-16 Rev.1 before CE marking.</p><div class="std"><span>MDR Annex I §17</span><span>MDCG 2019-16 Rev.1</span></div></div>
+   <div class="card accent"><span class="num">China</span><h3>NMPA</h3><p>The same tests, reorganized into the NMPA documentation format.</p><div class="std"><span>YY/T 1843-2022</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band cat" id="creds">
+ <div class="wrap">
+  <p class="kicker">Credentials</p>
+  <h2>Tested in Taiwan, with access to two EU MDR notified bodies</h2>
+  <div class="badges" style="margin-top:20px">
+   <div class="badge"><b>ISO/IEC 17025</b><span>Taipei cybersecurity laboratory; reports serve as independent third-party evidence</span></div>
+   <div class="badge"><b>NB 3121</b><span>NOTICE (Slovenia), an Applus+ Laboratories notified body</span></div>
+   <div class="badge"><b>NB 2764</b><span>Notice Belgelendirme (Türkiye), an Applus+ Laboratories notified body</span></div>
+  </div>
+  <p style="margin-top:16px;color:#d3e2e8">Tested in Taipei, reviewed by an EU notified body, submitted to FDA, MDR and NMPA.</p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">FAQ</p>
+  <h2>Medical device cybersecurity FAQ</h2>
+  <details><summary>Do FDA, EU MDR and NMPA each need separate cybersecurity testing?</summary><p>No. One integrated test protocol covers FDA §524B, EU MDR Annex I §17 (MDCG 2019-16 Rev.1) and NMPA YY/T 1843-2022, and we deliver reports in the format each submission needs.</p></details>
+  <details><summary>Does MDR cybersecurity need a notified body?</summary><p>If your device class requires a notified body for CE marking, the notified body reviews the technical documentation, including the cybersecurity content. Our test reports can go into the technical documentation as third-party test evidence.</p></details>
+  <details><summary>What happens if the submission has no SBOM?</summary><p>The FDA may issue a refuse-to-accept (RTA) decision. In MDR review, gaps become nonconformity reports (NCRs) that delay certification.</p></details>
+  <details><summary>Does this apply to devices already on the market?</summary><p>Yes. Post-market obligations run through the whole lifecycle: vulnerability monitoring, coordinated disclosure, patch management and SBOM updates. Significant changes may also trigger a new documentation review.</p></details>
+ </div>
+</section>
+
+<section class="band alt" id="posts">
+ <div class="wrap">
+  <p class="kicker">Related articles</p>
+  <h2>Medical device knowledge articles</h2>
+  <div class="grid3" style="margin-top:20px">
+   <a class="post" href="https://securevectorlab.com/news/medical-ai-seminar-recap-2026"><div class="ptag">Medical AI</div><div class="meta"><small>October 29, 2026</small><h3>How Will Medical AI Be Attacked? Threat Modeling in Practice</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/news/understanding-the-iso-13485-medical-device-quality-management-system-in-one-article"><div class="ptag">ISO 13485</div><div class="meta"><small>May 11, 2026 · <span class="ext">Secure Vectors site ↗</span></small><h3>Understanding the ISO 13485 Medical Device Quality Management System</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/news/cio-taiwan-medical-device-security-lab"><div class="ptag">Media</div><div class="meta"><small>July 24, 2026 · <span class="ext">Secure Vectors site ↗</span></small><h3>CIO Magazine: SVS Lab and Applus+ Laboratories Raise the Bar for Connected Medical Device Security</h3></div></a>
+  </div>
+ </div>
+</section>
+<script>
+(function(){var t=document.querySelectorAll('.stepper button'),x=document.querySelector('.sxall'),all=false;
+function show(b){all=false;x.textContent='Expand all';x.setAttribute('aria-expanded','false');t.forEach(function(y){var on=y===b;y.classList.toggle('on',on);y.setAttribute('aria-selected',on);document.getElementById(y.getAttribute('aria-controls')).hidden=!on})}
+t.forEach(function(b){b.addEventListener('click',function(){show(b)})});
+x.addEventListener('click',function(){if(all){show(t[0]);return}all=true;x.textContent='Collapse all';x.setAttribute('aria-expanded','true');t.forEach(function(y){y.classList.add('on');document.getElementById(y.getAttribute('aria-controls')).hidden=false})})})();
+</script>
+{{contact}}

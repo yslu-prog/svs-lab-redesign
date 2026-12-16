@@ -71,21 +71,39 @@ CRUMBS = {"cybersecurity-lab.html": [("資安實驗室", "cybersecurity-lab.html
           "payment.html": [("支付", "payment.html")], "product-safety.html": [("安規", "product-safety.html")], "insights.html": [("新聞與培訓", "insights.html")],
           "about.html": [("關於我們", "about.html")], "privacy.html": [("隱私權宣告", "privacy.html")]}
 
-def seo_block(name, meta, body):
+SITE_EN = "https://securevectorlab.com"
+ORG_EN = {"@type": "Organization", "@id": SITE_EN + "/#org", "name": "Secure Vectors Surveillance Inc.", "alternateName": ["SVS Lab", "安合規律檢驗有限公司"],
+          "url": SITE_EN + "/", "logo": ASSET + "assets/svs-logo.svg", "email": "service@securevectors.com", "telephone": "+886-2-3393-1006",
+          "address": {"@type": "PostalAddress", "addressLocality": "Taipei", "addressCountry": "TW"},
+          "parentOrganization": {"@type": "Organization", "name": "Secure Vectors Information Technologies Inc.", "url": "https://www.securevectors.com/"},
+          "description": "ISO/IEC 17025-accredited cybersecurity testing laboratory in Taipei, Taiwan, and a recognized laboratory of Applus+ Laboratories."}
+EUE = ("EU CRA", "eu-cra.html"); MEDE = ("Medical devices", "medical-device.html")
+CRUMBS_EN = {"cybersecurity-lab.html": [("Cybersecurity lab", "cybersecurity-lab.html")], "eu-cra.html": [EUE],
+             "en-18031.html": [EUE, ("RED (EN 18031)", "en-18031.html")], "cra-readiness.html": [EUE, ("CRA gap analysis", "cra-readiness.html")],
+             "payment-terminal-eu.html": [EUE, ("Payment terminals: RED and CRA", "payment-terminal-eu.html")], "medical-device.html": [MEDE],
+             "medical-iec-81001-5-1.html": [MEDE, ("IEC 81001-5-1", "medical-iec-81001-5-1.html")], "medical-iso-13485.html": [MEDE, ("ISO 13485", "medical-iso-13485.html")],
+             "payment.html": [("Payment", "payment.html")], "product-safety.html": [("Product safety", "product-safety.html")], "insights.html": [("News and training", "insights.html")],
+             "about.html": [("About us", "about.html")], "privacy.html": [("Privacy policy", "privacy.html")]}
+
+def seo_block(name, meta, body, lang="zh"):
     base = name.replace("_v4", "")
-    url = SITE + CANON.get(base, "/" + base.replace(".html", ""))
+    site = SITE if lang == "zh" else SITE_EN
+    url = site + CANON.get(base, "/" + base.replace(".html", ""))
+    zh_url, en_url = SITE + CANON.get(base, "/" + base.replace(".html", "")), SITE_EN + (CANON.get(base, "/" + base.replace(".html", "")) or "/")
     img = ASSET + "assets/img/" + OGIMG.get(base, "hero-server.jpg")
     t, d = html.escape(meta["title"]), html.escape(meta.get("desc", ""))
     out = [f'<link rel="canonical" href="{url}">',
-           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="SVS Lab 安合規律">', '<meta property="og:locale" content="zh_TW">',
+           f'<link rel="alternate" hreflang="zh-Hant" href="{zh_url}">', f'<link rel="alternate" hreflang="en" href="{en_url}">', f'<link rel="alternate" hreflang="x-default" href="{en_url}">',
+           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="' + ("SVS Lab 安合規律" if lang == "zh" else "SVS Lab") + '">', '<meta property="og:locale" content="' + ("zh_TW" if lang == "zh" else "en_US") + '">',
            f'<meta property="og:url" content="{url}">', f'<meta property="og:title" content="{t}">', f'<meta property="og:description" content="{d}">', f'<meta property="og:image" content="{img}">',
            '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{t}">', f'<meta name="twitter:description" content="{d}">', f'<meta name="twitter:image" content="{img}">']
-    graph = [ORG] if name == "index.html" else [{"@type": "WebPage", "@id": url, "url": url, "name": meta["title"], "publisher": {"@id": SITE + "#org"}}]
-    trail = CRUMBS.get(name.replace("_v4", "").replace("_v3", ""))
+    org = ORG if lang == "zh" else ORG_EN
+    graph = [org] if name == "index.html" else [{"@type": "WebPage", "@id": url, "url": url, "name": meta["title"], "inLanguage": "zh-Hant" if lang == "zh" else "en", "publisher": {"@id": org["@id"]}}]
+    trail = (CRUMBS if lang == "zh" else CRUMBS_EN).get(name.replace("_v4", "").replace("_v3", ""))
     if trail:  # 麵包屑結構化資料（BreadcrumbList）：首頁 > 上層 > 本頁
-        items = [("首頁", "index.html")] + trail
+        items = [("首頁" if lang == "zh" else "Home", "index.html")] + trail
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + CANON.get(p, "/" + p.replace(".html", "")) if p != "index.html" else SITE + "/"}
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": site + CANON.get(p, "/" + p.replace(".html", "")) if p != "index.html" else site + "/"}
             for i, (n, p) in enumerate(items)]})
     faq = re.search(r'id="faq".*?(?=id="terms"|</section>)', body, flags=re.S)
     if faq:
@@ -103,7 +121,7 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     meta_line, body = raw.split("\n", 1)
     meta = json.loads(re.search(r"<!--(.*)-->", meta_line).group(1))
     nav = meta.get("nav", "")
-    hdr = header
+    hdr = header.replace("{{page}}", page.name)
     h = hdr.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else hdr
     if "{{contact}}" not in body:  # 沒有聯絡表單的頁面（如隱私權），頁首的預約按鈕連回首頁表單
         h = h.replace('href="#contact"', 'href="index.html#contact"')
@@ -158,7 +176,7 @@ sm_body = f"""<section class="band">
  </div>
 </section>
 """
-(root / "sitemap.html").write_text(newtab(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="", seo="") + header + sm_body + footer), encoding="utf-8")
+(root / "sitemap.html").write_text(newtab(HEAD.format(title="網站架構圖｜SVS Lab 試作", desc="", body="", seo="") + header.replace("{{page}}", "index.html") + sm_body + footer), encoding="utf-8")
 print("built sitemap.html")
 
 # 知識與培訓頁的文章卡片也各自成為一筆
@@ -170,3 +188,35 @@ for m in re.finditer(r'<a class="post[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', 
 
 (root / "search-index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
 print("search-index.json:", len(index), "筆")
+
+
+# ── 英文版：src/en/pages + src/en/partials → en/（資源路徑加 ../，站內搜尋用 en/search-index.json）──
+EP = root / "src" / "en"
+if (EP / "pages").exists():
+    eh, ef, ec = [(EP / "partials" / f).read_text(encoding="utf-8") for f in ("header.html", "footer.html", "contact.html")]
+    out_dir = root / "en"; out_dir.mkdir(exist_ok=True)
+    HEAD_EN = HEAD.replace('<html lang="zh-Hant-TW">', '<html lang="en">')
+    up = lambda s: re.sub(r'((?:src|href)=")(assets|css|js)/', r"\1../\2/", s)
+    eindex = []
+    for page in sorted((EP / "pages").glob("*.html")):
+        meta_line, body = page.read_text(encoding="utf-8").split("\n", 1)
+        meta = json.loads(re.search(r"<!--(.*)-->", meta_line).group(1))
+        nav = meta.get("nav", "")
+        h = eh.replace("{{page}}", page.name)
+        h = h.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else h
+        if "{{contact}}" not in body:
+            h = h.replace('href="#contact"', 'href="index.html#contact"')
+        body = body.replace("{{contact}}", ec.replace("{{need}}", meta.get("need", "")))
+        out = HEAD_EN.format(title=meta["title"], desc=meta.get("desc", ""), body=meta.get("body", ""), seo=seo_block(page.name, meta, body, "en")) + h + body + ef
+        (out_dir / page.name).write_text(up(newtab(out)), encoding="utf-8")
+        ptitle = meta["title"].split("|")[0].strip()
+        for m in re.finditer(r'<section([^>]*)>(.*?)</section>', body, flags=re.S):
+            im = re.search(r'\bid="([^"]+)"', m.group(1)); sid = im.group(1) if im else None
+            if sid == "contact": continue
+            hm = re.search(r"<h[12][^>]*>(.*?)</h[12]>", m.group(2), flags=re.S)
+            txt = text_of(m.group(2))
+            if len(txt) < 20: continue
+            eindex.append({"page": ptitle, "title": text_of(hm.group(1)) if hm else ptitle, "url": page.name + (f"#{sid}" if sid else ""), "text": txt[:1500]})
+        print("built en/" + page.name)
+    (out_dir / "search-index.json").write_text(json.dumps(eindex, ensure_ascii=False), encoding="utf-8")
+    print("en/search-index.json:", len(eindex))

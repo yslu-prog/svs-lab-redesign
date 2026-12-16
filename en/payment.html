@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Payment Testing: EMVCo, PCI PTS and MPoC | SVS Lab</title>
+<meta name="description" content="EMV Level 1–3, PCI PTS, PIN Security, MPoC, PCI DSS, 3DS and ASV scanning through one point of contact in Taipei, with Applus+ Laboratories.">
+<link rel="icon" href="../assets/svs-logo.svg">
+<link rel="canonical" href="https://securevectorlab.com/payment-fintech">
+<link rel="alternate" hreflang="zh-Hant" href="https://securevectorlab.com/zh-hant/payment-fintech">
+<link rel="alternate" hreflang="en" href="https://securevectorlab.com/payment-fintech">
+<link rel="alternate" hreflang="x-default" href="https://securevectorlab.com/payment-fintech">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SVS Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://securevectorlab.com/payment-fintech">
+<meta property="og:title" content="Payment Testing: EMVCo, PCI PTS and MPoC | SVS Lab">
+<meta property="og:description" content="EMV Level 1–3, PCI PTS, PIN Security, MPoC, PCI DSS, 3DS and ASV scanning through one point of contact in Taipei, with Applus+ Laboratories.">
+<meta property="og:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-payment.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payment Testing: EMVCo, PCI PTS and MPoC | SVS Lab">
+<meta name="twitter:description" content="EMV Level 1–3, PCI PTS, PIN Security, MPoC, PCI DSS, 3DS and ASV scanning through one point of contact in Taipei, with Applus+ Laboratories.">
+<meta name="twitter:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-payment.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/payment-fintech", "url": "https://securevectorlab.com/payment-fintech", "name": "Payment Testing: EMVCo, PCI PTS and MPoC | SVS Lab", "inLanguage": "en", "publisher": {"@id": "https://securevectorlab.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://securevectorlab.com/"}, {"@type": "ListItem", "position": 2, "name": "Payment", "item": "https://securevectorlab.com/payment-fintech"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where should we start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a scoping consultation. Based on your product’s layer, we help you plan the right combination of evaluations."}}, {"@type": "Question", "name": "How long does an evaluation usually take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the product type and evaluation level. Working with the lab early in development means the gap analysis finds nonconformities before the formal evaluation clock starts."}}, {"@type": "Question", "name": "Can PCI DSS, 3DS, PIN Security and ASV be done together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All four can be handled through one point of contact, so hardware, firmware, software and processes are planned together."}}, {"@type": "Question", "name": "What is the difference between compliance, approval and certification?", "acceptedAnswer": {"@type": "Answer", "text": "“Compliance” applies to systems: for PCI DSS, the assessor issues a Report on Compliance (ROC) and an Attestation of Compliance (AOC). “Approval” applies to devices, such as EMVCo Level 1 and Level 2 letters of approval or a listing on the PCI PTS approved device list. “Certification” usually refers to Level 3 card scheme certification."}}, {"@type": "Question", "name": "What happens when a PCI PTS approval expires?", "acceptedAnswer": {"@type": "Answer", "text": "The device is removed from the PCI SSC approved list, and each card scheme decides whether it can still be used. Typically, no new deployments are allowed and existing devices are scheduled for replacement. New devices should be tested to the PTS POI version currently open for new approvals."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=e2c325cb">
+</head>
+<body class="c-pay">
+<div class="proto">Prototype (internal only): content from the current securevectorlab.com, reorganized for the new site structure. <a href="../sitemap.html">Site map (Chinese) →</a></div>
+<header class="top">
+ <div class="bar">
+  <a class="logos" href="index.html" aria-label="SVS Lab home"><img width="309" height="70" src="../assets/svs-logo.svg" alt="Secure Vectors Surveillance"><i aria-hidden="true"></i><img width="600" height="194" class="ap" src="../assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
+  <nav class="main" aria-label="Main menu">
+   <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">Cybersecurity Lab</a>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">Firmware and Embedded Systems</a><a href="cybersecurity-lab.html#t2">SBOM and Supply Chain Security</a><a href="cybersecurity-lab.html#t3">Penetration Testing</a><a href="cybersecurity-lab.html#t4">Vulnerability Scanning</a><a href="cybersecurity-lab.html#t5">Source Code Review</a></div></div>
+   <div class="c-cra"><a href="eu-cra.html" data-nav="cra">EU CRA</a>
+    <div class="drop"><a href="eu-cra.html">What the CRA Requires</a><a href="eu-cra.html#check">CRA Scope and Classification</a><a href="payment-terminal-eu.html">Payment Terminals: RED (EN 18031-3) and CRA ↗</a><a href="cra-readiness.html">CRA Gap Analysis ↗</a><a href="en-18031.html">RED (EN 18031) Self-Check ↗</a><a href="https://securevectorlab.com/news/en-18031-for-dummies" target="_blank" rel="noopener">RED (EN 18031) Beginner’s Guide and Tests ↗</a></div></div>
+   <div class="c-med"><a href="medical-device.html" data-nav="med">Medical Devices</a>
+    <div class="drop"><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR (NB 3121 / NB 2764)</a><a href="medical-device.html#surfaces">Technical Testing Services</a><a href="medical-iec-81001-5-1.html">IEC 81001-5-1 Gap Analysis ↗</a><a href="medical-iso-13485.html">ISO 13485 QMS and Cybersecurity ↗</a></div></div>
+   <div class="c-pay"><a href="payment.html" data-nav="pay" aria-current="page">Payment</a>
+    <div class="drop"><a href="payment.html#svc">EMV Level 1–3</a><a href="payment.html#svc">PCI PTS, MPoC and More</a><a href="https://www.securevectors.com/pci-dss" target="_blank" rel="noopener">PCI DSS ↗</a><a href="https://www.securevectors.com/pci-asv-buy-online" target="_blank" rel="noopener">PCI ASV ↗</a></div></div>
+   <div class="c-safe"><a href="product-safety.html" data-nav="safe">Product Safety</a>
+    <div class="drop"><a href="product-safety.html#svc">Electrical Safety (IEC)</a><a href="product-safety.html#svc">EMC</a><a href="product-safety.html#svc">Wireless and Cellular</a><a href="product-safety.html#regs">Market Access by Country</a><p>Provided through the Applus+ Laboratories network</p></div></div>
+   <div><a href="insights.html" data-nav="ins">News and Training</a>
+    <div class="drop"><a href="insights.html#media">Media Coverage</a><a href="insights.html#articles">Knowledge Articles</a><a href="insights.html#events">Training and Seminars</a><a href="insights.html#downloads">Downloads</a></div></div>
+   <div><a href="about.html" data-nav="about">About Us</a>
+    <div class="drop"><a href="about.html#why">Why SVS Lab</a><a href="about.html#creds">Accreditations</a><a href="about.html#alliance">Our Network</a></div></div>
+  </nav>
+  <div class="tools"><button class="search-btn" type="button" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="../payment.html" hreflang="zh-Hant" lang="zh-Hant">繁中 / EN</a><a class="btn" href="#contact">Get a Quote</a></div>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+<div class="search-panel" hidden>
+  <div class="search-inner">
+   <label class="sr" for="site-q">Search the site</label>
+   <input id="site-q" type="search" placeholder="Search services, standards or articles, e.g. EN 18031, SBOM, PCI" autocomplete="off">
+   <ul class="search-results" aria-live="polite"></ul>
+  </div>
+ </div>
+</header>
+<style>
+.sgrp{font-size:15px;color:var(--cink);margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}.qlinks span{font-size:13px;opacity:.8;margin-right:4px}.qlinks a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);padding:4px 14px;font-weight:600;font-size:14px}.qlinks a:hover{background:rgba(255,255,255,.15)}
+#svc .grid4 .card .note{margin:6px 0 0}
+</style>
+<section class="band cat img"><img width="2000" height="849" class="bg" src="../assets/img/hero-payment.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Payment</p>
+  <p class="kicker">EMVCo · PCI SSC · Payment security</p>
+  <h1>International payment testing for<br>terminals and payment chips (PCI PTS / EMVCo)</h1>
+  <p class="lead">For POS, mPOS and SoftPOS solutions.<br>One point of contact in Taipei for EMVCo and PCI testing and submission,<br>backed by Applus+ Laboratories, a global leader in testing, inspection and certification.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">Book a testing assessment</a><a class="btn ghost" href="insights.html#downloads">Download the one-page overview</a></div>
+  <p class="qlinks"><span>Quick links</span><a href="#emv">EMV</a><a href="#pts">PCI PTS</a><a href="https://www.securevectors.com/pci-dss" target="_blank" rel="noopener">PCI DSS ↗</a><a href="https://www.securevectors.com/pci-asv-buy-online" target="_blank" rel="noopener">ASV ↗</a></p>
+ </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="scroll">
+ <a href="#who">Who it applies to</a><a href="#svc">Services</a><a href="#process">Service process</a><a href="#regs">Regulations</a><a href="#creds">Credentials</a>
+</div></nav>
+
+<section class="band" id="who">
+ <div class="wrap">
+  <p class="kicker">Who it applies to</p>
+  <h2>Products that need payment testing: card terminals, payment chips and mobile payment apps</h2>
+  <ul class="who" style="margin-top:20px">
+   <li><b>Payment terminal manufacturers</b><br>POS, mPOS, card readers, POI devices</li>
+   <li><b>EMV kernel developers</b><br>Contact and contactless kernels</li>
+   <li><b>SoftPOS / mobile payment solutions</b><br>Off-the-shelf phones used as payment terminals</li>
+   <li><b>Acquirers and payment service providers</b><br>Systems that process, transmit or store card data</li>
+  </ul>
+ </div>
+</section>
+
+
+<section class="band" id="svc">
+ <div class="wrap">
+  <p class="kicker">Services</p>
+  <h2>From chip to back end, one point of contact</h2>
+  <p class="note" style="margin-top:6px">EMV sequence: Level 1 → Level 2 → Level 3. Timelines for each stage depend on the card scheme.</p>
+  <h3 class="sgrp">Device testing | Card terminals, payment chips</h3>
+  <div class="grid4">
+   <div class="card accent" id="emv"><h3>EMV Level 1 and Level 2</h3><p>Testing of terminal hardware and the payment kernel (terminal type approval).</p><div class="std"><span>Contact</span><span>Contactless</span></div></div>
+   <div class="card accent" id="pts"><h3>PCI PTS</h3><p>Physical tamper resistance and firmware security testing of terminals and POI devices.</p><div class="std"><span>Tamper resistance</span><span>Firmware</span></div></div>
+   <div class="card accent"><h3>PIN Security</h3><p>Logical security review of PIN entry devices, PIN management and key handling processes.</p><div class="std"><span>PED</span><span>Key management</span></div></div>
+   <div class="card accent"><h3>EN 18031-3 and EU CRA</h3><p>Wireless card terminals sold in the EU must meet the RED cybersecurity requirements (<span style="white-space:nowrap">EN 18031-3</span>), with the CRA taking over from December 2027.</p><p><a href="payment-terminal-eu.html">EU test scope for card terminals →</a></p></div>
+  </div>
+  <h3 class="sgrp">Integration testing</h3>
+  <div class="grid4">
+   <div class="card accent" id="emv3"><h3>EMV Level 3</h3><p>Card scheme certification testing once the terminal is integrated with the acquiring system.</p><div class="std"><span>Card scheme networks</span></div></div>
+  </div>
+  <h3 class="sgrp">Software and systems</h3>
+  <div class="grid4">
+   <div class="card accent"><h3>PCI MPoC / SoftPOS</h3><p>Software security testing when commercial off-the-shelf (COTS) smartphones are used as payment terminals.</p><div class="std"><span>COTS</span><span>SoftPOS</span></div></div>
+   <div class="card accent" id="dss"><h3>PCI DSS and 3DS</h3><p>A QSA-led assessment of the payment environment, resulting in a Report on Compliance (ROC) and Attestation of Compliance (AOC); 3-D Secure is assessed alongside.</p><p class="note">Provided by our parent company, Secure Vectors. <a href="https://www.securevectors.com/pci-dss" target="_blank" rel="noopener">PCI DSS services → ↗</a></p><div class="std"><span>DSS v4.0</span><span>3DS</span><span>ROC · AOC</span></div></div>
+   <div class="card accent" id="asv"><h3>ASV vulnerability scanning</h3><p>Quarterly external vulnerability scans by an Approved Scanning Vendor, with reports ready for your assessment.</p><p class="note"><a href="https://www.securevectors.com/pci-asv-buy-online" target="_blank" rel="noopener">Buy ASV scans online → ↗</a></p><div class="std"><span>Quarterly</span><span>External scan</span></div></div>
+  </div>
+  <p class="note" style="margin-top:16px">We also provide pre-testing gap analysis and document review, test scheduling and execution, and end-to-end management of EMVCo, PCI and card scheme approvals. The underlying penetration testing and source code review are done by our <a href="cybersecurity-lab.html">cybersecurity lab</a>.</p>
+ </div>
+</section>
+
+
+<section class="band" id="process">
+ <div class="wrap">
+  <p class="kicker">Service process</p>
+  <h2>From scoping to approval</h2>
+  <ol class="steps" style="margin-top:24px">
+   <li><h3>Scoping</h3><p>We plan the right combination of evaluations for your product’s layer: hardware, firmware, software or system.</p></li>
+   <li><h3>Gap analysis</h3><p>Nonconformities are found before the formal evaluation clock starts, shortening your time to market.</p></li>
+   <li><h3>Testing and retesting</h3><p>Issues are reported as soon as they are found. After fixes, only failed items are retested.</p></li>
+   <li><h3>Submission and approval</h3><p>Approvals are issued by PCI SSC and EMVCo respectively, with our Taipei team tracking every step.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="regs">
+ <div class="wrap">
+  <p class="kicker">Regulations</p>
+  <h2>Why does one card terminal have to satisfy four different bodies?</h2>
+  <div class="scroll" style="margin-top:20px">
+  <table>
+   <thead><tr><th>Who requires it</th><th>Standard</th><th>Why it can hold you up</th></tr></thead>
+   <tbody>
+    <tr><td>EMVCo · international card schemes</td><td>EMVCo Level 1–3, card scheme test programs</td><td>Without approval, transactions cannot be accepted. Hardware, kernel and network integration each need separate approval, and submissions queue</td></tr>
+    <tr><td>PCI SSC · acquirers</td><td>PCI DSS, PIN Security, 3DS, quarterly ASV scans</td><td>A condition of the acquiring contract, renewed every year</td></tr>
+    <tr><td>PCI SSC</td><td>PCI PTS, PCI MPoC</td><td>A precondition for selling terminals and mobile acceptance software</td></tr>
+    <tr><td>European Union</td><td>EU CRA (from December 2027)</td><td>Payment terminals are products with digital elements and need CRA documentation to enter the EU</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p style="margin-top:16px">Existing PTS / MPoC evidence gives you a head start on the CRA. <a href="eu-cra.html">See the CRA route →</a></p>
+ </div>
+</section>
+
+<section class="band cat" id="creds">
+ <div class="wrap">
+  <p class="kicker">Credentials</p>
+  <h2>Our payment testing credentials (PCI, EMVCo)</h2>
+  <div class="badges" style="margin-top:20px">
+   <div class="badge"><b>Secure Vectors · PCI QSA / ASV</b><span>The parent company of SVS Lab, focused on payment security since 2010 and familiar with the requirements of issuers, acquirers and payment brands. It supports more than 300 companies a year and holds a 70% market share in Taiwan.</span></div>
+   <div class="badge"><b>Applus+ Laboratories</b><span>EMVCo-accredited laboratory, with accreditation extended to contactless (C-8)</span></div>
+   <div class="badge"><b>SVS Lab · ISO/IEC 17025</b><span>Taipei cybersecurity testing laboratory</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">FAQ</p>
+  <h2>Payment security testing FAQ</h2>
+  <details><summary>Where should we start?</summary><p>Start with a scoping consultation. Based on your product’s layer, we help you plan the right combination of evaluations.</p></details>
+  <details><summary>How long does an evaluation usually take?</summary><p>It depends on the product type and evaluation level. Working with the lab early in development means the gap analysis finds nonconformities before the formal evaluation clock starts.</p></details>
+  <details><summary>Can PCI DSS, 3DS, PIN Security and ASV be done together?</summary><p>Yes. All four can be handled through one point of contact, so hardware, firmware, software and processes are planned together.</p></details>
+  <details><summary>What is the difference between compliance, approval and certification?</summary><p>“Compliance” applies to systems: for PCI DSS, the assessor issues a Report on Compliance (ROC) and an Attestation of Compliance (AOC). “Approval” applies to devices, such as EMVCo Level 1 and Level 2 letters of approval or a listing on the PCI PTS approved device list. “Certification” usually refers to Level 3 card scheme certification.</p></details>
+  <details><summary>What happens when a PCI PTS approval expires?</summary><p>The device is removed from the PCI SSC approved list, and each card scheme decides whether it can still be used. Typically, no new deployments are allowed and existing devices are scheduled for replacement. New devices should be tested to the PTS POI version currently open for new approvals.</p></details>
+ </div>
+</section>
+
+<section class="band alt" id="posts">
+ <div class="wrap">
+  <p class="kicker">Related articles</p>
+  <h2>Payment security knowledge articles</h2>
+  <p class="note">Payment articles are published on our parent company’s Secure Vectors site and open in a new tab.</p>
+  <div class="grid3" style="margin-top:20px">
+   <a class="post" href="https://www.securevectors.com/news/pci-dss-risk-entry-points-defense" target="_blank" rel="noopener"><div class="ptag">PCI DSS</div><div class="meta"><small>November 24, 2026 · <span class="ext">Secure Vectors site ↗</span></small><h3>Login Blocked. Is Your Data Safe? Three Weak Points and the PCI DSS Controls That Help</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/news/pci-dss-12-requirements-explained" target="_blank" rel="noopener"><div class="ptag">PCI DSS</div><div class="meta"><small>November 23, 2026 · <span class="ext">Secure Vectors site ↗</span></small><h3>Securing Cardholder Data: The 12 PCI DSS Requirements, Stage by Stage</h3></div></a>
+   <a class="post" href="https://www.securevectors.com/news/our-alliance-partner-applus-laboratories-expands-emvco-accreditation-to-contactless-c-8-product-test" target="_blank" rel="noopener"><div class="ptag">EMVCo</div><div class="meta"><small>December 5, 2025 · <span class="ext">Secure Vectors site ↗</span></small><h3>Our Alliance Partner Applus+ Laboratories Expands EMVCo Accreditation to Contactless (C-8) Product Testing</h3></div></a>
+  </div>
+ </div>
+</section>
+<section class="band tint" id="contact">
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <h2>Book a testing assessment<br>and define your test scope</h2>
+   <p class="lead">Fill in the form and we will contact you shortly. We can sign a non-disclosure agreement (NDA) before any technical documents are exchanged.</p>
+   <p style="margin:14px 0 4px;font-weight:600">What happens after you send your request:</p>
+   <ol class="mini-steps">
+    <li>We review your product information and target markets</li>
+    <li>If needed, a short call to confirm the test scope</li>
+    <li>You receive a written scope, timeline and quotation</li>
+   </ol>
+   <div class="ask-lab"><p>Want to know more about the lab first?</p><a class="btn ghost" href="insights.html#downloads">Download the lab profile (PDF)</a></div>
+  </div>
+  <form class="contact" novalidate>
+   <input type="hidden" name="need" value="Payment">
+   <label>Company *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>Contact name *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Work email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>Product name / model<input name="product"></label>
+   <label>When do you need the report?<input name="due" placeholder="e.g. Q2 2027"></label>
+   <fieldset class="full markets"><legend>Target markets (select all that apply)</legend><label><input type="checkbox" name="market" value="EU">EU</label><label><input type="checkbox" name="market" value="US">US</label><label><input type="checkbox" name="market" value="CN">China</label><label><input type="checkbox" name="market" value="Other">Other</label></fieldset>
+   <label class="full">Product description *<textarea name="msg" rows="4" required placeholder="e.g. Wi-Fi smart doorbell with a mobile app, to be sold in the EU. You can also paste a link to the product page."></textarea><span class="err"></span></label>
+   <details class="full upl">
+    <summary>+ Attach a user manual or datasheet (optional)</summary>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>Drag files here, or click to choose files</b><span>Select several files at once or add them in batches (PDF, Word, PowerPoint, Excel, ZIP)</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </details>
+   <div class="full">
+    <button class="btn" type="submit">Get a test scope and quote</button>
+    <p class="note" style="margin-top:12px">If the manual isn’t available yet, you can send it once the scope is confirmed. We recommend preparing 2–3 samples for testing.<br>Your information is used only to assess the scope and prepare a quotation, and is protected under our confidentiality obligations. It is not shared with third parties other than our partner laboratories.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="../assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="../assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
+    <p><b>Secure Vectors Surveillance Inc.</b><br>安合規律檢驗有限公司<br>ISO/IEC 17025-accredited cybersecurity laboratory<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories alliance partner and recognized laboratory ↗</a></p></div>
+   <div><p class="fh">Services</p><a href="cybersecurity-lab.html">Cybersecurity Lab</a><a href="eu-cra.html">EU CRA (products with digital elements)</a><a href="medical-device.html">Medical Devices (MDR / FDA)</a><a href="payment.html">Payment (PCI / EMVCo)</a><a href="product-safety.html">Product Safety</a></div>
+   <div><p class="fh">News and Training</p><a href="insights.html#media">Media Coverage</a><a href="insights.html#articles">Knowledge Articles</a><a href="insights.html#events">Training and Seminars</a><a href="insights.html#downloads">Downloads</a></div>
+   <div><p class="fh">Company</p><a href="about.html">About Us</a><a href="about.html#creds">Accreditations</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+  </div>
+  <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · All rights reserved · <a class="inline" href="privacy.html">Privacy Policy</a></span><span>Taipei, Taiwan · Cybersecurity laboratory | Testing, inspection and certification</span></div>
+ </div>
+</footer>
+<div class="fab-group"><button class="to-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>Live chat</button></div>
+<div class="chat-box" role="dialog" aria-label="Live chat">
+ <header><b>SVS Lab cybersecurity laboratory</b><small>Live replies Mon–Fri, 09:00–18:00 (Taiwan time, GMT+8)</small></header>
+ <div class="body">Prototype only. On the live site this becomes a tawk.to or Crisp chat window: visitors type on the page and our team replies in real time from the mobile app or dashboard. Outside office hours, messages are kept and answered the next business day.</div>
+</div>
+<script src="../js/main.js?v=e2c325cb"></script>
+</body>
+</html>

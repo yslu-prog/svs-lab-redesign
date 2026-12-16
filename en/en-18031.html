@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EN 18031 Testing for RED Cybersecurity | SVS Lab</title>
+<meta name="description" content="EN 18031 testing for the RED cybersecurity requirements at an ISO/IEC 17025 lab in Taipei: applicability check, 8-step process and test checklist.">
+<link rel="icon" href="../assets/svs-logo.svg">
+<link rel="canonical" href="https://securevectorlab.com/en-18031">
+<link rel="alternate" hreflang="zh-Hant" href="https://securevectorlab.com/zh-hant/en-18031">
+<link rel="alternate" hreflang="en" href="https://securevectorlab.com/en-18031">
+<link rel="alternate" hreflang="x-default" href="https://securevectorlab.com/en-18031">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SVS Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://securevectorlab.com/en-18031">
+<meta property="og:title" content="EN 18031 Testing for RED Cybersecurity | SVS Lab">
+<meta property="og:description" content="EN 18031 testing for the RED cybersecurity requirements at an ISO/IEC 17025 lab in Taipei: applicability check, 8-step process and test checklist.">
+<meta property="og:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-cra.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EN 18031 Testing for RED Cybersecurity | SVS Lab">
+<meta name="twitter:description" content="EN 18031 testing for the RED cybersecurity requirements at an ISO/IEC 17025 lab in Taipei: applicability check, 8-step process and test checklist.">
+<meta name="twitter:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-cra.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/en-18031", "url": "https://securevectorlab.com/en-18031", "name": "EN 18031 Testing for RED Cybersecurity | SVS Lab", "inLanguage": "en", "publisher": {"@id": "https://securevectorlab.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://securevectorlab.com/"}, {"@type": "ListItem", "position": 2, "name": "EU CRA", "item": "https://securevectorlab.com/eu-cra"}, {"@type": "ListItem", "position": 3, "name": "RED (EN 18031)", "item": "https://securevectorlab.com/en-18031"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I self-declare conformity with EN 18031?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Where the standard is applied in full and none of its restrictions apply, the manufacturer can self-declare conformity, but must keep the technical documentation available for the authorities. If the product allows users not to set a password, a children’s product has no parental access control, or EN 18031-3 applies, those parts need notified body assessment."}}, {"@type": "Question", "name": "Do self-declared products still need third-party testing?", "acceptedAnswer": {"@type": "Answer", "text": "The regulation does not require it. For self-declared products, the manufacturer is responsible for the technical documentation. A third-party lab report is objective evidence for that documentation and helps demonstrate conformity during market surveillance checks or authority requests."}}, {"@type": "Question", "name": "Can an app be certified on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. An app that only controls the device has no standalone function and must be tested with the device."}}, {"@type": "Question", "name": "Is it a problem if the firmware has no OTA update?", "acceptedAnswer": {"@type": "Answer", "text": "The standard does not require over-the-air (OTA) updates as such. It requires that the firmware can be updated and that every update is verified before installation. An unverified update method is a nonconformity. For single-use products that realistically cannot be updated, you can justify having no update mechanism, and the lab assesses it case by case."}}, {"@type": "Question", "name": "What if a component has known vulnerabilities?", "acceptedAnswer": {"@type": "Answer", "text": "Components with known vulnerabilities must be updated or replaced before launch. If an assessment shows the vulnerability cannot be exploited in your product, you can document this, and the lab confirms it in a retest."}}, {"@type": "Question", "name": "Do medical devices need to meet EN 18031?", "acceptedAnswer": {"@type": "Answer", "text": "Medical devices covered by the MDR or IVDR are outside the scope of the RED cybersecurity requirements, so it is not legally required. However, EN 18031 test results can serve as supporting evidence in MDR and FDA cybersecurity documentation. Medical device cybersecurity testing →"}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=e2c325cb">
+</head>
+<body class="c-cra">
+<div class="proto">Prototype (internal only): content from the current securevectorlab.com, reorganized for the new site structure. <a href="../sitemap.html">Site map (Chinese) →</a></div>
+<header class="top">
+ <div class="bar">
+  <a class="logos" href="index.html" aria-label="SVS Lab home"><img width="309" height="70" src="../assets/svs-logo.svg" alt="Secure Vectors Surveillance"><i aria-hidden="true"></i><img width="600" height="194" class="ap" src="../assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
+  <nav class="main" aria-label="Main menu">
+   <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">Cybersecurity Lab</a>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">Firmware and Embedded Systems</a><a href="cybersecurity-lab.html#t2">SBOM and Supply Chain Security</a><a href="cybersecurity-lab.html#t3">Penetration Testing</a><a href="cybersecurity-lab.html#t4">Vulnerability Scanning</a><a href="cybersecurity-lab.html#t5">Source Code Review</a></div></div>
+   <div class="c-cra"><a href="eu-cra.html" data-nav="cra" aria-current="page">EU CRA</a>
+    <div class="drop"><a href="eu-cra.html">What the CRA Requires</a><a href="eu-cra.html#check">CRA Scope and Classification</a><a href="payment-terminal-eu.html">Payment Terminals: RED (EN 18031-3) and CRA ↗</a><a href="cra-readiness.html">CRA Gap Analysis ↗</a><a href="en-18031.html">RED (EN 18031) Self-Check ↗</a><a href="https://securevectorlab.com/news/en-18031-for-dummies" target="_blank" rel="noopener">RED (EN 18031) Beginner’s Guide and Tests ↗</a></div></div>
+   <div class="c-med"><a href="medical-device.html" data-nav="med">Medical Devices</a>
+    <div class="drop"><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR (NB 3121 / NB 2764)</a><a href="medical-device.html#surfaces">Technical Testing Services</a><a href="medical-iec-81001-5-1.html">IEC 81001-5-1 Gap Analysis ↗</a><a href="medical-iso-13485.html">ISO 13485 QMS and Cybersecurity ↗</a></div></div>
+   <div class="c-pay"><a href="payment.html" data-nav="pay">Payment</a>
+    <div class="drop"><a href="payment.html#svc">EMV Level 1–3</a><a href="payment.html#svc">PCI PTS, MPoC and More</a><a href="https://www.securevectors.com/pci-dss" target="_blank" rel="noopener">PCI DSS ↗</a><a href="https://www.securevectors.com/pci-asv-buy-online" target="_blank" rel="noopener">PCI ASV ↗</a></div></div>
+   <div class="c-safe"><a href="product-safety.html" data-nav="safe">Product Safety</a>
+    <div class="drop"><a href="product-safety.html#svc">Electrical Safety (IEC)</a><a href="product-safety.html#svc">EMC</a><a href="product-safety.html#svc">Wireless and Cellular</a><a href="product-safety.html#regs">Market Access by Country</a><p>Provided through the Applus+ Laboratories network</p></div></div>
+   <div><a href="insights.html" data-nav="ins">News and Training</a>
+    <div class="drop"><a href="insights.html#media">Media Coverage</a><a href="insights.html#articles">Knowledge Articles</a><a href="insights.html#events">Training and Seminars</a><a href="insights.html#downloads">Downloads</a></div></div>
+   <div><a href="about.html" data-nav="about">About Us</a>
+    <div class="drop"><a href="about.html#why">Why SVS Lab</a><a href="about.html#creds">Accreditations</a><a href="about.html#alliance">Our Network</a></div></div>
+  </nav>
+  <div class="tools"><button class="search-btn" type="button" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="../en-18031.html" hreflang="zh-Hant" lang="zh-Hant">繁中 / EN</a><a class="btn" href="#contact">Get a Quote</a></div>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+<div class="search-panel" hidden>
+  <div class="search-inner">
+   <label class="sr" for="site-q">Search the site</label>
+   <input id="site-q" type="search" placeholder="Search services, standards or articles, e.g. EN 18031, SBOM, PCI" autocomplete="off">
+   <ul class="search-results" aria-live="polite"></ul>
+  </div>
+ </div>
+</header>
+<style>
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts3 div{border-left:3px solid rgba(255,255,255,.6);padding:4px 14px}.facts3 b{display:block;font-size:13px;opacity:.85}.facts3 span{font-size:15px}
+.chk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;margin-top:24px}
+.chk .qp,.chk .side{background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:26px}
+.chk .prog{display:flex;gap:6px;margin-bottom:14px}.chk .prog i{flex:1;height:4px;background:var(--line)}.chk .prog i.on{background:var(--c)}
+.chk .qn{font:600 13px "IBM Plex Mono",monospace;color:var(--cink)}.chk .qt{font-size:20px;font-weight:600;margin:8px 0 6px}.chk .qh{color:var(--mute);font-size:15px}
+.chk .ans{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chk .ans button{padding:10px 22px}
+.chk .side h3{font-size:16px}.chk .trail{list-style:none;padding:0;margin:0 0 12px;font-size:14px}.chk .trail li{padding:6px 0;border-bottom:1px solid var(--line)}.chk .trail b{color:var(--cink)}
+.chk .res h3{font-size:20px}.chk .std3{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chk .std3 span{padding:4px 12px;background:var(--ct);color:var(--cink);font-weight:600;font-size:14px}
+.chk .disc{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:860px){.chk,.facts3{grid-template-columns:1fr}}
+.stepper{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:30px;position:relative}
+.stepper::before{content:"";position:absolute;left:calc(100%/16);right:calc(100%/16);top:21px;height:2px;background:var(--line)}
+.stepper button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 4px;text-align:center;position:relative}
+.stepper .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--cd);background:var(--card);display:grid;place-items:center;font-weight:600;color:var(--cd)}
+.stepper .slow .dot{border-style:dashed}
+.stepper .lbl{font-size:13.5px;line-height:1.4}
+.stepper button:hover .dot{background:var(--ct)}.stepper button.on .dot{background:var(--c);border-color:var(--c);color:#fff}.stepper button.on .lbl{font-weight:600;color:var(--cink)}
+.spanel{margin-top:24px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;border-left:4px solid var(--c);padding:22px 24px}
+.spanel .rk{font:600 13px "IBM Plex Mono",monospace;color:var(--cink);margin:0 0 4px}.spanel>p{color:var(--mute)}.spanel h4{margin:16px 0 6px}
+ul.mech{list-style:none;padding:0;margin:8px 0 0}ul.mech li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}ul.mech b{display:block;color:var(--ink)}
+@media(max-width:760px){.stepper{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}.stepper button{flex:0 0 104px}.stepper::before{display:none}}
+.cklist{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.cklist .card h3{display:flex;justify-content:space-between;gap:8px}.cklist .card h3 small{font-weight:600;color:var(--cink)}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+label.ck input{margin-top:5px;accent-color:var(--c);width:18px;height:18px;flex:none}label.ck b{display:block;font-weight:600}label.ck small{color:var(--mute)}
+.ckbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:16px 20px;background:var(--ct)}
+@media(max-width:760px){.cklist{grid-template-columns:1fr}}
+</style>
+<section class="band cat img"><img width="2000" height="820" class="bg" src="../assets/img/hero-cra.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › <a href="eu-cra.html">EU CRA</a> › RED (EN 18031)</p>
+  <p class="kicker">EU RED (EN 18031) · CRA (Cyber Resilience Act)</p>
+  <h1>EN 18031 testing: the RED cybersecurity requirements are mandatory.<br>Is your product ready for the CRA in 2027?</h1>
+  <p class="lead">With the RED requirements now mandatory and the CRA taking over in December 2027, SVS Lab and Applus+ Laboratories provide testing in Taiwan and a route to notified body assessment.<br>The technical documentation and SBOM produced in EN 18031 testing also form the basis for CRA compliance.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#check">Find your standard in 4 questions</a><a class="btn ghost" href="#contact">Book a testing assessment</a></div>
+  <div class="facts3"><div><b>Who it applies to</b><span>Radio equipment sold in the EU (including smart POS terminals and IoT devices)</span></div><div><b>Timeline</b><span>RED requirements mandatory now; replaced by the CRA from December 11, 2027</span></div><div><b>Compliance route</b><span>EN 18031 testing demonstrates RED conformity and prepares you for the CRA</span></div></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="scroll">
+ <a href="#check">Applicability</a><a href="#process">Service process</a><a href="#prep">Before testing</a><a href="#creds">Credentials</a>
+</div></nav>
+
+<section class="band tint" id="check">
+ <div class="wrap">
+  <p class="kicker">Applicability</p>
+  <h2>4 questions to find your applicable EN 18031 standard and compliance route</h2>
+  <p class="lead">EN 18031 covers the three RED cybersecurity requirements: network protection (-1), personal data and privacy (-2) and protection from fraud (-3). Answer the 4 questions to see which parts apply and whether you can self-declare or need notified body assessment.</p>
+  <div class="chk">
+   <div class="qp" id="qpanel" aria-live="polite"></div>
+   <div class="side"><h3>Your answers</h3><ul class="trail" id="trail"><li>No answers yet</li></ul><p class="disc">This tool gives a first indication only. Actual applicability depends on the product’s technical documentation and the lab’s assessment.</p></div>
+  </div>
+  <details class="rules"><summary>See the rules as text</summary>
+   <ol>
+    <li>The product has wireless functions (e.g. Wi-Fi, Bluetooth, 3G/4G/5G, NFC) and is sold in the EU: the RED cybersecurity requirements apply. If not, the RED does not apply, but the product may still fall under the CRA from December 11, 2027.</li>
+    <li>The product can connect to the internet directly or through another device (e.g. a phone or gateway): EN 18031-1 (network protection) applies.</li>
+    <li>The product processes personal, traffic or location data, or is a childcare product, toy or wearable: EN 18031-2 (personal data and privacy) applies. Childcare products, toys and wearables are covered whether or not they connect to the internet.</li>
+    <li>The product connects to the internet and lets users transfer money, monetary value or virtual currency: EN 18031-3 (protection from fraud) applies.</li>
+   </ol>
+   <p>Conformity assessment route: parts covered by EN 18031-3 need notified body assessment. Other parts can be self-declared when the standard is applied in full and none of its restrictions apply. If the product allows users not to set a password, or a children’s product has no parental access control, those parts need notified body assessment.</p>
+  </details>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="wrap">
+  <p class="kicker">Service process</p>
+  <h2>From samples to report: the 8-step EN 18031 testing process</h2>
+  <p class="lead">Steps 5 and 6 most often need several rounds of fixes. An early gap analysis finds problems sooner and helps shorten the overall timeline. Select a step to see what is tested.</p>
+  <div class="stepper n8" role="tablist" aria-label="8-step testing process">
+   <button type="button" role="tab" id="sg1" aria-controls="sp1" aria-selected="true" class="on"><span class="dot">1</span><span class="lbl">Samples and architecture</span></button>
+   <button type="button" role="tab" id="sg2" aria-controls="sp2" aria-selected="false" class=""><span class="dot">2</span><span class="lbl">Gap analysis</span></button>
+   <button type="button" role="tab" id="sg3" aria-controls="sp3" aria-selected="false" class=""><span class="dot">3</span><span class="lbl">Applicability and design review</span></button>
+   <button type="button" role="tab" id="sg4" aria-controls="sp4" aria-selected="false" class=""><span class="dot">4</span><span class="lbl">SBOM and component scan</span></button>
+   <button type="button" role="tab" id="sg5" aria-controls="sp5" aria-selected="false" class=" slow"><span class="dot">5</span><span class="lbl">Security testing</span></button>
+   <button type="button" role="tab" id="sg6" aria-controls="sp6" aria-selected="false" class=" slow"><span class="dot">6</span><span class="lbl">Fixes and retesting</span></button>
+   <button type="button" role="tab" id="sg7" aria-controls="sp7" aria-selected="false" class=""><span class="dot">7</span><span class="lbl">Report and notified body</span></button>
+   <button type="button" role="tab" id="sg8" aria-controls="sp8" aria-selected="false" class=""><span class="dot">8</span><span class="lbl">Launch and records</span></button>
+  </div>
+  <div class="spanels">
+   <div class="spanel" role="tabpanel" id="sp1" aria-labelledby="sg1"><p class="rk">STEP 1/8 · Manufacturer</p><h3>Samples and architecture</h3><p>Provide the physical devices, app, server access details and technical documentation needed for testing.</p><h4>Architecture drives the workload: which scope level are you?</h4><div class="scroll"><table><thead><tr><th>Scope</th><th>Typical case</th><th>Requirements</th><th>Workload and timeline</th></tr></thead><tbody><tr><td>1. Device only</td><td>Fixed configuration, works offline</td><td>Wireless functions in the tested version must be off by default</td><td>Lowest, fastest</td></tr><tr><td>2. Device + app</td><td>Device controlled remotely by an app</td><td>Pairing control and transport encryption</td><td>Medium</td></tr><tr><td>3. Device + app + server</td><td>Data uploaded to a server for storage or processing</td><td>All of the above plus server-side data encryption and protection</td><td>Highest, longest</td></tr></tbody></table></div><p class="note">An app that only controls the device cannot be certified on its own and must be tested with the physical device.</p></div>
+   <div class="spanel" role="tabpanel" id="sp2" aria-labelledby="sg2" hidden><p class="rk">STEP 2/8 · SVS Lab</p><h3>EN 18031 gap analysis</h3><p>Lab engineers compare your technical documentation with EN 18031 clause by clause, focusing first on where the architecture does not meet the standard.</p></div>
+   <div class="spanel" role="tabpanel" id="sp3" aria-labelledby="sg3" hidden><p class="rk">STEP 3/8 · Manufacturer ⇄ SVS Lab</p><h3>Applicability and security design review</h3><p>Using the EN 18031 decision trees, we determine which security mechanisms apply and whether the reasons given for non-applicability hold. We also review your secure development lifecycle (SDLC) records to confirm security requirements are in the design specification.</p></div>
+   <div class="spanel" role="tabpanel" id="sp4" aria-labelledby="sg4" hidden><p class="rk">STEP 4/8 · SVS Lab</p><h3>SBOM and component scan</h3><p>We inventory the software bill of materials (SBOM) and identify known vulnerabilities (CVEs) in libraries and frameworks. If you have no SBOM yet, we can scan and produce one (quoted separately); if you have one, we check it.</p></div>
+   <div class="spanel" role="tabpanel" id="sp5" aria-labelledby="sg5" hidden><p class="rk">STEP 5/8 · SVS Lab · Common source of delay</p><h3>Security testing: completeness and sufficiency</h3><p>Hands-on testing of the product’s security mechanisms to confirm they match the technical documentation and are implemented well enough to achieve their purpose.</p><p>Each mechanism is verified: ACM access control · AUM authentication · SCM secure communication · SUM secure update · SSM / CCK secure storage and confidential cryptographic keys · GEC general equipment capabilities. Other mechanisms (RLM, CRY, LGM, DLM, UNM) are assessed for applicability. <a href="https://securevectorlab.com/news/en-18031-testing-process" target="_blank" rel="noopener">The 14 security mechanisms explained → ↗</a></p></div>
+   <div class="spanel" role="tabpanel" id="sp6" aria-labelledby="sg6" hidden><p class="rk">STEP 6/8 · Manufacturer fixes ⇄ SVS Lab retests · Common source of delay</p><h3>Fixing vulnerabilities and refining the design</h3><p>Based on the test report, your R&amp;D team fixes the vulnerabilities and corrects the underlying security design (such as authentication logic, key storage and architecture parameters). The lab then retests until the issues are confirmed fixed.</p></div>
+   <div class="spanel" role="tabpanel" id="sp7" aria-labelledby="sg7" hidden><p class="rk">STEP 7/8 · SVS Lab → Applus+ Laboratories notified body</p><h3>Test report and notified body assessment</h3><p>Our Taipei cybersecurity laboratory issues the test report under ISO/IEC 17025. If the product needs notified body assessment, we connect you with Applus+ Laboratories (NB 0370), and the test report can support the review.</p></div>
+   <div class="spanel" role="tabpanel" id="sp8" aria-labelledby="sg8" hidden><p class="rk">STEP 8/8 · Manufacturer</p><h3>Market launch and record keeping</h3><p>Keep the test report and cybersecurity technical documentation after launch. EU market surveillance authorities can request them through your authorized representative within a set deadline.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:26px">
+   <div class="card accent"><h3>What drives the timeline</h3><p>The test scope (device only is fastest; adding the app and server takes longer), the number of enabled wireless interfaces, how complete your development records are, and how many rounds of fixes are needed.</p></div>
+   <div class="card accent"><h3>What you receive</h3><ul><li>An EN 18031 test report issued under ISO/IEC 17025</li><li>Test records and findings as third-party evidence for your RED technical documentation</li><li>If notified body assessment is needed, a connection to Applus+ Laboratories (NB 0370), with the test report supporting the review</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="prep">
+ <div class="wrap">
+  <p class="kicker">Before testing</p>
+  <h2>Preparing for testing: a self-check</h2>
+  <p class="lead">Checking early and avoiding these 3 common gaps saves time and cost on fixes.</p>
+  <div class="grid3" style="margin-top:20px">
+   <div class="card"><span class="num">GAP 01</span><h3>Outsourced development without records</h3><p>Software and firmware are often developed externally, but no one keeps the secure development lifecycle (SDLC) records, so the development process review cannot be completed.</p></div>
+   <div class="card"><span class="num">GAP 02</span><h3>Firmware updates without verification</h3><p>The device can be updated, but there is no key or signature to verify the authenticity of the update before installation.</p></div>
+   <div class="card"><span class="num">GAP 03</span><h3>Sensitive data sent in plain text</h3><p>Relying on Bluetooth default encryption (often not enabled) means biometric or personal data is sent in plain text, which does not meet the standard’s protection requirements for personal data in transit.</p></div>
+  </div>
+  <h3 style="margin-top:34px">Testing checklist: tick what you already have</h3>
+  <div class="cklist">
+   <div class="card"><h3>Stage 1: before scoping<small class="cnt">0 / 5</small></h3><p class="note">We recommend preparing this information before the test scope is confirmed.</p><label class="ck"><input type="checkbox" value="Product overview and target markets"><span><b>Product overview and target markets</b><small>Confirm whether you sell in the EU, the US or both</small></span></label><label class="ck"><input type="checkbox" value="List of wireless interfaces"><span><b>List of wireless interfaces</b><small>Which radio modules the device has, and which interfaces are actually enabled</small></span></label><label class="ck"><input type="checkbox" value="Network architecture and data flows"><span><b>Network architecture and data flows</b><small>Whether there is a dedicated app and server, and which sensitive data is processed</small></span></label><label class="ck"><input type="checkbox" value="Development team and records"><span><b>Development team and records</b><small>Who develops the software and firmware (including contractors), and the records available</small></span></label><label class="ck"><input type="checkbox" value="Current firmware update mechanism"><span><b>Current firmware update mechanism</b><small>How updates are delivered today and how they are verified</small></span></label></div>
+   <div class="card"><h3>Stage 2: when testing starts<small class="cnt">0 / 5</small></h3><p class="note">The samples and documents needed once lab testing begins.</p><label class="ck"><input type="checkbox" value="At least 3 physical test samples"><span><b>At least 3 physical test samples</b></span></label><label class="ck"><input type="checkbox" value="User manual and technical design documents"><span><b>User manual and technical design documents</b></span></label><label class="ck"><input type="checkbox" value="Hardware and software bills of materials (BOM, SBOM)"><span><b>Hardware and software bills of materials (BOM, SBOM)</b><small>If you have no SBOM yet, we can scan and produce one (quoted separately)</small></span></label><label class="ck"><input type="checkbox" value="Unencrypted firmware and how to trigger an update"><span><b>Unencrypted firmware and how to trigger an update</b></span></label><label class="ck"><input type="checkbox" value="Software / firmware vulnerability scan report"><span><b>Software / firmware vulnerability scan report</b></span></label></div>
+  </div>
+  <div class="ckbar"><span>Progress: <b id="ckdone">0 / 10</b> · <span id="ckleft">10 items missing</span></span><a class="btn" href="#contact" id="ckgo">Book a testing assessment with these results →</a></div>
+  <p class="note" style="margin-top:8px">The missing items are added to the product description in the form below.</p>
+ </div>
+</section>
+
+<section class="band cat" id="creds">
+ <div class="wrap">
+  <p class="kicker">Credentials</p>
+  <h2>Tested in Taipei, reviewed by an EU notified body</h2>
+  <div class="badges" style="margin-top:20px">
+   <div class="badge"><b>ISO/IEC 17025</b><span>EN 18031 test reports issued by our Taipei cybersecurity laboratory</span></div>
+   <div class="badge"><b>Applus+ Laboratories</b><span>Recognized laboratory</span></div>
+   <div class="badge"><b>Applus+ Laboratories NB 0370</b><span>RED notified body</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">FAQ</p>
+  <h2>EN 18031 FAQ</h2>
+  <details><summary>Can I self-declare conformity with EN 18031?</summary><p>Yes. Where the standard is applied in full and none of its restrictions apply, the manufacturer can self-declare conformity, but must keep the technical documentation available for the authorities. If the product allows users not to set a password, a children’s product has no parental access control, or EN 18031-3 applies, those parts need notified body assessment.</p></details>
+  <details><summary>Do self-declared products still need third-party testing?</summary><p>The regulation does not require it. For self-declared products, the manufacturer is responsible for the technical documentation. A third-party lab report is objective evidence for that documentation and helps demonstrate conformity during market surveillance checks or authority requests.</p></details>
+  <details><summary>Can an app be certified on its own?</summary><p>No. An app that only controls the device has no standalone function and must be tested with the device.</p></details>
+  <details><summary>Is it a problem if the firmware has no OTA update?</summary><p>The standard does not require over-the-air (OTA) updates as such. It requires that the firmware can be updated and that every update is verified before installation. An unverified update method is a nonconformity. For single-use products that realistically cannot be updated, you can justify having no update mechanism, and the lab assesses it case by case.</p></details>
+  <details><summary>What if a component has known vulnerabilities?</summary><p>Components with known vulnerabilities must be updated or replaced before launch. If an assessment shows the vulnerability cannot be exploited in your product, you can document this, and the lab confirms it in a retest.</p></details>
+  <details><summary>Do medical devices need to meet EN 18031?</summary><p>Medical devices covered by the MDR or IVDR are outside the scope of the RED cybersecurity requirements, so it is not legally required. However, EN 18031 test results can serve as supporting evidence in MDR and FDA cybersecurity documentation. <a href="medical-device.html">Medical device cybersecurity testing →</a></p></details>
+  <p style="margin-top:24px"><a href="https://securevectorlab.com/news/en-18031-for-dummies" target="_blank" rel="noopener">EN 18031 beginner’s guide (terms and basics) → ↗</a>&emsp;<a href="eu-cra.html">← Back to EU CRA</a>&emsp;<a href="cra-readiness.html">Take the CRA readiness self-assessment →</a>&emsp;<a href="https://securevectorlab.com/news/en-18031-testing-process" target="_blank" rel="noopener">EN 18031 testing in detail → ↗</a></p>
+ </div>
+</section>
+<script>
+(function(){
+ var Q=[
+  {t:'Does your product have wireless functions, and is it (or will it be) sold in the EU?',h:'For example Wi-Fi, Bluetooth, 3G/4G/5G or NFC.',a:[['Yes','y'],['No','n']]},
+  {t:'Can the product connect to the internet, directly or through another device (e.g. a phone or gateway)?',h:'For example through an app, the cloud or a home router.',a:[['Yes','y'],['No','n']]},
+  {t:'Does the product process personal, traffic or location data, or is it a childcare product, toy or wearable?',h:'For example accounts, health data, location, video or audio recordings. Childcare products, toys and wearables are covered whether or not they connect to the internet.',a:[['Yes, it connects and processes this data','y'],['Yes, it is a childcare product, toy or wearable','k'],['No','n']]},
+  {t:'Does the product let users transfer money, monetary value or virtual currency?',h:'For example payment terminals, mobile payment or e-wallet functions.',a:[['Yes','y'],['No','n']]}];
+ var ans=[],qp=document.getElementById('qpanel'),tr=document.getElementById('trail');
+ function next(){var i=ans.length;if(i==2&&ans[1]=='n'){} if(i>=4||(i==1&&ans[0]=='n'))return result();if(i==3&&ans[1]=='n'){ans.push('n');return result()}
+  var q=Q[i];qp.innerHTML='<div class="prog">'+[0,1,2,3].map(function(k){return '<i class="'+(k<=i?'on':'')+'"></i>'}).join('')+'</div><div class="qn">Question '+(i+1)+' of 4</div><p class="qt">'+q.t+'</p><p class="qh">'+q.h+'</p><div class="ans">'+q.a.map(function(x){return '<button class="btn ghost" type="button" data-v="'+x[1]+'">'+x[0]+'</button>'}).join('')+'</div>'+(i?'<p style="margin-top:14px"><a href="#check" data-back>← Previous question</a></p>':'');
+  draw()}
+ function draw(){tr.innerHTML=ans.length?ans.map(function(v,k){var a=Q[k].a.filter(function(x){return x[1]==v})[0];return '<li>Q'+(k+1)+': <b>'+(a?a[0]:'Skipped')+'</b></li>'}).join(''):'<li>No answers yet</li>'}
+ function result(){draw();var s=[],why=[];
+  if(ans[0]=='n'){qp.innerHTML='<div class="res"><h3>Outside the RED cybersecurity requirements</h3><p>Products without wireless functions, or not sold in the EU, are not subject to the RED cybersecurity requirements. Products with digital elements sold in the EU may still fall under the CRA from December 11, 2027.</p><p><a href="eu-cra.html#check">Check CRA applicability in 4 questions →</a></p><p><a href="#check" data-reset>Start again</a></p></div>';return}
+  if(ans[1]=='y'){s.push('EN 18031-1');why.push('-1: the product connects to the internet, so network protection requirements apply.')}
+  if(ans[2]=='y'||ans[2]=='k'){s.push('EN 18031-2');why.push('-2: '+(ans[2]=='k'?'childcare product, toy or wearable, ':'the product processes personal, traffic or location data, ')+'so personal data and privacy requirements apply.')}
+  if(ans[1]=='y'&&ans[3]=='y'){s.push('EN 18031-3');why.push('-3: the product can transfer money or monetary value, so protection-from-fraud requirements apply.')}
+  var nb=s.indexOf('EN 18031-3')>=0;
+  qp.innerHTML='<div class="res"><h3>'+(s.length?'Applicable standards':'EN 18031 may not apply')+'</h3>'+(s.length?'<div class="std3">'+s.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><ul>'+why.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p><b>Conformity assessment route: </b>'+(nb?'parts covered by EN 18031-3 need notified body assessment; other parts can be self-declared when the standard is applied in full and none of its restrictions apply.':'you can self-declare when the standard is applied in full and none of its restrictions apply. If users can skip setting a password, or a children’s product has no parental access control, those parts need notified body assessment.')+'</p>':'<p>Based on your answers, the product may not be covered by any of the three RED cybersecurity requirements. We recommend the lab confirms this against the product architecture.</p>')+'<p style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#contact">Book a testing assessment</a><a class="btn ghost" href="#check" data-reset>Start again</a></p></div>'}
+ qp.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b){ans.push(b.getAttribute('data-v'));next();return}
+  if(e.target.closest('[data-back]')){e.preventDefault();ans.pop();if(ans.length==3&&ans[1]=='n')ans.pop();next();return}
+  if(e.target.closest('[data-reset]')){e.preventDefault();ans=[];next()}});
+ next();
+ var t=document.querySelectorAll('.stepper button');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
+ var cks=document.querySelectorAll('label.ck input');
+ function upd(){var d=[].filter.call(cks,function(c){return c.checked}).length;document.getElementById('ckdone').textContent=d+' / 10';document.getElementById('ckleft').textContent=d==10?'All items ready':(10-d)+' items missing';
+  document.querySelectorAll('.cklist .card').forEach(function(c){var i=c.querySelectorAll('input'),k=[].filter.call(i,function(x){return x.checked}).length;c.querySelector('.cnt').textContent=k+' / '+i.length})}
+ cks.forEach(function(c){c.addEventListener('change',upd)});
+ document.getElementById('ckgo').addEventListener('click',function(){var miss=[].filter.call(cks,function(c){return !c.checked}).map(function(c){return c.value});var ta=document.querySelector('textarea[name="msg"]');if(ta){ta.value='EN 18031 testing checklist: '+(10-miss.length)+' / 10 items ready.'+(miss.length?' Missing: '+miss.join(', ')+'.':'')+(ta.value?'\n'+ta.value:'')}});
+})();
+</script>
+<section class="band tint" id="contact">
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <h2>Book a testing assessment<br>and define your test scope</h2>
+   <p class="lead">Fill in the form and we will contact you shortly. We can sign a non-disclosure agreement (NDA) before any technical documents are exchanged.</p>
+   <p style="margin:14px 0 4px;font-weight:600">What happens after you send your request:</p>
+   <ol class="mini-steps">
+    <li>We review your product information and target markets</li>
+    <li>If needed, a short call to confirm the test scope</li>
+    <li>You receive a written scope, timeline and quotation</li>
+   </ol>
+   <div class="ask-lab"><p>Want to know more about the lab first?</p><a class="btn ghost" href="insights.html#downloads">Download the lab profile (PDF)</a></div>
+  </div>
+  <form class="contact" novalidate>
+   <input type="hidden" name="need" value="EN 18031 / RED">
+   <label>Company *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>Contact name *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Work email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>Product name / model<input name="product"></label>
+   <label>When do you need the report?<input name="due" placeholder="e.g. Q2 2027"></label>
+   <fieldset class="full markets"><legend>Target markets (select all that apply)</legend><label><input type="checkbox" name="market" value="EU">EU</label><label><input type="checkbox" name="market" value="US">US</label><label><input type="checkbox" name="market" value="CN">China</label><label><input type="checkbox" name="market" value="Other">Other</label></fieldset>
+   <label class="full">Product description *<textarea name="msg" rows="4" required placeholder="e.g. Wi-Fi smart doorbell with a mobile app, to be sold in the EU. You can also paste a link to the product page."></textarea><span class="err"></span></label>
+   <details class="full upl">
+    <summary>+ Attach a user manual or datasheet (optional)</summary>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>Drag files here, or click to choose files</b><span>Select several files at once or add them in batches (PDF, Word, PowerPoint, Excel, ZIP)</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </details>
+   <div class="full">
+    <button class="btn" type="submit">Get a test scope and quote</button>
+    <p class="note" style="margin-top:12px">If the manual isn’t available yet, you can send it once the scope is confirmed. We recommend preparing 2–3 samples for testing.<br>Your information is used only to assess the scope and prepare a quotation, and is protected under our confidentiality obligations. It is not shared with third parties other than our partner laboratories.</p>
+   </div>
+  </form>
+ </div>
+</section>
+<footer class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="../assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="../assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
+    <p><b>Secure Vectors Surveillance Inc.</b><br>安合規律檢驗有限公司<br>ISO/IEC 17025-accredited cybersecurity laboratory<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories alliance partner and recognized laboratory ↗</a></p></div>
+   <div><p class="fh">Services</p><a href="cybersecurity-lab.html">Cybersecurity Lab</a><a href="eu-cra.html">EU CRA (products with digital elements)</a><a href="medical-device.html">Medical Devices (MDR / FDA)</a><a href="payment.html">Payment (PCI / EMVCo)</a><a href="product-safety.html">Product Safety</a></div>
+   <div><p class="fh">News and Training</p><a href="insights.html#media">Media Coverage</a><a href="insights.html#articles">Knowledge Articles</a><a href="insights.html#events">Training and Seminars</a><a href="insights.html#downloads">Downloads</a></div>
+   <div><p class="fh">Company</p><a href="about.html">About Us</a><a href="about.html#creds">Accreditations</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+  </div>
+  <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · All rights reserved · <a class="inline" href="privacy.html">Privacy Policy</a></span><span>Taipei, Taiwan · Cybersecurity laboratory | Testing, inspection and certification</span></div>
+ </div>
+</footer>
+<div class="fab-group"><button class="to-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>Live chat</button></div>
+<div class="chat-box" role="dialog" aria-label="Live chat">
+ <header><b>SVS Lab cybersecurity laboratory</b><small>Live replies Mon–Fri, 09:00–18:00 (Taiwan time, GMT+8)</small></header>
+ <div class="body">Prototype only. On the live site this becomes a tawk.to or Crisp chat window: visitors type on the page and our team replies in real time from the mobile app or dashboard. Outside office hours, messages are kept and answered the next business day.</div>
+</div>
+<script src="../js/main.js?v=e2c325cb"></script>
+</body>
+</html>

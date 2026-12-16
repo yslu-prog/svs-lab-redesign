@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Payment Terminals in the EU: EN 18031-3 and CRA | SVS Lab</title>
+<meta name="description" content="PCI PTS and EMV approved terminals still need RED (EN 18031-3) for the EU, then the CRA from 2027. Testing in Taipei, Applus+ notified body.">
+<link rel="icon" href="../assets/svs-logo.svg">
+<link rel="canonical" href="https://securevectorlab.com/payment-terminal-eu">
+<link rel="alternate" hreflang="zh-Hant" href="https://securevectorlab.com/zh-hant/payment-terminal-eu">
+<link rel="alternate" hreflang="en" href="https://securevectorlab.com/payment-terminal-eu">
+<link rel="alternate" hreflang="x-default" href="https://securevectorlab.com/payment-terminal-eu">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SVS Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://securevectorlab.com/payment-terminal-eu">
+<meta property="og:title" content="Payment Terminals in the EU: EN 18031-3 and CRA | SVS Lab">
+<meta property="og:description" content="PCI PTS and EMV approved terminals still need RED (EN 18031-3) for the EU, then the CRA from 2027. Testing in Taipei, Applus+ notified body.">
+<meta property="og:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-payment.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payment Terminals in the EU: EN 18031-3 and CRA | SVS Lab">
+<meta name="twitter:description" content="PCI PTS and EMV approved terminals still need RED (EN 18031-3) for the EU, then the CRA from 2027. Testing in Taipei, Applus+ notified body.">
+<meta name="twitter:image" content="https://yslu-prog.github.io/svs-lab-redesign/assets/img/hero-payment.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://securevectorlab.com/payment-terminal-eu", "url": "https://securevectorlab.com/payment-terminal-eu", "name": "Payment Terminals in the EU: EN 18031-3 and CRA | SVS Lab", "inLanguage": "en", "publisher": {"@id": "https://securevectorlab.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://securevectorlab.com/"}, {"@type": "ListItem", "position": 2, "name": "EU CRA", "item": "https://securevectorlab.com/eu-cra"}, {"@type": "ListItem", "position": 3, "name": "Payment terminals: RED and CRA", "item": "https://securevectorlab.com/payment-terminal-eu"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=e2c325cb">
+</head>
+<body class="c-cra">
+<div class="proto">Prototype (internal only): content from the current securevectorlab.com, reorganized for the new site structure. <a href="../sitemap.html">Site map (Chinese) →</a></div>
+<header class="top">
+ <div class="bar">
+  <a class="logos" href="index.html" aria-label="SVS Lab home"><img width="309" height="70" src="../assets/svs-logo.svg" alt="Secure Vectors Surveillance"><i aria-hidden="true"></i><img width="600" height="194" class="ap" src="../assets/applus-laboratories.png" alt="Applus+ Laboratories"></a>
+  <nav class="main" aria-label="Main menu">
+   <div class="c-lab"><a href="cybersecurity-lab.html" data-nav="lab">Cybersecurity Lab</a>
+    <div class="drop"><a href="cybersecurity-lab.html#t1">Firmware and Embedded Systems</a><a href="cybersecurity-lab.html#t2">SBOM and Supply Chain Security</a><a href="cybersecurity-lab.html#t3">Penetration Testing</a><a href="cybersecurity-lab.html#t4">Vulnerability Scanning</a><a href="cybersecurity-lab.html#t5">Source Code Review</a></div></div>
+   <div class="c-cra"><a href="eu-cra.html" data-nav="cra" aria-current="page">EU CRA</a>
+    <div class="drop"><a href="eu-cra.html">What the CRA Requires</a><a href="eu-cra.html#check">CRA Scope and Classification</a><a href="payment-terminal-eu.html">Payment Terminals: RED (EN 18031-3) and CRA ↗</a><a href="cra-readiness.html">CRA Gap Analysis ↗</a><a href="en-18031.html">RED (EN 18031) Self-Check ↗</a><a href="https://securevectorlab.com/news/en-18031-for-dummies" target="_blank" rel="noopener">RED (EN 18031) Beginner’s Guide and Tests ↗</a></div></div>
+   <div class="c-med"><a href="medical-device.html" data-nav="med">Medical Devices</a>
+    <div class="drop"><a href="medical-device.html#regs">FDA §524B</a><a href="medical-device.html#regs">EU MDR (NB 3121 / NB 2764)</a><a href="medical-device.html#surfaces">Technical Testing Services</a><a href="medical-iec-81001-5-1.html">IEC 81001-5-1 Gap Analysis ↗</a><a href="medical-iso-13485.html">ISO 13485 QMS and Cybersecurity ↗</a></div></div>
+   <div class="c-pay"><a href="payment.html" data-nav="pay">Payment</a>
+    <div class="drop"><a href="payment.html#svc">EMV Level 1–3</a><a href="payment.html#svc">PCI PTS, MPoC and More</a><a href="https://www.securevectors.com/pci-dss" target="_blank" rel="noopener">PCI DSS ↗</a><a href="https://www.securevectors.com/pci-asv-buy-online" target="_blank" rel="noopener">PCI ASV ↗</a></div></div>
+   <div class="c-safe"><a href="product-safety.html" data-nav="safe">Product Safety</a>
+    <div class="drop"><a href="product-safety.html#svc">Electrical Safety (IEC)</a><a href="product-safety.html#svc">EMC</a><a href="product-safety.html#svc">Wireless and Cellular</a><a href="product-safety.html#regs">Market Access by Country</a><p>Provided through the Applus+ Laboratories network</p></div></div>
+   <div><a href="insights.html" data-nav="ins">News and Training</a>
+    <div class="drop"><a href="insights.html#media">Media Coverage</a><a href="insights.html#articles">Knowledge Articles</a><a href="insights.html#events">Training and Seminars</a><a href="insights.html#downloads">Downloads</a></div></div>
+   <div><a href="about.html" data-nav="about">About Us</a>
+    <div class="drop"><a href="about.html#why">Why SVS Lab</a><a href="about.html#creds">Accreditations</a><a href="about.html#alliance">Our Network</a></div></div>
+  </nav>
+  <div class="tools"><button class="search-btn" type="button" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="lang" href="../payment-terminal-eu.html" hreflang="zh-Hant" lang="zh-Hant">繁中 / EN</a><a class="btn" href="#contact">Get a Quote</a></div>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+<div class="search-panel" hidden>
+  <div class="search-inner">
+   <label class="sr" for="site-q">Search the site</label>
+   <input id="site-q" type="search" placeholder="Search services, standards or articles, e.g. EN 18031, SBOM, PCI" autocomplete="off">
+   <ul class="search-results" aria-live="polite"></ul>
+  </div>
+ </div>
+</header>
+<style>
+.ptl td:first-child{font-weight:600}
+.tl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tl3 div{border-top:4px solid var(--c);background:var(--card);box-shadow:0 0 0 1px var(--line) inset;padding:16px 18px}
+.tl3 b{display:block;font:600 15px "IBM Plex Mono",monospace;color:var(--cink)}
+.tl3 p{margin:6px 0 0}
+ul.prep{columns:2;column-gap:28px;margin-top:14px}ul.prep li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:760px){.tl3{grid-template-columns:1fr}ul.prep{columns:1}}
+</style>
+<section class="band cat img"><img width="2000" height="849" class="bg" src="../assets/img/hero-payment.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › <a href="eu-cra.html">EU CRA</a> › Payment terminals</p>
+  <p class="kicker">Payment terminals · RED · EN 18031-3 · EU CRA</p>
+  <h1>Selling payment terminals in the EU:<br>RED (EN 18031-3) and CRA testing</h1>
+  <p class="lead">Payment terminals with PCI PTS and EMV approval must still meet the RED cybersecurity requirements to enter the EU, and the CRA takes over from December 11, 2027. Our Taipei cybersecurity laboratory performs EN 18031 testing and, where notified body assessment is required, connects you with Applus+ Laboratories (NB 0370).</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">Book a testing assessment</a><a class="btn ghost" href="insights.html#downloads">Download the one-page overview</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="scroll">
+ <a href="#scope">Test scope</a><a href="#pci">PCI / EMV and EU rules</a><a href="#prep">Before testing</a>
+</div></nav>
+
+<section class="band" id="scope">
+ <div class="wrap">
+  <p class="kicker">Test scope</p>
+  <h2>Your terminal’s functions decide which standards apply</h2>
+  <div class="scroll" style="margin-top:20px">
+   <table class="ptl">
+    <thead><tr><th>Terminal function</th><th>Applicable standard</th><th>Conformity assessment route</th><th>What we provide</th></tr></thead>
+    <tbody>
+     <tr><td>Wireless (Wi-Fi, 4G, Bluetooth) and internet-connected</td><td>EN 18031-1</td><td>Self-declaration when the standard is applied in full and none of its restrictions apply</td><td>EN 18031 testing, technical documentation check</td></tr>
+     <tr><td>Processes cardholder or personal data</td><td>EN 18031-2</td><td>As above</td><td>EN 18031 testing, technical documentation check</td></tr>
+     <tr><td>Transfers money or monetary value</td><td>EN 18031-3</td><td>Notified body assessment required</td><td>EN 18031 testing, connection to Applus+ Laboratories (NB 0370)</td></tr>
+     <tr><td>From December 11, 2027</td><td>EU CRA</td><td>Depends on product classification</td><td>CRA gap analysis, SBOM, vulnerability handling process check</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p style="margin-top:14px"><a href="en-18031.html">The 8-step RED (EN 18031) testing process →</a></p>
+ </div>
+</section>
+
+<section class="band alt" id="pci">
+ <div class="wrap">
+  <p class="kicker">PCI / EMV and EU rules</p>
+  <h2>PCI and EMV approval does not mean EU cybersecurity compliance</h2>
+  <div class="scroll" style="margin-top:20px">
+   <table>
+    <thead><tr><th>Framework</th><th>What it covers</th></tr></thead>
+    <tbody>
+     <tr><td>PCI PTS POI</td><td>PIN and card data protection, physical tamper resistance</td></tr>
+     <tr><td>EMV Level 1–3</td><td>Transaction functions and compatibility with card schemes</td></tr>
+     <tr><td>EN 18031 / EU CRA</td><td>Network protection, personal data, protection from fraud, secure updates, vulnerability handling</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p style="margin-top:14px">PCI PTS, PCI MPoC and the CRA overlap in several requirements on vulnerability management, development processes and device security. Existing PCI evaluation evidence can be used as a reference; how much can be reused is assessed by the lab case by case.</p>
+ </div>
+</section>
+
+
+
+<section class="band" id="prep">
+ <div class="wrap">
+  <p class="kicker">Before testing</p>
+  <h2>What to prepare before testing</h2>
+  <ul class="prep">
+   <li>At least 3 test samples</li>
+   <li>Unencrypted firmware and how to trigger an update</li>
+   <li>Software bill of materials (SBOM): if you have none, we can scan and produce one (quoted separately); if you have one, we check it</li>
+   <li>Existing PCI PTS and EMV test reports and approval letters</li>
+   <li>Technical design documents and user manual</li>
+   <li>Network architecture: whether an app, terminal management system (TMS) or cloud service is used</li>
+  </ul>
+  <p style="margin-top:18px"><a href="payment.html">← Back to payment</a>&emsp;<a href="eu-cra.html">EU CRA →</a></p>
+ </div>
+</section>
+<section class="band tint" id="contact">
+ <div class="wrap contact-wrap">
+  <div class="contact-intro">
+   <h2>Book a testing assessment<br>and define your test scope</h2>
+   <p class="lead">Fill in the form and we will contact you shortly. We can sign a non-disclosure agreement (NDA) before any technical documents are exchanged.</p>
+   <p style="margin:14px 0 4px;font-weight:600">What happens after you send your request:</p>
+   <ol class="mini-steps">
+    <li>We review your product information and target markets</li>
+    <li>If needed, a short call to confirm the test scope</li>
+    <li>You receive a written scope, timeline and quotation</li>
+   </ol>
+   <div class="ask-lab"><p>Want to know more about the lab first?</p><a class="btn ghost" href="insights.html#downloads">Download the lab profile (PDF)</a></div>
+  </div>
+  <form class="contact" novalidate>
+   <input type="hidden" name="need" value="Payment terminal / EN 18031-3 / CRA">
+   <label>Company *<input name="company" autocomplete="organization" required><span class="err"></span></label>
+   <label>Contact name *<input name="name" autocomplete="name" required><span class="err"></span></label>
+   <label>Work email *<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+   <label>Product name / model<input name="product"></label>
+   <label>When do you need the report?<input name="due" placeholder="e.g. Q2 2027"></label>
+   <fieldset class="full markets"><legend>Target markets (select all that apply)</legend><label><input type="checkbox" name="market" value="EU">EU</label><label><input type="checkbox" name="market" value="US">US</label><label><input type="checkbox" name="market" value="CN">China</label><label><input type="checkbox" name="market" value="Other">Other</label></fieldset>
+   <label class="full">Product description *<textarea name="msg" rows="4" required placeholder="e.g. Wi-Fi smart doorbell with a mobile app, to be sold in the EU. You can also paste a link to the product page."></textarea><span class="err"></span></label>
+   <details class="full upl">
+    <summary>+ Attach a user manual or datasheet (optional)</summary>
+    <label class="drop-zone"><input type="file" name="files" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><b>Drag files here, or click to choose files</b><span>Select several files at once or add them in batches (PDF, Word, PowerPoint, Excel, ZIP)</span></label>
+    <ul class="file-list" aria-live="polite"></ul>
+   </details>
+   <div class="full">
+    <button class="btn" type="submit">Get a test scope and quote</button>
+    <p class="note" style="margin-top:12px">If the manual isn’t available yet, you can send it once the scope is confirmed. We recommend preparing 2–3 samples for testing.<br>Your information is used only to assess the scope and prepare a quotation, and is protected under our confidentiality obligations. It is not shared with third parties other than our partner laboratories.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div><div class="foot-logos"><span class="foot-brand"><img class="mark" src="../assets/foot-mark.svg" alt="" width="60" height="40"><span class="wordmark" aria-hidden="true"><span><b>S</b>ECURE</span><span><b>V</b>ECTORS</span><span><b>S</b>URVEILLANCE</span></span></span><span class="logo-sep" aria-hidden="true"></span><img class="applus" src="../assets/foot-applus.png" alt="Applus+ Laboratories" width="120" height="32"></div>
+    <p><b>Secure Vectors Surveillance Inc.</b><br>安合規律檢驗有限公司<br>ISO/IEC 17025-accredited cybersecurity laboratory<br><a class="inline" href="https://www.appluslaboratories.com/global/en/" target="_blank" rel="noopener">Applus+ Laboratories alliance partner and recognized laboratory ↗</a></p></div>
+   <div><p class="fh">Services</p><a href="cybersecurity-lab.html">Cybersecurity Lab</a><a href="eu-cra.html">EU CRA (products with digital elements)</a><a href="medical-device.html">Medical Devices (MDR / FDA)</a><a href="payment.html">Payment (PCI / EMVCo)</a><a href="product-safety.html">Product Safety</a></div>
+   <div><p class="fh">News and Training</p><a href="insights.html#media">Media Coverage</a><a href="insights.html#articles">Knowledge Articles</a><a href="insights.html#events">Training and Seminars</a><a href="insights.html#downloads">Downloads</a></div>
+   <div><p class="fh">Company</p><a href="about.html">About Us</a><a href="about.html#creds">Accreditations</a><div class="social social-row"><a href="https://www.linkedin.com/company/securevectors" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../assets/icon-linkedin.png" alt="" width="24" height="21"></a><a href="https://www.facebook.com/SecureVectors/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../assets/icon-facebook.png" alt="" width="24" height="24"></a></div></div>
+  </div>
+  <div class="legal"><span>2026 © Secure Vectors Surveillance Inc. · All rights reserved · <a class="inline" href="privacy.html">Privacy Policy</a></span><span>Taipei, Taiwan · Cybersecurity laboratory | Testing, inspection and certification</span></div>
+ </div>
+</footer>
+<div class="fab-group"><button class="to-top" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="chat-fab" type="button" aria-expanded="false"><i aria-hidden="true"></i>Live chat</button></div>
+<div class="chat-box" role="dialog" aria-label="Live chat">
+ <header><b>SVS Lab cybersecurity laboratory</b><small>Live replies Mon–Fri, 09:00–18:00 (Taiwan time, GMT+8)</small></header>
+ <div class="body">Prototype only. On the live site this becomes a tawk.to or Crisp chat window: visitors type on the page and our team replies in real time from the mobile app or dashboard. Outside office hours, messages are kept and answered the next business day.</div>
+</div>
+<script src="../js/main.js?v=e2c325cb"></script>
+</body>
+</html>

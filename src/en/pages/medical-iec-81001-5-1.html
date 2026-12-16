@@ -1,0 +1,140 @@
+<!--{"title": "What Is IEC 81001-5-1? Health Software Security | SVS Lab", "desc": "IEC 81001-5-1 explained: security activities across the health software life cycle, clauses 4–9, status by market, Annex F and service mapping.", "nav": "med", "body": "c-med", "need": "Medical devices (FDA / MDR)"}-->
+<style>
+.cl6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.cl6 .card h3{margin-top:4px}
+.title-en{font-size:14px;color:#d3e2e8;margin-top:10px}
+.mk td:first-child,.s7 td:first-child,.s7 td:nth-child(2){font-weight:600;white-space:nowrap}
+.s7 tr.off td{color:var(--mute)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.split .card ul{margin:10px 0 0;padding-left:18px}.split .card li{margin-bottom:6px}
+.split .card.no{background:var(--bg);box-shadow:0 0 0 1px var(--line) inset}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+ul.docs{columns:2;column-gap:28px;margin-top:14px}ul.docs li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:900px){.cl6{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cl6{grid-template-columns:1fr}ul.docs{columns:1}}
+</style>
+<section class="band cat img"><img width="2000" height="800" class="bg" src="assets/img/hero-iec81001.jpg" alt="" fetchpriority="high">
+ <div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › <a href="medical-device.html">Medical devices</a> › IEC 81001-5-1</p>
+  <p class="kicker">IEC 81001-5-1:2021 (Edition 1)</p>
+  <h1>IEC 81001-5-1:<br>security activities in the health software product life cycle</h1>
+  <p class="lead">This standard defines how health software is developed and maintained, so security runs from design through post-market rather than being a test added just before submission. The US FDA lists it as a recognized consensus standard, Japan uses it as the main route to compliance, and EU reviewers currently use it as a reference.</p>
+  <p class="title-en">Full title: Health software and health IT systems safety, effectiveness and security – Part 5-1: Security – Activities in the product life cycle</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn" href="#contact">Book a cybersecurity testing assessment</a><a class="btn ghost" href="#process">See how our services map</a></div>
+ </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="scroll">
+ <a href="#what">What it is</a><a href="#content">Contents</a><a href="#markets">By market</a><a href="#process">Service mapping</a>
+</div></nav>
+
+<section class="band" id="what">
+ <div class="wrap">
+  <p class="kicker">What it is</p>
+  <h2>A process standard that fits into your existing quality system</h2>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card accent"><h3>Where the process comes from</h3><p>The process requirements derive from the industrial security standard IEC 62443-4-1, adapted for health software. The clause structure follows the medical software standard IEC 62304, so it feels familiar to development teams.</p></div>
+   <div class="card accent"><h3>A quality system comes first</h3><p>Clause 4 requires a quality management system and a risk management system. For medical device manufacturers this means ISO 13485 plus ISO 14971, with security procedures added to them rather than a separate system. <a href="medical-iso-13485.html">About ISO 13485 →</a></p></div>
+   <div class="card accent"><h3>Scope</h3><p>All health software: standalone software as a medical device (SaMD), software and firmware in a medical device (SiMD), and companion apps and cloud services.</p></div>
+  </div>
+  <h3 style="margin-top:28px">How is it different from IEC 62304?</h3>
+  <div class="scroll" style="margin-top:12px">
+   <table class="mk">
+    <thead><tr><th></th><th>IEC 62304</th><th>IEC 81001-5-1</th></tr></thead>
+    <tbody>
+     <tr><td>What it covers</td><td>Development and maintenance processes for medical software, aimed at patient safety</td><td>Security activities added to the same processes, aimed at preventing attacks</td></tr>
+     <tr><td>How risk is viewed</td><td>Whether a software failure could harm the patient (safety class A / B / C)</td><td>What happens under a deliberate attack (threat model)</td></tr>
+     <tr><td>Typical requirements</td><td>Requirements, architecture, unit testing, problem resolution, configuration management</td><td>Security requirements, secure coding, penetration testing, SBOM, vulnerability disclosure and patching</td></tr>
+     <tr><td>How they relate</td><td colspan="2">Same clause order, with security activities added to the 62304 processes. IEC 81001-5-1 does not require prior conformity with IEC 62304, but the two usually work together.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:14px">The current version is Edition 1 (2021); Edition 2 is being drafted.</p>
+ </div>
+</section>
+
+<section class="band alt" id="content">
+ <div class="wrap">
+  <p class="kicker">Contents</p>
+  <h2>Clauses 4 to 9: what the standard asks manufacturers to do</h2>
+  <div class="cl6">
+   <div class="card"><span class="num">Clause 4</span><h3>General requirements</h3><p>Quality management, security risk management, and classification and management of third-party components (SOUP).</p></div>
+   <div class="card"><span class="num">Clause 5</span><h3>Software development</h3><p>Security requirements, defense-in-depth architecture, secure coding, implementation review and security testing, including 5.7.4 penetration testing and 5.7.5 managing conflicts of interest between testers and developers.</p></div>
+   <div class="card"><span class="num">Clause 6</span><h3>Software maintenance</h3><p>Post-market updates and patches also go through security assessment and verification.</p></div>
+   <div class="card"><span class="num">Clause 7</span><h3>Security risk management</h3><p>Threat modeling (Annex C describes methods such as STRIDE), assessing and controlling security risks, and linking them to ISO 14971 patient safety risks.</p></div>
+   <div class="card"><span class="num">Clause 8</span><h3>Configuration management</h3><p>Versions, components and the SBOM stay consistent, and every change is traceable.</p></div>
+   <div class="card"><span class="num">Clause 9</span><h3>Problem resolution</h3><p>Receiving vulnerability reports, analyzing and fixing them, and coordinated vulnerability disclosure (CVD) with researchers and users.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">Clause 5.7.5 requires security testing by people independent of the developers, which is where a third-party lab test report adds value.</p>
+  <h3 id="annex-f" style="margin-top:28px">Devices already on the market: Annex F, transitional health software</h3>
+  <p style="margin-top:8px">Products developed before IEC 81001-5-1 do not need to repeat the whole development process. Annex F lets manufacturers assess existing security controls for marketed products, add the missing tests and connect post-market vulnerability management.</p>
+  <h3 style="margin-top:28px">Documents typically produced when developing to IEC 81001-5-1</h3>
+  <ul class="docs">
+   <li>Security development plan (as a procedure in the quality system)</li>
+   <li>Threat model and security risk assessment</li>
+   <li>Security requirements and architecture description</li>
+   <li>Software bill of materials (SBOM) and third-party component management records</li>
+   <li>Security test plan and test reports (including penetration testing)</li>
+   <li>Security information and hardening guidance for users</li>
+   <li>Vulnerability management and coordinated vulnerability disclosure (CVD) procedure</li>
+   <li>Post-market patch and update records</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="markets">
+ <div class="wrap">
+  <p class="kicker">By market</p>
+  <h2>How each market treats IEC 81001-5-1</h2>
+  <div class="scroll" style="margin-top:20px">
+   <table class="mk">
+    <thead><tr><th>Market</th><th>Status</th><th>What it means for submissions</th></tr></thead>
+    <tbody>
+     <tr><td>Japan</td><td>Fully applied since April 2024; JIS T 81001-5-1 is the main route to compliance</td><td>Class II and III device applications must include evidence of conformity</td></tr>
+     <tr><td>US FDA</td><td>FDA-recognized consensus standard</td><td>Can serve as evidence of a secure product development framework (SPDF), but on its own does not satisfy §524B</td></tr>
+     <tr><td>EU MDR</td><td>Currently used as a state-of-the-art reference in reviews</td><td>Can serve as cybersecurity evidence in the technical documentation</td></tr>
+     <tr><td>Taiwan TFDA</td><td>Reviewed under the TFDA medical device cybersecurity guidance</td><td>Processes and documents built on IEC 81001-5-1 can be reused directly</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:12px">Information as of December 2026. The latest announcements from each authority prevail.</p>
+ </div>
+</section>
+
+<section class="band tint" id="process">
+ <div class="wrap">
+  <p class="kicker">Service mapping</p>
+  <h2>Which clauses each service in our process maps to</h2>
+  <p style="margin-top:12px">Each step on the medical devices page includes the services below. Each row shows the related clauses, the deliverables and who issues each document.</p>
+  <div class="scroll" style="margin-top:20px">
+   <table class="s7">
+    <thead><tr><th>Process step</th><th>Service</th><th>IEC 81001-5-1</th><th>Deliverables</th><th>Issued / decided by</th></tr></thead>
+    <tbody>
+     <tr><td>1 Risk analysis</td><td>Threat model and risk review</td><td>4.2, Clause 7, Annex C</td><td>Review comments on the threat model and security risk assessment; traceability check against the ISO 14971 risk file</td><td>Written by the manufacturer; review comments by SVS Lab</td></tr>
+     <tr><td>Gap analysis</td><td>Gap analysis</td><td>4.1, 4.3; Annex F for legacy products</td><td>Gap analysis report: security procedures still missing from the quality system (security SOP, SBOM policy, vulnerability disclosure procedure)</td><td>Issued by SVS Lab</td></tr>
+     <tr><td>Gap analysis</td><td>Secure development review</td><td>5.1–5.5</td><td>Source code and firmware review comments, SBOM analysis report</td><td>Developed by the manufacturer; review comments by SVS Lab</td></tr>
+     <tr><td>3 Assessment and testing</td><td>Technical security testing</td><td>5.6, 5.7.1–5.7.5</td><td>Penetration testing, vulnerability assessment, firmware and SBOM analysis reports; retest report after fixes</td><td>Performed and issued by SVS Lab (ISO/IEC 17025)</td></tr>
+     <tr><td>4 Regulatory and post-market support</td><td>Test reports mapped to submission formats</td><td>5.8, Annex E</td><td>Test evidence mapped to FDA, MDR and NMPA formats; document check of the security traceability matrix; explaining the report when reviewers ask</td><td>Technical documentation compiled and submitted by the manufacturer; test reports from SVS Lab</td></tr>
+     <tr><td>4 Regulatory and post-market support</td><td>Post-market monitoring</td><td>Clauses 6 and 9, 4.1.7</td><td>Vulnerability monitoring, SBOM update scans, patch verification retest reports</td><td>Reporting and CAPA by the manufacturer; retest reports by SVS Lab</td></tr>
+     <tr class="off"><td>Review decision</td><td>Review and decision</td><td>—</td><td>CE certificate, ISO 13485 certificate; FDA, NMPA and TFDA review outcomes</td><td>Notified body Notice (NB 2764 / NB 3121) or the authority</td></tr>
+    </tbody>
+   </table>
+  </div>
+    <div class="card accent" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Not sure where to start?</h3><p style="margin:6px 0 0">Tell us about your product and target markets. The lab will reply within 1–2 business days with the steps you need, a timeline and a quotation.</p></div><a class="btn" href="#contact">Book a cybersecurity testing assessment</a></div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:880px">
+  <p class="kicker">FAQ</p>
+  <h2>IEC 81001-5-1 FAQ</h2>
+  <details><summary>When a component changes or a new vulnerability appears, which documents and tests need to be redone?</summary><p>The standard requires configuration management (Clause 8) and problem resolution (Clause 9). In practice, each component in the SBOM is linked to threats, security requirements and test items, so when a component changes or a new CVE appears you can see what needs reassessment and redo only the affected tests.</p></details>
+  <details><summary>Is IEC 81001-5-1 enough for an FDA submission?</summary><p>No. The FDA recognizes the standard, but §524B also requires specific content such as an SBOM and a plan for vulnerability monitoring and patching, and the submission must address each item.</p></details>
+  <details><summary>Can I get an IEC 81001-5-1 certificate?</summary><p>Some certification bodies offer certification to this standard through the IECEE CB Scheme.</p></details>
+  <details><summary>Is IEC 81001-5-1 required for submissions in Taiwan?</summary><p>Taiwan reviews against the TFDA medical device cybersecurity guidance. If the product is also going to the US, EU or Japan, building your process on IEC 81001-5-1 covers several markets at once.</p></details>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap"><p><a href="medical-device.html">← Back to medical devices</a>&emsp;<a href="medical-iso-13485.html">About ISO 13485 →</a></p></div>
+</section>
+{{contact}}

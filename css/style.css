@@ -453,3 +453,5 @@ details.upl{padding:0;background:transparent;border:0}details.upl>summary{cursor
 .rules p{margin:0;font-size:15px;color:var(--mute)}
 
 #assess .rules{margin-top:16px}
+@media(max-width:560px){html[lang=en] .tools .lang{font-size:12px;white-space:nowrap}html[lang=en] .tools .btn{padding:0 10px;font-size:13px}}
+@media(max-width:560px){html[lang=en] .btn{white-space:normal;text-align:center;height:auto;min-height:44px;line-height:1.35;padding-block:10px}}
