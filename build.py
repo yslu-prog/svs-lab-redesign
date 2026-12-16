@@ -57,7 +57,7 @@ CANON = {"index.html": "", "eu-cra.html": "/eu-cra", "en-18031.html": "/en-18031
          "product-safety.html": "/product-safety", "insights.html": "/news-listing", "about.html": "/about-us", "privacy.html": "/privacy"}
 OGIMG = {"eu-cra.html": "hero-cra.jpg", "en-18031.html": "hero-cra.jpg", "cra-readiness.html": "hero-cra.jpg", "payment-terminal-eu.html": "hero-payment.jpg", "medical-device.html": "hero-medical.jpg",
          "payment.html": "hero-payment.jpg", "product-safety.html": "hero-safety.jpg", "cybersecurity-lab.html": "hero-lab-bench.jpg",
-         "medical-device_v3.html": "hero-medical.jpg", "medical-iec-81001-5-1_v3.html": "hero-iec81001.jpg", "medical-iso-13485_v3.html": "hero-iso13485.jpg"}
+         "medical-iec-81001-5-1.html": "hero-iec81001.jpg", "medical-iso-13485.html": "hero-iso13485.jpg"}
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "安合規律檢驗有限公司", "alternateName": ["Secure Vectors Surveillance Inc.", "SVS Lab"],
        "url": SITE, "logo": ASSET + "assets/svs-logo.svg", "email": "service@securevectors.com",
        "parentOrganization": {"@type": "Organization", "name": "安律國際（Secure Vectors）", "url": "https://www.securevectors.com/zh-hant"},
@@ -95,11 +95,6 @@ def seo_block(name, meta, body):
     out.append('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     return "\n".join(out)
 
-# 醫療器材 v3 試作頁專用的下拉選單（只套用在檔名含 _v3 的頁面，不影響其他頁）
-MED_V3 = ('<div class="c-med"><a href="medical-device_v3.html" data-nav="med">醫療器材</a>\n'
-          '    <div class="drop"><a href="medical-device_v3.html#regs">FDA §524B</a><a href="medical-device_v3.html#regs">EU MDR（NB 3121／NB 2764）</a>'
-          '<a href="medical-iso-13485_v3.html">ISO 13485 品質系統與資安</a><a href="medical-iec-81001-5-1_v3.html">IEC 81001-5-1 醫療軟體資安</a>'
-          '<a href="medical-device_v3.html#surfaces">技術檢測服務</a><a href="medical-device_v3.html#stages">服務流程</a></div></div>')
 
 index = []
 sitemap = {}
@@ -108,11 +103,7 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     meta_line, body = raw.split("\n", 1)
     meta = json.loads(re.search(r"<!--(.*)-->", meta_line).group(1))
     nav = meta.get("nav", "")
-    hdr = re.sub(r'<div class="c-med">.*?</div></div>', lambda m: MED_V3, header, count=1, flags=re.S) if "_v3" in page.name else header
-    if "_v4" in page.name:  # v4 試作頁：選單同步 v4 的段落調整（正式替換時再改回 partials）
-        hdr = hdr.replace('<a href="cybersecurity-lab.html#stages3">服務三大階段</a>', '')
-        hdr = hdr.replace('<a href="about.html#alliance">三方分工</a><a href="about.html#why">業界優勢</a><a href="about.html#creds">認證與資格</a>',
-                          '<a href="about.html#why">業界優勢</a><a href="about.html#creds">認證與資格</a><a href="about.html#alliance">服務體系</a>')
+    hdr = header
     h = hdr.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else hdr
     if "{{contact}}" not in body:  # 沒有聯絡表單的頁面（如隱私權），頁首的預約按鈕連回首頁表單
         h = h.replace('href="#contact"', 'href="index.html#contact"')
@@ -122,8 +113,6 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
     (root / page.name).write_text(newtab(out), encoding="utf-8")
     print("built", page.name)
 
-    if "_v3" in page.name:  # v3 試作頁不進站內搜尋與架構圖，避免影響現行頁面
-        continue
 
     # 搜尋索引：每個有 id 的 section 一筆，標題取該段的 h1/h2
     page_title = meta["title"].split("｜")[0]
@@ -143,13 +132,13 @@ for page in sorted((root / "src" / "pages").glob("*.html")):
         txt = text_of(sec)
         if len(txt) < 20:
             continue
-        if "_v4" not in page.name: index.append({"page": page_title, "title": title, "url": page.name + (f"#{sid}" if sid else ""), "text": txt[:1500]})
+        index.append({"page": page_title, "title": title, "url": page.name + (f"#{sid}" if sid else ""), "text": txt[:1500]})
 
     sitemap[page.name] = {"title": page_title, "cls": meta.get("body", ""), "secs": secs or [("top", "（單頁內容）")]}
 
 # 網站架構圖：試作用頁面，只從頁首黃色橫條進入；不進搜尋索引
-ORDER = ["cybersecurity-lab.html", "eu-cra.html", "en-18031.html", "cra-readiness.html", "payment-terminal-eu.html", "medical-device.html", "payment.html", "product-safety.html", "insights.html", "about.html", "privacy.html"]
-NAMES = {"index.html": "首頁", "cybersecurity-lab.html": "資安實驗室", "payment.html": "支付", "eu-cra.html": "EU CRA", "en-18031.html": "EU CRA 子頁：RED（EN 18031）", "cra-readiness.html": "EU CRA 子頁：CRA Readiness 自我評鑑", "payment-terminal-eu.html": "EU CRA 子頁：刷卡機（RED、EN 18031-3、CRA）", "medical-device.html": "醫療器材", "product-safety.html": "安規", "insights.html": "新聞與培訓", "about.html": "關於我們", "privacy.html": "隱私權宣告"}
+ORDER = ["cybersecurity-lab.html", "eu-cra.html", "en-18031.html", "cra-readiness.html", "payment-terminal-eu.html", "medical-device.html", "medical-iec-81001-5-1.html", "medical-iso-13485.html", "payment.html", "product-safety.html", "insights.html", "about.html", "privacy.html"]
+NAMES = {"index.html": "首頁", "cybersecurity-lab.html": "資安實驗室", "payment.html": "支付", "eu-cra.html": "EU CRA", "en-18031.html": "EU CRA 子頁：RED（EN 18031）", "cra-readiness.html": "EU CRA 子頁：CRA Readiness 自我評鑑", "payment-terminal-eu.html": "EU CRA 子頁：刷卡機（RED、EN 18031-3、CRA）", "medical-device.html": "醫療器材", "medical-iec-81001-5-1.html": "醫療器材子頁：IEC 81001-5-1", "medical-iso-13485.html": "醫療器材子頁：ISO 13485", "product-safety.html": "安規", "insights.html": "新聞與培訓", "about.html": "關於我們", "privacy.html": "隱私權宣告"}
 esc = html.escape
 li = lambda f, sid, t: f'<li><a href="{f}#{sid}">{esc(t)}</a></li>'
 home = sitemap["index.html"]

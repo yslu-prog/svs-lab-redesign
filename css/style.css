@@ -17,7 +17,7 @@ LAYOUT: sticky header（SVS × Applus+ 雙 logo、七個選單、索取報價）
 .c-pay{--c:#1e9c80;--cd:#0d6a6f;--ct:light-dark(#e3f4ef,#0c2a26);--cink:light-dark(#0d6a6f,#5fd3b5)}
 .c-cra{--c:#ea6023;--cd:#b8441a;--ct:light-dark(#fdeee6,#3a1d10);--cink:light-dark(#c2461a,#ff9a66)}
 .c-med{--c:#1f7bc0;--cd:#004f78;--ct:light-dark(#e6f1fa,#0d2533);--cink:light-dark(#004f78,#7cc6ea)}
-.c-safe{--c:#23b6bc;--cd:#0e7f80;--ct:light-dark(#e2f6f7,#0b2d2f);--cink:light-dark(#0e7f80,#5fd6db)}
+.c-safe{--c:#6a4fb3;--cd:#4f3a8c;--ct:light-dark(#efebf8,#221a36);--cink:light-dark(#553d99,#b9a6f0)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:150px}
 body{margin:0;word-break:keep-all;overflow-wrap:break-word;line-break:strict;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
@@ -447,7 +447,9 @@ details.upl{padding:0;background:transparent;border:0}details.upl>summary{cursor
 .post .ptag+.meta{padding-top:8px}
 .qlist .qx{display:block;margin-top:4px;font-size:13.5px;color:var(--mute)}
 .logos img{width:auto}
-.chk+.rules{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
-.chk+.rules summary{cursor:pointer;font-weight:700;color:light-dark(var(--navy),#7cc6ea)}
-.chk+.rules ol{margin:12px 0 8px;padding-left:22px;line-height:1.75}
-.chk+.rules p{margin:0;font-size:15px;color:var(--mute)}
+.rules{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.rules summary{cursor:pointer;font-weight:700;color:light-dark(var(--navy),#7cc6ea)}
+.rules ol{margin:12px 0 8px;padding-left:22px;line-height:1.75}
+.rules p{margin:0;font-size:15px;color:var(--mute)}
+
+#assess .rules{margin-top:16px}
